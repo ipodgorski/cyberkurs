@@ -37,7 +37,7 @@ WIDOKI.start=()=>{
   const p=poziom(),od=POZIOMY[p][0],dop=POZIOMY[p+1]?.[0],dz=S.dni[dzien()]||0;
   const tyd=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const pk=S.dni[dzien(d)]||0;return `<li class="${pk>=CEL?'pelny':pk?'byl':''}${i===6?' dzis':''}"><i>${pk?ik('ogien',18):''}</i>${['nd','pn','wt','śr','cz','pt','so'][d.getDay()]}<span class="vh">: ${pk} punktów</span></li>`}).join('');
   const lab=Object.values(S.lab).reduce((a,l)=>a+Object.keys(l.ok||{}).length,0),fis=Object.values(S.fis).filter(x=>x>=2).length;
-  const cw=[['terminal','linux-podstawy','#5fd9a9','Terminal','Komendy Linuksa bez instalowania czegokolwiek.',`${Object.keys(S.mis).length} z ${__misje.length} misji`],['podsieci','adresacja-ipv4','#62c8ff','Podsieci','Zadania z maski, za każdym razem inne.',`${S.pod.ok} bezbłędnie`],['angielski','angielski','#c6ceff','Angielski','Fiszki, zdania, teksty, luki i pisanie.',`${fis} z ${DANE.slowka.length} fiszek`],['praktyka','informatyka-sledcza','#ff8a6b','Praktyka','Dziewięć spraw na maszynie wirtualnej.',`${lab} z ${DANE.praktyka.length*10} pytań`]];
+  const cw=[['terminal','linux-podstawy','#5fd9a9','Terminal','Komendy Linuksa bez instalowania czegokolwiek.',`${Object.keys(S.mis).length} z ${__misje.length} misji`],['podsieci','adresacja-ipv4','#62c8ff','Podsieci','Zadania z maski, za każdym razem inne.',`${S.pod.ok} bezbłędnie`],['angielski','angielski','#c6ceff','Angielski','Fiszki, zdania, teksty, luki i pisanie.',`${fis} z ${DANE.slowka.length} fiszek`],['praktyka','informatyka-sledcza','#ff8a6b','Praktyka','Najpierw przykład krok po kroku, potem sprawa do rozwiązania.',`${lab} z ${DANE.praktyka.length*10} pytań`]];
   main.innerHTML=`<section class="trasa"><div class="srodek">
   <div class="hero"><div><h1>${nast?`Następna stacja: ${nast[2]}`:'Koniec trasy. Czas na egzamin'}</h1>
   <p>${zr?`Za tobą ${zr} z ${LEKCJE.length} stacji.`:`${LEKCJE.length} ${odm(LEKCJE.length,"stacja prowadzi","stacje prowadzą","stacji prowadzi")} do trzech części testu: teorii, angielskiego i praktyki.`}</p>
@@ -59,7 +59,7 @@ WIDOKI.start=()=>{
 (async()=>{
   try{
     const j=async n=>DANE[n]=await (await fetch(`dane/${n}.json`)).json();
-    await Promise.all([...['teoria','zdania','slowka','teksty','pisanie','luki','praktyka'].map(j),...LEKCJE.map(async([id])=>{const r=await fetch(`lekcje/${id}.md`);if(!r.ok)throw Error(id);LEK[id]=await r.text()})]);
+    await Promise.all([...['teoria','zdania','slowka','teksty','pisanie','luki','praktyka','nauka'].map(j),...LEKCJE.map(async([id])=>{const r=await fetch(`lekcje/${id}.md`);if(!r.ok)throw Error(id);LEK[id]=await r.text()})]);
     licznik();pokaz();polacz();
   }catch(e){console.error(e);main.innerHTML='<div class="srodek"><h1>Nie udało się wczytać kursu</h1><p>Sprawdź internet i odśwież stronę.</p></div>'}
 })();

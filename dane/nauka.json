@@ -1,0 +1,1656 @@
+[
+{
+"id": "z0",
+"tytul": "Pierwsze kroki w maszynie",
+"start": "~",
+"lekcje": [
+"linux-podstawy"
+],
+"wstep": "Zanim zaczniesz jakąkolwiek sprawę, oswój się z terminalem. To okno, w którym wpisujesz polecenia zamiast klikać. Przerób to raz, a w dalszych przykładach nic cię nie zaskoczy.",
+"kroki": [
+{
+"t": "Otwórz terminal",
+"q": [],
+"co": [
+"Naciśnij razem **Ctrl + Alt + T** albo wpisz „Terminal” w menu programów."
+],
+"v": [
+"Zobaczysz wiersz podobny do `jan@ubuntu:~$`. Znaczy: użytkownik `jan`, komputer `ubuntu`, folder `~` (twój folder domowy). Znak `$` mówi: „czekam na polecenie”. Samego `$` nigdy nie wpisujesz."
+]
+},
+{
+"t": "Sprawdź, gdzie jesteś",
+"q": [],
+"co": [
+"Wpisz polecenie i naciśnij Enter."
+],
+"po": "Terminal zawsze „stoi” w jakimś folderze. Większość błędów początkujących to praca w złym miejscu.",
+"k": [
+"pwd",
+"ls"
+],
+"v": [
+"`pwd` pokazuje folder, w którym stoisz, a `ls` to, co w nim leży. Na liście musi być folder `nauka`. Jeśli go nie ma, wróć do przygotowania maszyny."
+],
+"w": "/home/jan\nnauka\nnauka.zip"
+},
+{
+"t": "Wejdź do folderu i rozejrzyj się",
+"q": [],
+"co": [
+"Komenda `cd` zmienia folder, a `ls -l` pokazuje szczegóły."
+],
+"k": [
+"cd ~/nauka",
+"ls -l"
+],
+"v": [
+"Każdy wiersz to jeden element. Pierwsza litera `d` oznacza folder, a `-` zwykły plik. Dalej są uprawnienia, właściciel, rozmiar w bajtach, data i nazwa.",
+"W polskim systemie zamiast `total` zobaczysz `razem`. Reszta jest taka sama."
+],
+"tk": "Którą komendą wrócisz piętro wyżej?",
+"to": "`cd ..` Dwie kropki to folder nadrzędny. Samo `cd` wraca do domowego.",
+"w": "total 40\n-rw-r--r-- 1 jan jan  268 Dec 22 09:00 CZYTAJ.txt\ndrwxrwxr-x 3 jan jan 4096 Dec 22 09:22 przyklad1\ndrwxrwxr-x 2 jan jan 4096 Dec 22 09:22 przyklad2\ndrwxrwxr-x 3 jan jan 4096 Dec 22 09:22 przyklad3\ndrwxrwxr-x 2 jan jan 4096 Dec 22 09:22 przyklad4\ndrwxrwxr-x 2 jan jan 4096 Dec 22 09:22 przyklad5\ndrwxrwxr-x 2 jan jan 4096 Dec 22 09:22 przyklad6\ndrwxrwxr-x 2 jan jan 4096 Dec 22 09:22 przyklad7\ndrwxrwxr-x 5 jan jan 4096 Dec 22 09:22 przyklad8\ndrwxrwxr-x 2 jan jan 4096 Dec 22 09:22 przyklad9"
+},
+{
+"t": "Nie przepisuj ręcznie",
+"q": [],
+"co": [
+"Wpisz początek nazwy, np. `cat CZ`, i naciśnij **Tab**. Terminal sam dokończy nazwę.",
+"**Strzałka w górę** przywołuje poprzednie polecenia. **Ctrl + Shift + V** wkleja, **Ctrl + Shift + C** kopiuje, a **Ctrl + C** przerywa polecenie, które się zawiesiło."
+],
+"po": "Tab chroni przed literówkami. Gdy nie dopowiada nazwy, to znak, że pliku tu nie ma.",
+"v": [
+"Jeśli nazwa ma spację, wpisz ją w cudzysłowie: `cat \"moj plik.txt\"`."
+]
+},
+{
+"t": "Przeczytaj plik",
+"q": [],
+"k": [
+"cat CZYTAJ.txt"
+],
+"v": [
+"`cat` wypisuje całą treść. Długi plik lepiej otworzyć przez `less nazwa`: przewijasz strzałkami, szukasz przez `/słowo`, a wychodzisz klawiszem **q**."
+],
+"w": "NAUKA - pliki do przykladow przerabianych krok po kroku\n\nprzyklad1 ... przyklad9 odpowiadaja sprawom 1-9 z zakladki Praktyka.\nNajpierw przerob przyklad razem z kursem, a potem zrob sprawe samodzielnie.\nOsoby, domeny, numery i adresy sa zmyslone, a pliki nieszkodliwe."
+},
+{
+"t": "Zrób coś jako administrator",
+"q": [],
+"co": [
+"Przed poleceniem dopisz `sudo`. System zapyta o hasło do maszyny."
+],
+"po": "Niektóre pliki i programy są tylko dla administratora, czyli konta `root`.",
+"k": [
+"whoami",
+"sudo whoami"
+],
+"v": [
+"Bez `sudo` jesteś sobą, a z `sudo` jesteś rootem. **Podczas wpisywania hasła nic się nie pojawia**, nawet gwiazdki. To normalne: wpisz i naciśnij Enter."
+],
+"w": "jan\nroot"
+},
+{
+"t": "Połącz dwie komendy",
+"q": [],
+"co": [
+"Znak `|` (potok) podaje wynik pierwszej komendy drugiej. `grep` zostawia tylko wiersze z szukanym słowem."
+],
+"k": [
+"grep -n przyklad CZYTAJ.txt",
+"ls | wc -l"
+],
+"v": [
+"`grep -n` podał numer wiersza przed dwukropkiem. `wc -l` policzył wiersze, czyli liczbę elementów w folderze."
+],
+"tk": "Jak wypisać tylko wiersze ze słowem „kurs”, bez względu na wielkość liter?",
+"to": "`grep -i kurs CZYTAJ.txt`. Opcja `-i` ignoruje wielkość liter.",
+"w": "1:NAUKA - pliki do przykladow przerabianych krok po kroku\n3:przyklad1 ... przyklad9 odpowiadaja sprawom 1-9 z zakladki Praktyka.\n4:Najpierw przerob przyklad razem z kursem, a potem zrob sprawe samodzielnie.\n10"
+},
+{
+"t": "Znajdź pomoc bez internetu",
+"q": [],
+"co": [
+"Każda komenda ma instrukcję. Pełna to `man grep` (wyjście: **q**), a krótka to `--help`."
+],
+"k": [
+"grep --help | head -8"
+],
+"v": [
+"Najpierw stoi sposób użycia (`Usage`), a pod nim opcje. Na egzaminie bez internetu to twoja jedyna ściąga, więc ćwicz szukanie już teraz."
+],
+"w": "Usage: grep [OPTION]... PATTERNS [FILE]...\nSearch for PATTERNS in each FILE.\nExample: grep -i 'hello world' menu.h main.c\nPATTERNS can contain multiple patterns separated by newlines.\n\nPattern selection and interpretation:\n  -E, --extended-regexp     PATTERNS are extended regular expressions\n  -F, --fixed-strings       PATTERNS are strings"
+},
+{
+"t": "Notuj każdą odpowiedź",
+"q": [],
+"co": [
+"Załóż plik z notatkami. Przy każdym pytaniu zapisz: gdzie znalazłeś, jaką komendą i co wyszło."
+],
+"k": [
+"echo \"z1 pytanie 1: Pulpit, ls -la, wynik: ...\" >> ~/notatki.txt",
+"cat ~/notatki.txt"
+],
+"v": [
+"Znak `>>` dopisuje wiersz na końcu pliku. Pojedynczy `>` skasowałby poprzednią treść, więc uważaj."
+],
+"w": "z1 pytanie 1: Pulpit, ls -la, wynik: ..."
+}
+],
+"schemat": [
+"`pwd` i `ls`: gdzie jestem i co tu jest",
+"`cd`: zmień folder, `cat` i `less`: czytaj",
+"Tab dokańcza nazwę, `|` łączy komendy, `sudo` daje prawa administratora"
+]
+},
+{
+"id": "z1",
+"tytul": "Folder zwykłego użytkownika",
+"start": "~/nauka/przyklad1/Pulpit",
+"lekcje": [
+"linux-podstawy",
+"linux-uprawnienia",
+"metadane",
+"szyfrowanie"
+],
+"wstep": "Masz pulpit z kilkoma plikami. Przejdziesz go od ogółu do szczegółu: co tu jest, co udaje coś innego i co jest schowane.",
+"kroki": [
+{
+"t": "Zobacz wszystko, także ukryte",
+"q": [
+1
+],
+"co": [
+"Najpierw zawsze obejrzyj cały folder."
+],
+"po": "W Linuksie plik lub folder o nazwie zaczynającej się od kropki jest ukryty. Zwykłe `ls` go nie pokaże.",
+"k": [
+"ls -la"
+],
+"v": [
+"`-l` daje szczegóły, a `-a` dokłada ukryte. Pierwsze dwa wiersze, `.` i `..`, to ten folder i folder wyżej, więc je pomijasz.",
+"Został `.prywatne`. Litera `d` na początku wiersza mówi, że to folder."
+],
+"w": "total 860\ndrwxrwxr-x 3 jan jan   4096 Dec 22 09:22 .\ndrwxrwxr-x 3 jan jan   4096 Dec 22 09:22 ..\ndrwxrwxr-x 3 jan jan   4096 Dec 22 09:22 .prywatne\n-rw-r--r-- 1 jan jan  11580 Dec 22 09:00 IMG_0007.jpg\n-rw-r--r-- 1 jan jan  11309 Dec 22 09:00 lista_zakupow.txt\n-rw-r--r-- 1 jan jan     68 Dec 22 09:00 notes.txt\n-rw-r--r-- 1 jan jan    222 Dec 22 09:00 paczka.zip\n-rw-r--r-- 1 jan jan 827531 Dec 22 09:00 podanie.docx\n-rw-r--r-- 1 jan jan   1402 Dec 22 09:00 ulotka.pdf"
+},
+{
+"t": "Zajrzyj do ukrytego folderu",
+"q": [
+1,
+4
+],
+"po": "W środku mogą być kolejne foldery. `find` pokaże całą zawartość naraz.",
+"k": [
+"find .prywatne",
+"cat .prywatne/plan.txt"
+],
+"v": [
+"Widzisz pełne ścieżki. Plik `klucz.txt` leży dwa poziomy niżej."
+],
+"w": ".prywatne\n.prywatne/plan.txt\n.prywatne/glebiej\n.prywatne/glebiej/klucz.txt\nSpotkanie w piatek o 18."
+},
+{
+"t": "Sprawdź, czym pliki są naprawdę",
+"q": [
+2
+],
+"po": "Nazwa i rozszerzenie to tylko napis. `file` czyta pierwsze bajty pliku, czyli jego sygnaturę.",
+"k": [
+"file *"
+],
+"v": [
+"Porównaj nazwę z opisem. `lista_zakupow.txt` ma być tekstem, a opis mówi `JPEG image data`. To zdjęcie z fałszywym rozszerzeniem."
+],
+"tk": "Czym jest `podanie.docx` według tej listy i czy to się zgadza z nazwą?",
+"to": "`Microsoft Word 2007+`. Zgadza się, więc ten plik nie jest podejrzany.",
+"w": "IMG_0007.jpg:      JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, Exif Standard: [TIFF image data, big-endian, direntries=8, manufacturer=Apple, model=iPhone 13, xresolution=126, yresolution=134, resolutionunit=1, GPS-Data], baseline, precision 8, 720x440, components 3\nlista_zakupow.txt: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 720x440, components 3\nnotes.txt:         ASCII text\npaczka.zip:        Zip archive data, at least v2.0 to extract, compression method=store\npodanie.docx:      Microsoft Word 2007+\nulotka.pdf:        PDF document, version 1.3, 1 page(s)"
+},
+{
+"t": "Otwórz plik właściwym programem",
+"q": [
+3
+],
+"co": [
+"Zrób kopię z poprawnym rozszerzeniem i otwórz kopię."
+],
+"po": "Pracujesz na kopii, więc oryginał zostaje nietknięty.",
+"k": [
+"cp lista_zakupow.txt /tmp/lista.jpg",
+"xdg-open /tmp/lista.jpg"
+],
+"v": [
+"`xdg-open` działa jak dwuklik. Otworzy się obraz z napisem „TO JEST OBRAZ”."
+]
+},
+{
+"t": "Dostań się do pliku administratora",
+"q": [
+4
+],
+"co": [
+"Najpierw sam zamknij plik przed sobą, żeby zobaczyć, jak to wygląda. Potem otwórz go przez `sudo`."
+],
+"k": [
+"sudo chown root:root .prywatne/glebiej/klucz.txt",
+"sudo chmod 600 .prywatne/glebiej/klucz.txt",
+"cat .prywatne/glebiej/klucz.txt",
+"sudo cat .prywatne/glebiej/klucz.txt"
+],
+"v": [
+"`Permission denied` (po polsku „Brak dostępu”) znaczy: plik istnieje, ale nie masz prawa go czytać. `sudo` to prawo daje."
+],
+"w": "cat: .prywatne/glebiej/klucz.txt: Permission denied\nKlucz: LIPA-204"
+},
+{
+"t": "Policz sumę kontrolną",
+"q": [
+5
+],
+"po": "Suma to odcisk palca pliku. Ten sam plik zawsze daje tę samą sumę, a zmiana jednego znaku daje zupełnie inną.",
+"k": [
+"sha256sum notes.txt",
+"cp notes.txt /tmp/kopia.txt && echo x >> /tmp/kopia.txt",
+"sha256sum /tmp/kopia.txt"
+],
+"v": [
+"Dopisałeś do kopii jedną literę i suma nie ma już nic wspólnego z pierwszą. Gdy pytanie prosi o „pierwsze 8 znaków”, przepisujesz tylko początek."
+],
+"w": "18cc91dcb357639f0e5a199ec23940589aa9a44228893b4894ae538d082b7718  notes.txt\nf858c569b8327cdcbb6b93185897b37ff085d854e2ccbbcb85b43f6152b5389d  /tmp/kopia.txt"
+},
+{
+"t": "Odczytaj dane ukryte w zdjęciu",
+"q": [
+6
+],
+"po": "Aparat dopisuje do zdjęcia metadane: model, datę, a czasem miejsce.",
+"k": [
+"exiftool IMG_0007.jpg | grep -E 'Make|Model|Original|GPS Pos'"
+],
+"v": [
+"Bez `grep` zobaczysz kilkadziesiąt wierszy. `Make` to producent, `Camera Model Name` model, a `Date/Time Original` chwila zrobienia zdjęcia. Data pliku to co innego: zmienia się przy kopiowaniu."
+],
+"w": "Make                            : Apple\nCamera Model Name               : iPhone 13\nDate/Time Original              : 2026:01:17 13:05:22\nGPS Position                    : 49 deg 17' 57.12\" N, 19 deg 56' 58.56\" E"
+},
+{
+"t": "Zamień współrzędne na miejsce",
+"q": [
+7
+],
+"co": [
+"Poproś o współrzędne w stopniach dziesiętnych. Opcja `-n` wyłącza opis słowny."
+],
+"k": [
+"exiftool -n -GPSLatitude -GPSLongitude IMG_0007.jpg"
+],
+"v": [
+"Pierwsza liczba to szerokość (północ), druga to długość (wschód). Z internetem wklejasz `49.2992, 19.9496` do mapy.",
+"Bez internetu porównujesz ze znanymi miastami. Kraków to 50,1 i 19,9. Długość jest ta sama, a szerokość mniejsza o 0,8 stopnia, czyli około 90 km na południe. To **Zakopane**."
+],
+"w": "GPS Latitude                    : 49.2992\nGPS Longitude                   : 19.9496"
+},
+{
+"t": "Sprawdź metadane dokumentu",
+"q": [
+8
+],
+"k": [
+"exiftool podanie.docx | grep -E 'Modified By|Pages|Words|Characters|Company'"
+],
+"v": [
+"Dokument pamięta, kto go ostatnio zapisał, ile ma stron, słów i znaków (`Characters`). Plik docx to tak naprawdę archiwum zip, więc te dane da się też zobaczyć po rozpakowaniu."
+],
+"w": "Last Modified By                : biblioteka2\nPages                           : 1\nWords                           : 7\nCharacters                      : 52\nCompany                         : Biblioteka"
+},
+{
+"t": "Znajdź schowane hasło",
+"q": [
+9
+],
+"po": "W notatkach stoi, że hasło zostało w ulotce. Na stronie PDF go nie widać, ale może być w bajtach pliku.",
+"k": [
+"cat notes.txt",
+"strings ulotka.pdf | grep -i haslo",
+"echo 'SmFyemViaW5hNw==' | base64 -d; echo"
+],
+"v": [
+"`strings` wyciąga czytelny tekst z dowolnego pliku. Napis kończący się na `==` to prawie zawsze Base64. `base64 -d` zamienia go z powrotem na tekst."
+],
+"w": "Do zrobienia:\n- oddac ksiazki\n- haslo do paczki zostawilem w ulotce\n% haslo_paczka: SmFyemViaW5hNw==\nJarzebina7"
+},
+{
+"t": "Otwórz archiwum i policz kwoty",
+"q": [
+10
+],
+"k": [
+"7z x -y -pJarzebina7 -o/tmp/paczka paczka.zip | tail -4",
+"cat /tmp/paczka/wydatki.csv",
+"awk -F';' 'NR>1 {s += $4} END {print s}' /tmp/paczka/wydatki.csv"
+],
+"v": [
+"Hasło piszesz zaraz po `-p`, bez spacji. `awk` czyta się tak: kolumny dzieli średnik (`-F';'`), pomiń pierwszy wiersz (`NR>1`), dodawaj czwartą kolumnę (`$4`), a na końcu wypisz sumę."
+],
+"tk": "Jak zsumować trzecią kolumnę, czyli liczbę sztuk?",
+"to": "`awk -F';' 'NR>1 {s += $3} END {print s}' /tmp/paczka/wydatki.csv` daje 6.",
+"w": "Everything is Ok\n\nSize:       54\nCompressed: 222\nlp;co;ile;kwota\n1;chleb;2;12\n2;bilet;1;40\n3;kawa;3;45\n97"
+}
+],
+"schemat": [
+"`ls -la` i `find`: co tu jest, także ukryte",
+"`file`: czym plik jest naprawdę",
+"`exiftool`: metadane, `strings`: tekst schowany w pliku",
+"`sha256sum`: odcisk palca, zanim cokolwiek zmienisz"
+]
+},
+{
+"id": "z2",
+"tytul": "Obraz pendrive'a",
+"start": "~/nauka/przyklad2",
+"lekcje": [
+"informatyka-sledcza",
+"podstawy-komputera"
+],
+"wstep": "Plik `pendrive.dd` to kopia całego nośnika, bajt po bajcie, razem ze skasowanymi plikami. Zbadasz go narzędziami Sleuth Kit, a na końcu tym samym sposobem w Autopsy.",
+"kroki": [
+{
+"t": "Sprawdź, czy kopia jest nienaruszona",
+"q": [
+4
+],
+"po": "To pierwsza rzecz przy każdym obrazie. Jeśli suma się nie zgadza, dalsza analiza nic nie znaczy.",
+"k": [
+"ls -l",
+"sha256sum pendrive.dd",
+"sha256sum -c pendrive.dd.sha256"
+],
+"v": [
+"Plik `.sha256` zawiera sumę zapisaną przy kopiowaniu. `OK` znaczy, że obraz się od tego czasu nie zmienił."
+],
+"w": "total 11268\n-rw-r--r-- 1 jan jan 11534336 Dec 22 09:00 pendrive.dd\n-rw-r--r-- 1 jan jan       78 Dec 22 09:00 pendrive.dd.sha256\nbda54e73e37928a13d7f328d400bea09df50c3cdbdbe2067de7e50bff0ecfabb  pendrive.dd\npendrive.dd: OK"
+},
+{
+"t": "Znajdź partycję",
+"q": [
+2
+],
+"po": "Na początku nośnika jest tablica partycji. Mówi, od którego sektora zaczynają się dane.",
+"k": [
+"mmls pendrive.dd"
+],
+"v": [
+"Szukasz wiersza z nazwą systemu plików, tutaj `DOS FAT16`. W kolumnie **Start** jest `0000002048`. Tę liczbę podasz w każdej następnej komendzie po `-o` (offset, przesunięcie)."
+],
+"w": "DOS Partition Table\nOffset Sector: 0\nUnits are in 512-byte sectors\n\n      Slot      Start        End          Length       Description\n000:  Meta      0000000000   0000000000   0000000001   Primary Table (#0)\n001:  -------   0000000000   0000002047   0000002048   Unallocated\n002:  000:000   0000002048   0000022527   0000020480   DOS FAT16 (0x06)"
+},
+{
+"t": "Sprawdź system plików i etykietę",
+"q": [
+1,
+3
+],
+"k": [
+"fsstat -o 2048 pendrive.dd | head -8"
+],
+"v": [
+"`File System Type` to system plików, a `Volume Label` nazwa, którą widać w Windows przy literze dysku."
+],
+"tk": "Co się stanie, gdy zapomnisz o `-o 2048`?",
+"to": "Komenda zgłosi, że nie rozpoznaje systemu plików, bo zacznie czytać od tablicy partycji. To najczęstsza pomyłka w tym zadaniu.",
+"w": "FILE SYSTEM INFORMATION\n--------------------------------------------\nFile System Type: FAT16\n\nOEM Name: mkfs.fat\nVolume ID: 0x20260117\nVolume Label (Boot Sector): PENDRIVE   \nVolume Label (Root Directory): PENDRIVE   "
+},
+{
+"t": "Wypisz wszystkie pliki",
+"q": [
+5,
+6
+],
+"k": [
+"fls -r -p -o 2048 pendrive.dd"
+],
+"v": [
+"`-r` wchodzi do folderów, a `-p` pokazuje pełne ścieżki. `r/r` to plik, `d/d` folder. Liczba przed dwukropkiem to **numer pliku**, zaraz się przyda.",
+"**Gwiazdka `*` oznacza plik skasowany.** Pozycje zaczynające się od `$` to dane samego systemu plików, więc je pomijasz."
+],
+"w": "r/r 3:\tPENDRIVE    (Volume Label Entry)\nd/d 5:\tPraca\nr/r 517:\tPraca/grafik.txt\nr/r 518:\tPraca/ceny.csv\nr/r * 521:\tPraca/stare_haslo.txt\nd/d 7:\tZdjecia\nr/r 581:\tZdjecia/pies.jpg\nr/r * 582:\tZdjecia/_ilet.jpg\nr/r 583:\tZdjecia/dzwonek.mp3\nr/r 8:\tczytaj.txt\nv/v 326979:\t$MBR\nv/v 326980:\t$FAT1\nv/v 326981:\t$FAT2\nV/V 326982:\t$OrphanFiles"
+},
+{
+"t": "Zostaw tylko skasowane",
+"q": [
+5,
+6
+],
+"k": [
+"fls -r -p -d -o 2048 pendrive.dd"
+],
+"v": [
+"`-d` zostawia tylko skasowane. Są dwa. Drugi nazywa się `_ilet.jpg`: FAT przy kasowaniu zamazuje pierwszą literę krótkiej nazwy. Z reszty zgadniesz, że był to „bilet”."
+],
+"w": "r/r * 521:\tPraca/stare_haslo.txt\nr/r * 582:\tZdjecia/_ilet.jpg"
+},
+{
+"t": "Przeczytaj skasowany plik tekstowy",
+"q": [
+7
+],
+"co": [
+"Podaj komendzie `icat` numer pliku z poprzedniego kroku."
+],
+"po": "Kasowanie usuwa tylko wpis w spisie. Treść zostaje, dopóki coś jej nie nadpisze.",
+"k": [
+"icat -o 2048 pendrive.dd 521"
+],
+"v": [
+"Widzisz treść pliku `stare_haslo.txt`, którego „nie ma” na nośniku."
+],
+"w": "Szafa 12\nkod: 5519"
+},
+{
+"t": "Odzyskaj skasowane zdjęcie",
+"q": [
+8
+],
+"co": [
+"Zdjęcia nie da się czytać w terminalu, więc zapisz je do pliku. Znak `>` kieruje wynik do pliku."
+],
+"k": [
+"icat -o 2048 pendrive.dd 582 > /tmp/bilet.jpg",
+"file /tmp/bilet.jpg",
+"xdg-open /tmp/bilet.jpg"
+],
+"v": [
+"`file` potwierdza, że to poprawny JPEG. Na obrazie jest napis „BILET: KOLEJ TESTOWA”."
+],
+"w": "/tmp/bilet.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 620x320, components 3"
+},
+{
+"t": "Policz sumę pliku z obrazu",
+"q": [
+9
+],
+"co": [
+"Połącz `icat` z `md5sum` przez `|`, bez zapisywania na dysk."
+],
+"k": [
+"icat -o 2048 pendrive.dd 518 | md5sum"
+],
+"v": [
+"Kreska `-` w wyniku znaczy, że dane przyszły z potoku. Nie kopiuj treści myszą do nowego pliku: zmienią się końce wierszy i suma wyjdzie inna."
+],
+"w": "4d87b979fcc0663a7860cd8c0ccc2099  -"
+},
+{
+"t": "Wyłap plik, który udaje inny",
+"q": [
+10
+],
+"po": "Pendrive ma „dzwonek” w folderze ze zdjęciami. Warto sprawdzić, czy to naprawdę muzyka.",
+"k": [
+"icat -o 2048 pendrive.dd 583 | file -",
+"icat -o 2048 pendrive.dd 583 > /tmp/dzwonek.png",
+"xdg-open /tmp/dzwonek.png"
+],
+"v": [
+"Rozszerzenie mówi mp3, a treść to `PNG image data`. Po otwarciu widać napis „NAPIS: ZIELONY-LAS”."
+],
+"w": "/dev/stdin: PNG image data, 560 x 320, 8-bit/color RGB, non-interlaced"
+},
+{
+"t": "To samo w Autopsy",
+"q": [
+5,
+6,
+7
+],
+"co": [
+"Wpisz `sudo autopsy` i nie zamykaj tego okna. W przeglądarce otwórz `http://localhost:9999/autopsy`.",
+"Klikaj po kolei: **New Case** (nazwa bez spacji) → **Add Host** → **Add Image** → **Add Image File**. Wpisz pełną ścieżkę `/home/TWOJA_NAZWA/nauka/przyklad2/pendrive.dd`, zaznacz **Disk** i **Next**, potem **Add** i **OK**.",
+"Zaznacz wiersz `C:/`, kliknij **Analyze**, potem **File Analysis**, a po lewej **All Deleted Files**."
+],
+"v": [
+"Skasowane pliki są na czerwono. Po kliknięciu nazwy na dole pojawia się treść. Kolumna **Meta** to ten sam numer, który podawałeś do `icat`."
+],
+"img": "autopsy.webp",
+"alt": "Autopsy: lista skasowanych plików i treść pliku stare_haslo.txt"
+}
+],
+"schemat": [
+"`sha256sum` → `mmls` → `fsstat` → `fls` → `icat`, zawsze w tej kolejności",
+"Offset z `mmls` wpisujesz po `-o` w każdej komendzie",
+"Numer pliku z `fls` podajesz na końcu `icat`"
+]
+},
+{
+"id": "z3",
+"tytul": "Serwis rowerowy i jego baza",
+"start": "~/nauka/przyklad3",
+"lekcje": [
+"bazy-danych",
+"czytanie-kodu"
+],
+"wstep": "Masz kopię plików strony i kopię bazy danych, tak jak po zabezpieczeniu serwera. Układ jest taki sam jak w WordPressie: tam szukasz najpierw ustawień, potem ludzi, wpisów i komentarzy.",
+"kroki": [
+{
+"t": "Przeczytaj plik z ustawieniami",
+"q": [
+1,
+2
+],
+"po": "Strona musi wiedzieć, jak połączyć się z bazą. Dlatego nazwa bazy, login i hasło leżą w pliku `wp-config.php`.",
+"k": [
+"ls -R",
+"cat www/wp-config.php"
+],
+"v": [
+"`DB_NAME` to nazwa bazy, `DB_USER` i `DB_PASSWORD` to login i hasło. Zmienna `$table_prefix` mówi, od czego zaczynają się nazwy tabel. Zwykle to `wp_`, ale tutaj `rw_`."
+],
+"w": ".:\nbaza.sql\nwww\n\n./www:\nwp-config.php\n<?php\n// Konfiguracja serwisu (uklad jak w WordPressie)\ndefine( 'DB_NAME', 'rowery_baza' );\ndefine( 'DB_USER', 'rowery' );\ndefine( 'DB_PASSWORD', 'Szprycha_24' );\ndefine( 'DB_HOST', 'localhost' );\n$table_prefix = 'rw_';"
+},
+{
+"t": "Wczytaj kopię bazy",
+"q": [],
+"co": [
+"Plik `.sql` to lista poleceń, które odtwarzają bazę. Znak `<` podaje go programowi bazy."
+],
+"k": [
+"sudo mariadb < baza.sql",
+"sudo mariadb -e \"SHOW DATABASES\""
+],
+"v": [
+"Pierwsza komenda nic nie wypisuje, i to dobrze: brak komunikatu oznacza brak błędu. Na liście jest `rowery_baza`."
+],
+"w": "Database\ninformation_schema\nmysql\nperformance_schema\nphpmyadmin\nrowery_baza\nsys"
+},
+{
+"t": "Zaloguj się do phpMyAdmina",
+"q": [
+5
+],
+"co": [
+"Otwórz `http://localhost/phpmyadmin/` i wpisz login `rowery` oraz hasło `Szprycha_24` z pliku ustawień.",
+"Po lewej kliknij bazę `rowery_baza`, a potem tabelę `rw_posts`."
+],
+"v": [
+"Każda tabela to arkusz. Kolumna `post_author` nie zawiera nazwiska, tylko **numer** użytkownika. Kolumna `post_status` mówi, czy wpis widać na stronie."
+],
+"img": "phpmyadmin.webp",
+"alt": "phpMyAdmin: tabela rw_posts z sześcioma wpisami"
+},
+{
+"t": "Zadaj pierwsze pytanie w SQL",
+"q": [
+5
+],
+"co": [
+"W phpMyAdminie kliknij zakładkę **SQL** i wklej zapytanie. Można też w terminalu, jak poniżej."
+],
+"po": "Klikanie wystarcza przy sześciu wierszach. Przy sześciu tysiącach potrzebujesz zapytań.",
+"k": [
+"sudo mariadb -t rowery_baza -e \"SELECT COUNT(*) FROM rw_users\"",
+"sudo mariadb -t rowery_baza -e \"SELECT ID, user_login, user_email FROM rw_users\""
+],
+"v": [
+"Czytaj od końca: z tabeli `rw_users` (FROM) weź te kolumny (SELECT). `COUNT(*)` zamiast wierszy podaje ich liczbę."
+],
+"w": "+----------+\n| COUNT(*) |\n+----------+\n|        4 |\n+----------+\n+----+-------------+------------------------+\n| ID | user_login  | user_email             |\n+----+-------------+------------------------+\n|  1 | szef_sklepu | biuro@rowery.example   |\n|  2 | pawel_opony | pawel.o@poczta.example |\n|  3 | magda       | magda@poczta.example   |\n|  4 | swiezak     | swiezak@poczta.example |\n+----+-------------+------------------------+"
+},
+{
+"t": "Znajdź wpisy, których nie widać na stronie",
+"q": [
+6,
+10
+],
+"co": [
+"Dodaj warunek po słowie `WHERE`."
+],
+"k": [
+"sudo mariadb -t rowery_baza -e \"SELECT post_title, post_status FROM rw_posts WHERE post_status <> 'publish'\""
+],
+"v": [
+"`<>` znaczy „różne od”. `private` to wpis tylko dla obsługi, a `draft` to nieopublikowany szkic. Na stronie nie zobaczysz żadnego z nich."
+],
+"w": "+------------------------+-------------+\n| post_title             | post_status |\n+------------------------+-------------+\n| Inwentaryzacja w lutym | private     |\n| Lancuch z odzysku      | draft       |\n+------------------------+-------------+"
+},
+{
+"t": "Ustal, kto jest administratorem",
+"q": [
+3
+],
+"po": "Nazwa wyświetlana nic nie znaczy, bo każdy może nazwać się „Administrator”. Prawdziwa rola jest w tabeli `usermeta`.",
+"k": [
+"sudo mariadb -t rowery_baza -e \"SELECT user_id, meta_value FROM rw_usermeta WHERE meta_key = 'rw_capabilities'\"",
+"sudo mariadb -t rowery_baza -e \"SELECT ID, user_login, display_name FROM rw_users\""
+],
+"v": [
+"Słowo `administrator` stoi przy numerze **1**. W tabeli użytkowników numer 1 to `szef_sklepu`. Konto `pawel_opony` tylko udaje: wyświetla się jako „Administrator”, ale ma rolę `author`."
+],
+"w": "+---------+---------------------------------+\n| user_id | meta_value                      |\n+---------+---------------------------------+\n|       1 | a:1:{s:13:\"administrator\";b:1;} |\n|       2 | a:1:{s:6:\"author\";b:1;}         |\n|       3 | a:1:{s:10:\"subscriber\";b:1;}    |\n|       4 | a:1:{s:10:\"subscriber\";b:1;}    |\n+---------+---------------------------------+\n+----+-------------+---------------+\n| ID | user_login  | display_name  |\n+----+-------------+---------------+\n|  1 | szef_sklepu | Szef          |\n|  2 | pawel_opony | Administrator |\n|  3 | magda       | magda         |\n|  4 | swiezak     | swiezak       |\n+----+-------------+---------------+"
+},
+{
+"t": "Znajdź autora wpisu",
+"q": [
+4
+],
+"co": [
+"Idź po numerze: wpis → `post_author` → użytkownik."
+],
+"k": [
+"sudo mariadb -t rowery_baza -e \"SELECT post_author, post_title, post_content FROM rw_posts WHERE post_title LIKE '%Opony%'\"",
+"sudo mariadb -t rowery_baza -e \"SELECT user_login, user_email FROM rw_users WHERE ID = 2\""
+],
+"v": [
+"`LIKE '%Opony%'` szuka słowa w dowolnym miejscu. W treści ogłoszenia jest inny adres niż w bazie. Ten z treści autor mógł zmyślić, a ten z bazy podał przy rejestracji."
+],
+"w": "+-------------+-------------------+---------------------------------------+\n| post_author | post_title        | post_content                          |\n+-------------+-------------------+---------------------------------------+\n|           2 | Opony prawie nowe | Pisz na opony-tanio@falszywka.example |\n+-------------+-------------------+---------------------------------------+\n+-------------+------------------------+\n| user_login  | user_email             |\n+-------------+------------------------+\n| pawel_opony | pawel.o@poczta.example |\n+-------------+------------------------+"
+},
+{
+"t": "Ustaw po dacie i weź pierwszy",
+"q": [
+7
+],
+"k": [
+"sudo mariadb -t rowery_baza -e \"SELECT user_login, user_registered FROM rw_users ORDER BY user_registered DESC LIMIT 1\""
+],
+"v": [
+"`ORDER BY … DESC` sortuje od najnowszych, a `LIMIT 1` zostawia jeden wiersz."
+],
+"tk": "Jak znaleźć konto założone jako pierwsze?",
+"to": "Zamień `DESC` na `ASC`. Wyjdzie `szef_sklepu`.",
+"w": "+------------+---------------------+\n| user_login | user_registered     |\n+------------+---------------------+\n| swiezak    | 2026-02-01 20:41:00 |\n+------------+---------------------+"
+},
+{
+"t": "Sprawdź, skąd ktoś komentował",
+"q": [
+8
+],
+"k": [
+"sudo mariadb -t rowery_baza -e \"SELECT comment_author, comment_author_IP, comment_date FROM rw_comments WHERE comment_author = 'pawel_opony'\""
+],
+"v": [
+"WordPress zapisuje adres IP przy każdym komentarzu. Z adresem i dokładnym czasem można pytać operatora, kto go wtedy używał."
+],
+"w": "+----------------+-------------------+---------------------+\n| comment_author | comment_author_IP | comment_date        |\n+----------------+-------------------+---------------------+\n| pawel_opony    | 198.51.100.140    | 2025-12-12 11:30:00 |\n+----------------+-------------------+---------------------+"
+},
+{
+"t": "Policz z dwoma warunkami",
+"q": [
+9
+],
+"k": [
+"sudo mariadb -t rowery_baza -e \"SELECT COUNT(*) FROM rw_posts WHERE post_author = 2 AND post_status = 'publish'\""
+],
+"v": [
+"`AND` wymaga obu warunków. Użytkownik numer 2 ma trzy wpisy, ale jeden to szkic, więc wynik to 2."
+],
+"w": "+----------+\n| COUNT(*) |\n+----------+\n|        2 |\n+----------+"
+}
+],
+"schemat": [
+"Najpierw `wp-config.php`: baza, login, hasło, prefiks",
+"Rola jest w `usermeta`, a nie w nazwie wyświetlanej",
+"`SELECT` co, `FROM` skąd, `WHERE` jaki warunek, `ORDER BY` kolejność"
+]
+},
+{
+"id": "z4",
+"tytul": "Podejrzany e-mail",
+"start": "~/nauka/przyklad4",
+"lekcje": [
+"oszustwa",
+"domeny-whois",
+"szyfrowanie"
+],
+"wstep": "Dwa pliki `.eml` to całe wiadomości razem z niewidocznymi nagłówkami. To zwykły tekst, więc wystarczy terminal. Ustalisz, skąd naprawdę przyszła wiadomość i dokąd prowadzi link.",
+"kroki": [
+{
+"t": "Obejrzyj budowę wiadomości",
+"q": [],
+"k": [
+"cat -n prad.eml | head -26"
+],
+"v": [
+"Do pierwszego pustego wiersza są **nagłówki**, a dalej **treść**. `cat -n` dodał numery wierszy, które zaraz się przydadzą.",
+"Wiersz zaczynający się od odstępu należy do nagłówka nad nim."
+],
+"w": "     1\tReturn-Path: <wysylka@platnosc-24.example>\n     2\tDelivered-To: ewa.kos@poczta.example\n     3\tReceived: from mx.poczta.example (mx.poczta.example [192.0.2.25])\n     4\t\tby imap.poczta.example with ESMTPS id 5E1F;\n     5\t\tMon, 02 Feb 2026 08:14:09 +0100\n     6\tReceived: from tania-poczta.example (tania-poczta.example [198.51.100.61])\n     7\t\tby mx.poczta.example with ESMTP id 41AC;\n     8\t\tMon, 02 Feb 2026 08:14:07 +0100\n     9\tReceived: from LAPTOP-9QX (unknown [203.0.113.27])\n    10\t\tby tania-poczta.example with ESMTPA id 0B7;\n    11\t\tMon, 02 Feb 2026 07:14:03 +0000\n    12\tAuthentication-Results: mx.poczta.example;\n    13\t\tspf=softfail smtp.mailfrom=platnosc-24.example;\n    14\t\tdkim=none; dmarc=fail header.from=energia-dom.example\n    15\tFrom: \"Energia Dom\" <faktury@energia-dom.example>\n    16\tReply-To: windykacja.pilne@skrzynka.example\n    17\tTo: ewa.kos@poczta.example\n    18\tSubject: =?UTF-8?B?T2TFgsSFY3plbmllIHByxIVkdTogemFsZWfFgm/Fm8SHIDQ3LDIwIHrFgg==?=\n    19\tDate: Mon, 02 Feb 2026 07:14:02 +0000\n    20\tMIME-Version: 1.0\n    21\tContent-Type: multipart/mixed; boundary=\"=_ab\"\n    22\t\n    23\t--=_ab\n    24\tContent-Type: text/html; charset=\"utf-8\"\n    25\tContent-Transfer-Encoding: base64\n    26\t"
+},
+{
+"t": "Odtwórz trasę wiadomości",
+"q": [
+1
+],
+"po": "Każdy serwer dopisuje swój nagłówek `Received` **na górze**. Najstarszy, najbliżej nadawcy, jest więc na dole.",
+"k": [
+"grep -A2 '^Received' prad.eml"
+],
+"v": [
+"Czytaj od dołu: komputer `LAPTOP-9QX` o adresie `203.0.113.27` → serwer `tania-poczta.example` → serwer odbiorcy. Szukany adres nadawcy jest w **ostatnim** wpisie, w nawiasie kwadratowym."
+],
+"w": "Received: from mx.poczta.example (mx.poczta.example [192.0.2.25])\n\tby imap.poczta.example with ESMTPS id 5E1F;\n\tMon, 02 Feb 2026 08:14:09 +0100\nReceived: from tania-poczta.example (tania-poczta.example [198.51.100.61])\n\tby mx.poczta.example with ESMTP id 41AC;\n\tMon, 02 Feb 2026 08:14:07 +0100\nReceived: from LAPTOP-9QX (unknown [203.0.113.27])\n\tby tania-poczta.example with ESMTPA id 0B7;\n\tMon, 02 Feb 2026 07:14:03 +0000"
+},
+{
+"t": "Porównaj trzy adresy",
+"q": [
+2,
+3
+],
+"k": [
+"grep -E '^(From|Reply-To|Return-Path)' prad.eml"
+],
+"v": [
+"`From` to tylko napis, który nadawca wpisał sam. `Return-Path` pokazuje, skąd wiadomość wysłano. `Reply-To` to adres, na który pójdzie odpowiedź.",
+"Prawdziwa firma ma zwykle wszędzie tę samą domenę. Tutaj są trzy różne."
+],
+"w": "Return-Path: <wysylka@platnosc-24.example>\nFrom: \"Energia Dom\" <faktury@energia-dom.example>\nReply-To: windykacja.pilne@skrzynka.example"
+},
+{
+"t": "Odkoduj temat",
+"q": [
+4
+],
+"po": "Polskie litery w nagłówku są zakodowane. `=?UTF-8?B?` znaczy: dalej jest Base64, aż do `?=`.",
+"k": [
+"grep '^Subject' prad.eml",
+"echo 'T2TFgsSFY3plbmllIHByxIVkdTogemFsZWfFgm/Fm8SHIDQ3LDIwIHrFgg==' | base64 -d; echo"
+],
+"v": [
+"Do `echo` wklejasz tylko środek, bez `=?UTF-8?B?` z przodu i `?=` z tyłu."
+],
+"w": "Subject: =?UTF-8?B?T2TFgsSFY3plbmllIHByxIVkdTogemFsZWfFgm/Fm8SHIDQ3LDIwIHrFgg==?=\nOdłączenie prądu: zaległość 47,20 zł"
+},
+{
+"t": "Sprawdź wynik kontroli serwera",
+"q": [
+5,
+10
+],
+"k": [
+"grep -A2 '^Authentication-Results' prad.eml szkola.eml"
+],
+"v": [
+"Trzy testy: **SPF** (czy serwer miał prawo wysyłać), **DKIM** (czy podpis się zgadza) i **DMARC** (czy domena w `From` pasuje). W `szkola.eml` wszędzie jest `pass`. W `prad.eml` nie przeszedł żaden.",
+"`softfail` to łagodniejsza wersja `fail`: „raczej nie powinien wysyłać”."
+],
+"w": "prad.eml:Authentication-Results: mx.poczta.example;\nprad.eml-\tspf=softfail smtp.mailfrom=platnosc-24.example;\nprad.eml-\tdkim=none; dmarc=fail header.from=energia-dom.example\n--\nszkola.eml:Authentication-Results: mx.poczta.example;\nszkola.eml-\tspf=pass smtp.mailfrom=szkola5.example;\nszkola.eml-\tdkim=pass header.d=szkola5.example; dmarc=pass header.from=szkola5.example"
+},
+{
+"t": "Odczytaj treść i link",
+"q": [
+6
+],
+"co": [
+"Treść jest w Base64 w wierszach 27–30. `sed -n` wycina podane wiersze, a `base64 -di` je odkodowuje."
+],
+"k": [
+"sed -n '27,30p' prad.eml | base64 -di; echo"
+],
+"v": [
+"Link ma dwie części: `href=\"…\"` to miejsce, do którego **naprawdę** prowadzi, a tekst między `>` i `<` to tylko napis dla ofiary."
+],
+"w": "<html><body><p>Szanowny Kliencie,</p><p>masz zaległość 47,20 zł. Prąd zostanie odłączony jutro.</p><p><a href=\"http://energia-dom.example.platnosc-24.example/z\">https://energia-dom.example/faktura</a></p></body></html>"
+},
+{
+"t": "Znajdź prawdziwą domenę",
+"q": [
+6
+],
+"co": [
+"Weź adres z `href` do pierwszego ukośnika: `energia-dom.example.platnosc-24.example`. Czytaj **od końca**."
+],
+"v": [
+"Domena główna to dwa ostatnie człony: `platnosc-24.example`. Wszystko przed nimi właściciel dopisał, żeby wyglądało znajomo."
+],
+"tk": "Jaka jest domena główna w `bank.example.logowanie-24.example`?",
+"to": "`logowanie-24.example`. Słowo „bank” z przodu niczego nie dowodzi."
+},
+{
+"t": "Wyciągnij załącznik",
+"q": [
+7,
+9
+],
+"co": [
+"Znajdź nazwę, a potem wiersz z treścią załącznika. Tutaj to wiersz 36."
+],
+"k": [
+"grep -n filename prad.eml",
+"sed -n '36p' prad.eml | base64 -di > /tmp/faktura_prad.pdf",
+"file /tmp/faktura_prad.pdf",
+"cat /tmp/faktura_prad.pdf"
+],
+"v": [
+"Nazwa obiecuje PDF, a `file` mówi `ASCII text`, więc wystarczy `cat`. Pliku o nieznanym typie nie otwieraj dwuklikiem."
+],
+"w": "34:Content-Disposition: attachment; filename=\"faktura_prad.pdf\"\n/tmp/faktura_prad.pdf: ASCII text, with CRLF line terminators\nFaktura za prad\nNumer: 77/2026\nKod klienta: QK-3090"
+},
+{
+"t": "Policz sumę załącznika",
+"q": [
+8
+],
+"k": [
+"sha256sum /tmp/faktura_prad.pdf"
+],
+"v": [
+"Po tej sumie sprawdzisz w bazach, czy plik jest znany jako złośliwy, bez wysyłania go komukolwiek."
+],
+"w": "1ebf359723494d4c9a0ad2e2b3dcf0e10b0dd294ddc8199c5e359f80aa6d6fbc  /tmp/faktura_prad.pdf"
+}
+],
+"schemat": [
+"`Received` czytaj od dołu",
+"`From` to napis. Liczą się `Return-Path`, `Reply-To` i wynik SPF",
+"Domenę czytaj od końca, a link sprawdzaj w `href`"
+]
+},
+{
+"id": "z5",
+"tytul": "Nagranie ruchu z domowej sieci",
+"start": "~/nauka/przyklad5",
+"lekcje": [
+"tcp-ip",
+"domeny-whois",
+"zarzadzanie-siecia"
+],
+"wstep": "Plik `dom.pcap` to nagranie wszystkiego, co przeszło przez sieć. Otworzysz go w Wiresharku. Cała sztuka to dobrać filtr, który z setek pakietów zostawi kilka ważnych.",
+"kroki": [
+{
+"t": "Otwórz nagranie i poznaj okno",
+"q": [],
+"k": [
+"wireshark dom.pcap &"
+],
+"v": [
+"**1** to pole filtra. **2** to lista pakietów, jeden wiersz na pakiet. **3** to szczegóły zaznaczonego pakietu, które rozwijasz strzałkami. **4** to surowe bajty.",
+"Znak `&` na końcu polecenia uruchamia program w tle, więc terminal zostaje wolny."
+],
+"img": "wireshark-okno.webp",
+"alt": "Okno Wiresharka: pole filtra, lista pakietów, szczegóły i bajty"
+},
+{
+"t": "Zobacz, co w ogóle jest w nagraniu",
+"q": [],
+"co": [
+"W Wiresharku kliknij **Statistics → Protocol Hierarchy**. W terminalu to samo daje `tshark`."
+],
+"po": "Zanim zaczniesz filtrować, sprawdź, jakie protokoły są w środku.",
+"k": [
+"tshark -r dom.pcap -q -z io,phs"
+],
+"v": [
+"Jest DHCP, DNS, HTTP, FTP i TLS. Każdy odpowie na inne pytanie."
+],
+"w": "\n===================================================================\nProtocol Hierarchy Statistics\nFilter: \n\neth                                      frames:74 bytes:5919\n  ip                                     frames:74 bytes:5919\n    udp                                  frames:10 bytes:1781\n      dhcp                               frames:4 bytes:1226\n      dns                                frames:6 bytes:555\n    tcp                                  frames:64 bytes:4138\n      http                               frames:4 bytes:689\n        data-text-lines                  frames:1 bytes:140\n        urlencoded-form                  frames:1 bytes:273\n      ftp                                frames:10 bytes:660\n        ftp.current-working-directory    frames:10 bytes:660\n      tls                                frames:1 bytes:143\n==================================================================="
+},
+{
+"t": "Ustal nazwę i adres MAC komputera",
+"q": [
+1,
+2
+],
+"co": [
+"Wpisz filtr `dhcp` i naciśnij Enter. Kliknij pakiet **Request**, a na dole rozwiń **Dynamic Host Configuration Protocol → Option: Host Name**."
+],
+"po": "Komputer po podłączeniu prosi o adres i przy okazji się przedstawia.",
+"k": [
+"tshark -r dom.pcap -Y dhcp -T fields -e eth.src -e dhcp.option.hostname -e dhcp.option.domain_name_server"
+],
+"v": [
+"Pierwsza kolumna to adres MAC nadawcy, druga jego nazwa: `LAPTOP-TOMEK`. W oknie adres MAC jest w wierszu **Ethernet II**, pole **Source**.",
+"Trzecia kolumna to serwer DNS, który przydzielił router."
+],
+"w": "08:00:27:33:c0:0a\tLAPTOP-TOMEK\t\n0a:00:27:00:05:01\t\t10.0.5.2\n08:00:27:33:c0:0a\tLAPTOP-TOMEK\t\n0a:00:27:00:05:01\t\t10.0.5.2"
+},
+{
+"t": "Zobacz, o jakie strony pytał",
+"q": [
+3,
+5
+],
+"co": [
+"Filtr: `dns`."
+],
+"k": [
+"tshark -r dom.pcap -Y dns"
+],
+"v": [
+"`Standard query` to pytanie o nazwę, a `response` odpowiedź z adresem IP. Adres, **do** którego idą pytania (`10.0.5.2`), to serwer DNS. Adres na końcu odpowiedzi należy do strony."
+],
+"w": "    5   0.460000    10.0.5.41 → 10.0.5.2     DNS 77 Standard query 0xc739 A konto-gry.example\n    6   0.480000     10.0.5.2 → 10.0.5.41    DNS 110 Standard query response 0xc739 A konto-gry.example A 198.51.100.210\n   21   1.160000    10.0.5.41 → 10.0.5.2     DNS 73 Standard query 0xc73b A pliki.example\n   22   1.180000     10.0.5.2 → 10.0.5.41    DNS 102 Standard query response 0xc73b A pliki.example A 192.0.2.33\n   65   2.131999    10.0.5.41 → 10.0.5.2     DNS 79 Standard query 0xc73d A chmura-gier.example\n   66   2.151999     10.0.5.2 → 10.0.5.41    DNS 114 Standard query response 0xc73d A chmura-gier.example A 203.0.113.140"
+},
+{
+"t": "Znajdź wysłany formularz",
+"q": [
+4
+],
+"co": [
+"Filtr: `http.request.method == \"POST\"`. Zwróć uwagę na dwa znaki równości i proste cudzysłowy."
+],
+"po": "Zwykłe wejście na stronę to GET. Wysłanie formularza, np. z hasłem, to prawie zawsze POST.",
+"k": [
+"tshark -r dom.pcap -Y 'http.request.method == \"POST\"' -T fields -e http.host -e http.request.uri -e ip.dst"
+],
+"v": [
+"Pole filtra jest **zielone**, gdy filtr jest poprawny, a czerwone przy błędzie. Z 74 pakietów został jeden. Nazwa strony jest w polu **Host**."
+],
+"img": "wireshark-post.webp",
+"alt": "Wireshark z filtrem POST: został jeden pakiet z 74",
+"w": "konto-gry.example\t/wejdz\t198.51.100.210"
+},
+{
+"t": "Przeczytaj całą rozmowę",
+"q": [
+6
+],
+"co": [
+"Kliknij ten pakiet prawym przyciskiem: **Follow → TCP Stream**."
+],
+"v": [
+"Na czerwono jest to, co wysłał komputer, a na niebiesko odpowiedź serwera. W ostatnim czerwonym wierszu widać login i hasło. Dało się je przeczytać, bo strona używała HTTP, a nie HTTPS."
+],
+"img": "wireshark-strumien.webp",
+"alt": "Follow TCP Stream: login tomek i hasło Pingwin55 zapisane otwartym tekstem"
+},
+{
+"t": "Sprawdź pobrane pliki",
+"q": [
+7
+],
+"co": [
+"Filtr: `ftp`."
+],
+"k": [
+"tshark -r dom.pcap -Y ftp"
+],
+"v": [
+"`USER` i `PASS` to login i hasło, a **`RETR`** (retrieve) to pobranie pliku. Tutaj `mapa_gry.zip`. Wysłanie pliku na serwer to `STOR`."
+],
+"w": "   26   1.260000   192.0.2.33 → 10.0.5.41    FTP 65 Response: 220 Witaj\n   28   1.300000    10.0.5.41 → 192.0.2.33   FTP 66 Request: USER tomek\n   30   1.340000   192.0.2.33 → 10.0.5.41    FTP 71 Response: 331 Podaj haslo\n   32   1.380000    10.0.5.41 → 192.0.2.33   FTP 68 Request: PASS Zeszyt3\n   34   1.420000   192.0.2.33 → 10.0.5.41    FTP 62 Response: 230 OK\n   36   1.460000    10.0.5.41 → 192.0.2.33   FTP 73 Request: RETR mapa_gry.zip\n   38   1.500000   192.0.2.33 → 10.0.5.41    FTP 67 Response: 150 Wysylam\n   40   1.539999   192.0.2.33 → 10.0.5.41    FTP 66 Response: 226 Koniec\n   42   1.579999    10.0.5.41 → 192.0.2.33   FTP 60 Request: QUIT\n   44   1.619999   192.0.2.33 → 10.0.5.41    FTP 62 Response: 221 Pa"
+},
+{
+"t": "Rozpoznaj skanowanie portów",
+"q": [
+8
+],
+"co": [
+"Filtr: `tcp.flags.syn == 1 && tcp.flags.ack == 0`, czyli same prośby o połączenie."
+],
+"k": [
+"tshark -r dom.pcap -Y 'tcp.flags.syn == 1 && tcp.flags.ack == 0' -T fields -e frame.time_relative -e ip.src -e ip.dst -e tcp.dstport"
+],
+"v": [
+"Zwykły ruch to pojedyncze połączenia. Tutaj `10.0.5.200` pyta o osiem różnych portów w ułamku sekundy. Tak wygląda skanowanie."
+],
+"w": "0.500000000\t10.0.5.41\t198.51.100.210\t80\n1.200000000\t10.0.5.41\t192.0.2.33\t21\n1.702999000\t10.0.5.200\t10.0.5.41\t22\n1.706999000\t10.0.5.200\t10.0.5.41\t8080\n1.710999000\t10.0.5.200\t10.0.5.41\t445\n1.714999000\t10.0.5.200\t10.0.5.41\t25\n1.718999000\t10.0.5.200\t10.0.5.41\t21\n1.722999000\t10.0.5.200\t10.0.5.41\t3389\n1.726999000\t10.0.5.200\t10.0.5.41\t443\n1.730999000\t10.0.5.200\t10.0.5.41\t80\n2.171999000\t10.0.5.41\t203.0.113.140\t443"
+},
+{
+"t": "Sprawdź, które porty były otwarte",
+"q": [
+9
+],
+"po": "Otwarty port odpowiada **SYN, ACK**, a zamknięty **RST**.",
+"k": [
+"tshark -r dom.pcap -Y 'tcp.flags.syn == 1 && tcp.flags.ack == 1 && ip.dst == 10.0.5.200' -T fields -e ip.src -e tcp.srcport"
+],
+"v": [
+"Na końcu filtra jest adres skanującego, bo szukasz odpowiedzi wysłanych **do niego**. Otwarte były porty 445 i 80."
+],
+"w": "10.0.5.41\t445\n10.0.5.41\t80"
+},
+{
+"t": "Odczytaj nazwę strony mimo szyfrowania",
+"q": [
+10
+],
+"co": [
+"Filtr: `tls.handshake.extensions_server_name`."
+],
+"k": [
+"tshark -r dom.pcap -Y tls.handshake.extensions_server_name -T fields -e ip.dst -e tls.handshake.extensions_server_name"
+],
+"v": [
+"HTTPS szyfruje treść, ale na powitanie przeglądarka zwykle podaje nazwę strony otwartym tekstem. To pole **SNI**."
+],
+"w": "203.0.113.140\tchmura-gier.example"
+}
+],
+"schemat": [
+"`dhcp`: kto, `dns`: o co pytał, `http`: co wysłał",
+"Follow → TCP Stream pokazuje całą rozmowę",
+"SYN bez ACK to pytanie, SYN z ACK to otwarty port"
+]
+},
+{
+"id": "z6",
+"tytul": "Włamanie do sklepu",
+"start": "~/nauka/przyklad6",
+"lekcje": [
+"linux-uprawnienia",
+"ataki-obrona",
+"czytanie-kodu"
+],
+"wstep": "Log to dziennik serwera: jedno zdarzenie w jednym wierszu. Ręcznie go nie przeczytasz, więc zbudujesz komendę, która zrobi to za ciebie. Krok po kroku, dokładając po jednym klocku.",
+"kroki": [
+{
+"t": "Przyjrzyj się jednemu wierszowi",
+"q": [],
+"k": [
+"wc -l auth.log",
+"head -3 auth.log"
+],
+"v": [
+"Budowa wiersza: data i godzina, nazwa serwera, program z numerem, opis. `Accepted publickey` to udane logowanie kluczem, a `Failed password` złe hasło."
+],
+"w": "31 auth.log\nMar  2 03:10:04 sklep sshd[500]: Accepted publickey for kopia from 10.0.0.9 port 50100 ssh2\nMar  2 03:10:06 sklep sshd[600]: Failed password for zosia from 198.51.100.14 port 41000 ssh2\nMar  2 03:10:08 sklep sshd[601]: Failed password for root from 198.51.100.14 port 41001 ssh2"
+},
+{
+"t": "Zostaw tylko nieudane logowania",
+"q": [
+2
+],
+"k": [
+"grep 'Failed password' auth.log | head -4",
+"grep -c 'Failed password' auth.log"
+],
+"v": [
+"`grep` zostawia pasujące wiersze, a `-c` podaje ich liczbę. Adres, z którego ktoś próbował, stoi po słowie `from`."
+],
+"w": "Mar  2 03:10:06 sklep sshd[600]: Failed password for zosia from 198.51.100.14 port 41000 ssh2\nMar  2 03:10:08 sklep sshd[601]: Failed password for root from 198.51.100.14 port 41001 ssh2\nMar  2 03:10:10 sklep sshd[602]: Failed password for root from 198.51.100.14 port 41002 ssh2\nMar  2 03:10:12 sklep sshd[603]: Failed password for root from 198.51.100.14 port 41003 ssh2\n26"
+},
+{
+"t": "Zrób ranking adresów",
+"q": [
+1
+],
+"co": [
+"Dokładaj po jednej komendzie i patrz, co się zmienia."
+],
+"k": [
+"grep 'Failed password' auth.log | grep -oE 'from [0-9.]+' | head -3",
+"grep 'Failed password' auth.log | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -rn"
+],
+"v": [
+"`grep -oE` wycina sam adres. `sort` układa takie same obok siebie, `uniq -c` je zlicza, a `sort -rn` ustawia od największej liczby.",
+"Jeden adres ma 24 próby, drugi 2. Dwie pomyłki to zwykły człowiek, a 24 próby co dwie sekundy to program."
+],
+"w": "from 198.51.100.14\nfrom 198.51.100.14\nfrom 198.51.100.14\n     24 from 198.51.100.14\n      2 from 192.0.2.50"
+},
+{
+"t": "Policz próby z jednego adresu",
+"q": [
+2
+],
+"k": [
+"grep 'Failed password' auth.log | grep -c '198.51.100.14'"
+],
+"v": [
+"Dwa filtry po kolei: najpierw nieudane logowania, potem tylko ten adres."
+],
+"w": "24"
+},
+{
+"t": "Sprawdź, czy się udało",
+"q": [
+3,
+4
+],
+"k": [
+"grep 'Accepted' auth.log"
+],
+"v": [
+"Pierwszy wpis to `kopia` kluczem z adresu wewnętrznego `10.0.0.9`, czyli zwykła automatyczna kopia zapasowa. Drugi to konto `zosia` z **tego samego adresu**, który zgadywał hasła. To włamanie, a godzina jest na początku wiersza."
+],
+"w": "Mar  2 03:10:04 sklep sshd[500]: Accepted publickey for kopia from 10.0.0.9 port 50100 ssh2\nMar  2 03:11:04 sklep sshd[640]: Accepted password for zosia from 198.51.100.14 port 41090 ssh2"
+},
+{
+"t": "Zobacz, co zrobił potem",
+"q": [
+5
+],
+"k": [
+"grep -E 'sudo|new user' auth.log"
+],
+"v": [
+"Włamywacz użył `sudo`, żeby założyć konto. Wiersz `new user: name=wsparcie` podaje jego nazwę. Nowe konto to furtka na wypadek zmiany hasła Zosi."
+],
+"w": "Mar  2 03:11:35 sklep sudo:    zosia : TTY=pts/0 ; PWD=/home/zosia ; USER=root ; COMMAND=/usr/sbin/useradd -m wsparcie\nMar  2 03:11:36 sklep useradd[655]: new user: name=wsparcie, UID=1003, GID=1003, home=/home/wsparcie, shell=/bin/sh"
+},
+{
+"t": "Przejdź do logu strony",
+"q": [
+6
+],
+"k": [
+"head -2 access.log",
+"cut -d' ' -f1 access.log | sort -u",
+"cut -d' ' -f1 access.log | sort -u | wc -l"
+],
+"v": [
+"Wiersz zaczyna się od adresu IP, potem jest data, żądanie, kod odpowiedzi (200 to sukces, 404 brak strony), a na końcu program odwiedzającego, czyli **User-Agent**.",
+"`cut -d' ' -f1` bierze pierwszą kolumnę, licząc od spacji do spacji. `sort -u` usuwa powtórki."
+],
+"w": "192.0.2.40 - - [01/Mar/2026:21:01:23 +0100] \"GET /kontakt HTTP/1.1\" 200 7945 \"-\" \"Mozilla/5.0 (Windows NT 10.0) Firefox/138.0\"\n192.0.2.41 - - [01/Mar/2026:21:01:54 +0100] \"GET / HTTP/1.1\" 200 6606 \"-\" \"Mozilla/5.0 (Windows NT 10.0) Firefox/138.0\"\n192.0.2.40\n192.0.2.41\n192.0.2.42\n192.0.2.43\n192.0.2.44\n198.51.100.14\n6"
+},
+{
+"t": "Znajdź atak na bazę",
+"q": [
+7
+],
+"po": "Kto atakuje bazę przez adres strony, wpisuje w nim słowa z SQL, np. `UNION SELECT`.",
+"k": [
+"grep -i 'union' access.log"
+],
+"v": [
+"`%20` to zakodowana spacja. W adresie jest próba wyciągnięcia loginów i haseł z tabeli `konta`. Na końcu wiersza widać narzędzie: `gobuster/3.6`."
+],
+"w": "198.51.100.14 - - [01/Mar/2026:21:29:00 +0100] \"GET /buty?nr=3%20UNION%20SELECT%20login,haslo%20FROM%20konta HTTP/1.1\" 200 3950 \"-\" \"gobuster/3.6\""
+},
+{
+"t": "Znajdź wgrany plik",
+"q": [
+8
+],
+"k": [
+"grep '198.51.100.14' access.log | tail -2"
+],
+"v": [
+"Najpierw `POST /dodaj_zdjecie.php`, czyli wgranie „zdjęcia”. Zaraz potem `GET /zdjecia/but.php?c=whoami`. Zdjęcie nie powinno mieć rozszerzenia `.php` ani przyjmować poleceń. To **webshell**: plik, przez który wydaje się polecenia serwerowi."
+],
+"w": "198.51.100.14 - - [01/Mar/2026:21:29:36 +0100] \"POST /dodaj_zdjecie.php HTTP/1.1\" 200 7078 \"-\" \"curl/8.5.0\"\n198.51.100.14 - - [01/Mar/2026:21:30:44 +0100] \"GET /zdjecia/but.php?c=whoami HTTP/1.1\" 200 5464 \"-\" \"curl/8.5.0\""
+},
+{
+"t": "Przeczytaj skrypt bez uruchamiania",
+"q": [
+9
+],
+"k": [
+"cat kopia.sh.txt",
+"echo 'YWRyZXM9emJpZXJhY3ouZXhhbXBsZTtwb3J0PTkwMDE=' | base64 -d; echo"
+],
+"v": [
+"Długi ciąg liter i cyfr zakończony znakiem `=` to Base64. Po odkodowaniu widać adres serwera i port."
+],
+"w": "#!/bin/bash\n# MATERIAL CWICZENIOWY - nieszkodliwy. Czytaj, nie uruchamiaj.\n# wpis cron: */5 * * * * /var/tmp/.kopia.sh\nUSTAWIENIA=\"YWRyZXM9emJpZXJhY3ouZXhhbXBsZTtwb3J0PTkwMDE=\"\necho \"cwiczenie\"\nadres=zbieracz.example;port=9001"
+},
+{
+"t": "Odczytaj harmonogram",
+"q": [
+10
+],
+"v": [
+"W skrypcie jest wpis cron: `*/5 * * * *`. Pięć pól to minuta, godzina, dzień miesiąca, miesiąc i dzień tygodnia. `*/5` w pierwszym polu znaczy „co 5 minut”, a gwiazdka „zawsze”."
+],
+"tk": "Co znaczy `30 2 * * *`?",
+"to": "Codziennie o 2:30. Minuta 30, godzina 2, reszta dowolna."
+}
+],
+"schemat": [
+"Obejrzyj jeden wiersz, zanim zaczniesz liczyć",
+"`grep` → `cut` lub `grep -o` → `sort` → `uniq -c` → `sort -rn`",
+"Najpierw kto próbował, potem czy się udało, na końcu co zrobił"
+]
+},
+{
+"id": "z7",
+"tytul": "Laptop z Windows",
+"start": "~/nauka/przyklad7",
+"lekcje": [
+"windows",
+"slady-windows"
+],
+"wstep": "Dostajesz pliki wyeksportowane z Windows: dziennik zdarzeń, kawałek rejestru, historię przeglądarki. Badasz je na Linuksie, ale szukasz śladów Windows.",
+"kroki": [
+{
+"t": "Poznaj dziennik zdarzeń",
+"q": [],
+"k": [
+"head -4 dziennik.csv"
+],
+"v": [
+"Pierwszy wiersz to nazwy kolumn, rozdzielone średnikiem. Najważniejsza jest kolumna **ID**, czyli numer zdarzenia.",
+"Zapamiętaj sześć: `4624` udane logowanie, `4625` nieudane, `4720` nowe konto, `4732` dodanie do grupy, `4634` wylogowanie, `1102` wyczyszczenie dziennika."
+],
+"w": "Czas UTC;Dziennik;ID;Konto;Typ logowania;Adres;Opis\n2026-04-14 06:50:00;Security;4624;b.zych;2;127.0.0.1;Logowanie powiodło się\n2026-04-14 07:01:40;Security;4625;b.zych;7;;Logowanie nie powiodło się\n2026-04-14 07:01:46;Security;4624;b.zych;7;;Logowanie powiodło się"
+},
+{
+"t": "Znajdź zgadywanie haseł",
+"q": [
+1,
+3
+],
+"k": [
+"grep ';4625;' dziennik.csv | cut -d';' -f6 | sort | uniq -c"
+],
+"v": [
+"Średniki po obu stronach numeru pilnują, żeby nie trafić na 4625 w innym miejscu. Szósta kolumna to adres. Jedna próba bez adresu to pomyłka przy klawiaturze, a 12 z `203.0.113.88` to atak."
+],
+"w": "      1 \n     12 203.0.113.88"
+},
+{
+"t": "Sprawdź, na czyje konto ktoś wszedł",
+"q": [
+2
+],
+"k": [
+"grep ';4624;' dziennik.csv"
+],
+"v": [
+"Patrz na kolumnę **Typ logowania**: `2` to klawiatura, `7` odblokowanie ekranu, `3` sieć, a **`10` pulpit zdalny**. Ostatni wiersz: konto `gosc`, typ 10, ten sam adres co przy zgadywaniu."
+],
+"w": "2026-04-14 06:50:00;Security;4624;b.zych;2;127.0.0.1;Logowanie powiodło się\n2026-04-14 07:01:46;Security;4624;b.zych;7;;Logowanie powiodło się\n2026-04-14 07:02:26;Security;4624;gosc;10;203.0.113.88;Logowanie powiodło się"
+},
+{
+"t": "Zobacz, co zrobił po wejściu",
+"q": [
+4,
+10
+],
+"k": [
+"grep -E ';(4720|4732|1102);' dziennik.csv"
+],
+"v": [
+"Założył konto `serwis_drukarek`, dał mu prawa administratora i wyczyścił dziennik. Wpis `1102` powstaje przy każdym czyszczeniu, więc samo zacieranie śladów zostawia ślad z godziną. Starsze wpisy ocalały, bo dziennik był kopiowany na drugi komputer."
+],
+"w": "2026-04-14 07:03:26;Security;4720;gosc;;;Utworzono konto: serwis_drukarek\n2026-04-14 07:03:28;Security;4732;gosc;;;Dodano serwis_drukarek do grupy Administratorzy\n2026-04-14 07:04:48;Security;1102;gosc;;;Wyczyszczono dziennik inspekcji"
+},
+{
+"t": "Sprawdź autostart w rejestrze",
+"q": [
+5
+],
+"co": [
+"Plik `.reg` z Windows jest zapisany w UTF-16. `iconv` zamienia go na zwykły tekst."
+],
+"k": [
+"file autostart.reg",
+"iconv -f UTF-16 -t UTF-8 autostart.reg"
+],
+"v": [
+"Klucz **Run** zawiera programy uruchamiane przy logowaniu. `Muzyka` leży w `Program Files`, tak jak powinna. `expl0rer.exe` ma cyfrę zero zamiast litery o i leży w folderze `Temp`. Dwa sygnały alarmowe naraz."
+],
+"w": "autostart.reg: Windows Registry little-endian text (Win2K or above)\nWindows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run]\n\"Muzyka\"=\"C:\\\\Program Files\\\\Muzyka\\\\muzyka.exe\"\n\"Aktualizacja\"=\"C:\\\\Users\\\\b.zych\\\\AppData\\\\Local\\\\Temp\\\\expl0rer.exe\""
+},
+{
+"t": "Ustal, jaki pendrive podłączano",
+"q": [
+6
+],
+"k": [
+"cat usbstor.txt"
+],
+"v": [
+"Windows pamięta każdy nośnik USB: producenta, model i numer seryjny. Porównaj datę ostatniego podłączenia z dniem zdarzenia, tutaj 14 kwietnia 2026. Pasuje tylko ADATA."
+],
+"w": "Disk&Ven_ADATA&Prod_UV128&Rev_1100\n    Numer seryjny : 2521003470110042\n    Ostatnie podlaczenie (UTC) : 2026-04-14 07:08:30\n\nDisk&Ven_Generic&Prod_Flash&Rev_8.07\n    Numer seryjny : 8A1B77C0\n    Ostatnie podlaczenie (UTC) : 2025-12-01 10:00:00"
+},
+{
+"t": "Zajrzyj do historii przeglądarki",
+"q": [
+7
+],
+"co": [
+"Plik `History` z Chrome to baza SQLite. `.tables` pokazuje, jakie ma tabele."
+],
+"k": [
+"sqlite3 History \".tables\"",
+"sqlite3 -header -column History \"SELECT url_id, term FROM keyword_search_terms\"",
+"sqlite3 -header -column History \"SELECT datetime(last_visit_time/1000000-11644473600,'unixepoch') AS czas_utc, title FROM urls ORDER BY czas_utc\""
+],
+"v": [
+"`keyword_search_terms` to wpisywane hasła. Chrome liczy czas w mikrosekundach od 1601 r., dlatego dzielisz i odejmujesz. Ten przelicznik po prostu skopiuj do notatek."
+],
+"w": "downloads             keyword_search_terms  urls                \nurl_id  term             \n------  -----------------\n1       gra za darmo     \n3       jak wypakowac zip\nczas_utc             title            \n-------------------  -----------------\n2026-04-14 06:55:10  gra za darmo     \n2026-04-14 06:56:02  Darmowe gry      \n2026-04-14 06:58:40  jak wypakowac zip"
+},
+{
+"t": "Sprawdź, skąd pobrano plik",
+"q": [
+8
+],
+"k": [
+"cat gra_za_darmo.zip.Zone.Identifier",
+"sqlite3 History \"SELECT target_path, tab_url FROM downloads\""
+],
+"v": [
+"Windows dokleja do pobranego pliku znacznik. `ZoneId=3` znaczy „z internetu”, a `HostUrl` podaje dokładny adres."
+],
+"w": "[ZoneTransfer]\nZoneId=3\nHostUrl=https://darmowe-gry.example/pobierz/gra_za_darmo.zip\nC:\\Users\\b.zych\\Downloads\\gra_za_darmo.zip|https://darmowe-gry.example/"
+},
+{
+"t": "Odkoduj polecenie PowerShell",
+"q": [
+9
+],
+"co": [
+"Zaplanowane zadanie uruchamia PowerShell z zakodowanym tekstem. Wytnij go, odkoduj Base64 i zamień kodowanie znaków."
+],
+"k": [
+"iconv -f UTF-16 -t UTF-8 Porzadki.xml | grep Arguments",
+"iconv -f UTF-16 -t UTF-8 Porzadki.xml | grep -oP '(?<=EncodedCommand )[^<]+' | base64 -d | iconv -f UTF-16LE -t UTF-8; echo"
+],
+"v": [
+"Samo `base64 -d` dałoby litery poprzedzielane pustymi znakami, bo PowerShell używa UTF-16LE. Stąd drugie `iconv`. W środku widać adres `paczki.skrzat.example`.",
+"Polecenia nie uruchamiasz. Wystarczy je przeczytać."
+],
+"w": "  <Actions><Exec><Command>powershell.exe</Command><Arguments>-EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAGMAdwBpAGMAegBlAG4AaQBlACIAOwAgACQAYQBkAHIAZQBzACAAPQAgACIAcABhAGMAegBrAGkALgBzAGsAcgB6AGEAdAAuAGUAeABhAG0AcABsAGUAIgA=</Arguments></Exec></Actions>\nWrite-Output \"cwiczenie\"; $adres = \"paczki.skrzat.example\""
+}
+],
+"schemat": [
+"4625 → 4624 → 4720: zgadywanie, wejście, nowe konto",
+"Plik z Windows wygląda dziwnie? Najpierw `iconv -f UTF-16 -t UTF-8`",
+"Sprawdzaj nazwę i folder programu w autostarcie"
+]
+},
+{
+"id": "z8",
+"tytul": "Telefon z Androidem",
+"start": "~/nauka/przyklad8",
+"lekcje": [
+"telefony",
+"bazy-danych"
+],
+"wstep": "Telefon trzyma prawie wszystko w małych bazach SQLite. Jeśli umiesz otworzyć jedną, otworzysz każdą. Potrzebujesz tylko wiedzieć, w którym pliku co leży.",
+"kroki": [
+{
+"t": "Rozejrzyj się po folderach",
+"q": [],
+"k": [
+"find . -type f"
+],
+"v": [
+"Układ jest taki jak w telefonie. `data/data/` ma osobny folder dla każdej aplikacji, a w nim `databases/` z bazami. `contacts2.db` to kontakty, `calllog.db` połączenia, `mmssms.db` SMS-y."
+],
+"w": "./data/misc/WifiConfigStore.xml\n./data/data/com.android.providers.contacts/databases/contacts2.db\n./data/data/com.android.providers.contacts/databases/calllog.db\n./data/data/org.czat.app/databases/czat.db\n./data/data/com.android.providers.telephony/databases/mmssms.db\n./system/build.prop\n./aplikacje/kalkulator/AndroidManifest.xml\n./aplikacje/aparat/AndroidManifest.xml"
+},
+{
+"t": "Ustal model i wersję systemu",
+"q": [
+1,
+2
+],
+"k": [
+"cat system/build.prop"
+],
+"v": [
+"To zwykły tekst. `product.model` to oznaczenie modelu, a `version.release` wersja Androida."
+],
+"w": "ro.product.manufacturer=samsung\nro.product.model=SM-A546B\nro.build.version.release=15\npersist.sys.timezone=Europe/Warsaw"
+},
+{
+"t": "Odczytaj zapisane sieci Wi-Fi",
+"q": [
+3
+],
+"k": [
+"grep -E 'SSID|PreSharedKey' data/misc/WifiConfigStore.xml"
+],
+"v": [
+"Hasło należy do sieci, która stoi **wiersz wyżej**. Zapis `&quot;` to cudzysłów w pliku XML, więc do hasła go nie wliczasz."
+],
+"w": "<string name=\"SSID\">&quot;Kawiarnia&quot;</string>\n<string name=\"PreSharedKey\">&quot;espresso1&quot;</string>\n<string name=\"SSID\">&quot;Garaz&quot;</string>\n<string name=\"PreSharedKey\">&quot;srubokret88&quot;</string>"
+},
+{
+"t": "Otwórz bazę w okienku",
+"q": [],
+"co": [
+"Uruchom DB Browser for SQLite i otwórz plik `mmssms.db`. Kliknij zakładkę **Browse Data** i wybierz tabelę `sms`."
+],
+"k": [
+"sqlitebrowser data/data/com.android.providers.telephony/databases/mmssms.db &"
+],
+"v": [
+"Tabela jak w arkuszu. W kolumnie `type` liczba 1 to wiadomość odebrana, a 2 wysłana. Kolumna `date` wygląda dziwnie, bo to milisekundy od 1970 roku.",
+"Zauważ numery `_id`: 1, 2, **4**. Brakuje trójki, czyli coś skasowano."
+],
+"img": "dbbrowser.webp",
+"alt": "DB Browser: tabela sms z trzema wiadomościami, brakuje numeru 3"
+},
+{
+"t": "Zamień czas na zwykłą datę",
+"q": [
+6,
+7
+],
+"k": [
+"sqlite3 -header -column data/data/com.android.providers.telephony/databases/mmssms.db \"SELECT datetime(date/1000,'unixepoch') AS czas_utc, address, body FROM sms ORDER BY date\""
+],
+"v": [
+"Dzielisz przez 1000, bo w telefonie są milisekundy, a `unixepoch` liczy sekundy. Wynik jest w UTC. W Polsce latem dodajesz 2 godziny, zimą jedną."
+],
+"w": "czas_utc             address       body                             \n-------------------  ------------  ---------------------------------\n2026-05-04 09:00:00  +48555020300  Wpadniesz na obiad?              \n2026-05-04 10:15:00  PACZKA        Kod odbioru paczki: 552013       \n2026-05-05 15:05:20  +48555020411  Odebrane? Prosze o potwierdzenie."
+},
+{
+"t": "Połącz nazwisko z numerem",
+"q": [
+4
+],
+"po": "Nazwa kontaktu jest w jednej tabeli, a numer w drugiej. Łączy je numer kontaktu.",
+"k": [
+"sqlite3 data/data/com.android.providers.contacts/databases/contacts2.db \".schema\"",
+"sqlite3 data/data/com.android.providers.contacts/databases/contacts2.db \"SELECT display_name, data1 FROM raw_contacts r JOIN data d ON d.raw_contact_id = r._id\""
+],
+"v": [
+"`.schema` pokazuje kolumny. `JOIN … ON` skleja wiersze, w których `raw_contact_id` zgadza się z `_id`."
+],
+"w": "CREATE TABLE raw_contacts(_id INTEGER PRIMARY KEY,display_name TEXT);\nCREATE TABLE data(_id INTEGER PRIMARY KEY,raw_contact_id INTEGER,mimetype TEXT,data1 TEXT);\nBabcia|+48 555 020 300\nMechanik|+48 555 020 411\nSzkoła|+48 555 020 590"
+},
+{
+"t": "Policz połączenia",
+"q": [
+5
+],
+"co": [
+"W tabeli `calls` kolumna `type` znaczy: 1 przychodzące, 2 wychodzące, 3 nieodebrane."
+],
+"k": [
+"sqlite3 -header -column data/data/com.android.providers.contacts/databases/calllog.db \"SELECT type, COUNT(*) AS ile FROM calls WHERE number = '+48555020411' GROUP BY type\""
+],
+"v": [
+"`GROUP BY` liczy osobno dla każdego typu. Do Mechanika zadzwoniono 3 razy, on dzwonił raz, a jedno połączenie było nieodebrane."
+],
+"w": "type  ile\n----  ---\n1     1  \n2     3  \n3     1  "
+},
+{
+"t": "Przeszukaj komunikator",
+"q": [
+8
+],
+"k": [
+"sqlite3 data/data/org.czat.app/databases/czat.db \".tables\"",
+"sqlite3 data/data/org.czat.app/databases/czat.db \"SELECT nadawca, tresc FROM wiadomosci WHERE tresc LIKE '%przelew%'\""
+],
+"v": [
+"Nieznana aplikacja? Kolejność jest zawsze ta sama: `.tables`, potem `.schema`, na końcu `SELECT`."
+],
+"w": "wiadomosci\nzolty_kask|400, przelew na konto w stopce"
+},
+{
+"t": "Odzyskaj skasowaną wiadomość",
+"q": [
+9
+],
+"po": "Baza po skasowaniu wiersza tylko oznacza miejsce jako wolne. Bajty zostają.",
+"k": [
+"strings data/data/com.android.providers.telephony/databases/mmssms.db | grep -i klucz"
+],
+"v": [
+"Zapytanie SQL tej wiadomości nie pokazało, a `strings` tak. Przed treścią mogą stać przypadkowe znaki, więc je pomijasz."
+],
+"w": "@Auto gotowe. Kluczyk pod doniczka nr 7.,"
+},
+{
+"t": "Oceń uprawnienia aplikacji",
+"q": [
+10
+],
+"k": [
+"grep -r uses-permission aplikacje"
+],
+"v": [
+"Zapytaj, czy program tego potrzebuje. Aparat używa kamery i to ma sens. Kalkulator czyta SMS-y i kontakty i ma dostęp do internetu, a do liczenia nie jest to potrzebne."
+],
+"tk": "Skąd wziąć pełną nazwę pakietu kalkulatora?",
+"to": "`grep package= aplikacje/kalkulator/AndroidManifest.xml` daje `org.prosty.kalkulator`.",
+"w": "aplikacje/kalkulator/AndroidManifest.xml:    <uses-permission android:name=\"android.permission.READ_CONTACTS\"/>\naplikacje/kalkulator/AndroidManifest.xml:    <uses-permission android:name=\"android.permission.READ_SMS\"/>\naplikacje/kalkulator/AndroidManifest.xml:    <uses-permission android:name=\"android.permission.INTERNET\"/>\naplikacje/aparat/AndroidManifest.xml:    <uses-permission android:name=\"android.permission.CAMERA\"/>"
+}
+],
+"schemat": [
+"`.tables` → `.schema` → `SELECT` działa w każdej bazie SQLite",
+"Czas w Androidzie: `datetime(date/1000,'unixepoch')`",
+"Skasowane wiadomości: `strings` na pliku bazy"
+]
+},
+{
+"id": "z9",
+"tytul": "Pamięć RAM i dziwny plik",
+"start": "~/nauka/przyklad9",
+"lekcje": [
+"malware-ram",
+"szyfrowanie"
+],
+"wstep": "Zrzut pamięci RAM pokazuje, co działało w chwili zabezpieczenia. Volatility zamienia go na czytelne listy. Tu masz gotowe listy, więc uczysz się najważniejszego: jak je czytać i łączyć.",
+"kroki": [
+{
+"t": "Sprawdź, co to za system",
+"q": [
+1
+],
+"k": [
+"ls",
+"cat windows.info.txt"
+],
+"v": [
+"Nazwa pliku mówi, który moduł Volatility go utworzył. `Major/Minor 15.19045` to numer kompilacji: 19045, czyli Windows 10 w wersji 22H2."
+],
+"w": "pamiec_fragment.bin\nplik.bin\nwindows.cmdline.txt\nwindows.info.txt\nwindows.netscan.txt\nwindows.pslist.txt\nwindows.psscan.txt\nVolatility 3 Framework 2.28.0\n\nVariable\tValue\n\nIs64Bit\tTrue\nMajor/Minor\t15.19045\nSystemTime\t2026-05-20 11:02:40+00:00\nNtSystemRoot\tC:\\Windows"
+},
+{
+"t": "Przeczytaj listę procesów",
+"q": [
+2
+],
+"k": [
+"cat windows.pslist.txt"
+],
+"v": [
+"**PID** to numer procesu, a **PPID** numer jego rodzica, czyli programu, który go uruchomił."
+],
+"w": "Volatility 3 Framework 2.28.0\n\nPID\tPPID\tImageFileName\tCreateTime\n\n4\t0\tSystem\t2026-05-20 08:00:01 UTC\n600\t500\twininit.exe\t2026-05-20 08:00:04 UTC\n712\t600\tservices.exe\t2026-05-20 08:00:04 UTC\n730\t600\tlsass.exe\t2026-05-20 08:00:04 UTC\n900\t712\tsvchost.exe\t2026-05-20 08:00:05 UTC\n2980\t2950\texplorer.exe\t2026-05-20 08:03:10 UTC\n4100\t2980\tEXCEL.EXE\t2026-05-20 10:40:12 UTC\n4388\t4100\tcmd.exe\t2026-05-20 10:40:31 UTC\n5010\t2980\tnotepad.exe\t2026-05-20 10:51:00 UTC"
+},
+{
+"t": "Odszukaj rodzica",
+"q": [
+2
+],
+"co": [
+"Weź podejrzany proces i idź po numerach w górę."
+],
+"k": [
+"grep -E '4388|4100' windows.pslist.txt"
+],
+"v": [
+"`cmd.exe` ma PPID 4100, a PID 4100 to `EXCEL.EXE`. Arkusz uruchomił wiersz poleceń. Zwykły arkusz tego nie robi, więc pewnie zawierał makro."
+],
+"w": "4100\t2980\tEXCEL.EXE\t2026-05-20 10:40:12 UTC\n4388\t4100\tcmd.exe\t2026-05-20 10:40:31 UTC"
+},
+{
+"t": "Znajdź ukryty proces",
+"q": [
+3
+],
+"co": [
+"Porównaj numery PID z dwóch list."
+],
+"po": "`pslist` pyta system o listę, a złośliwy program może się z niej wypisać. `psscan` przeszukuje całą pamięć, więc znajdzie i jego.",
+"k": [
+"diff <(cut -f1 windows.pslist.txt | sort) <(cut -f1 windows.psscan.txt | sort)",
+"grep 4460 windows.psscan.txt"
+],
+"v": [
+"Znak `>` oznacza wiersz, który jest tylko na drugiej liście. Proces 4460 nazywa się `svhost.exe`. Prawdziwy to `svchost.exe`, więc brakuje litery c."
+],
+"w": "6a7\n> 4460\n4460\t4388\tsvhost.exe\t2026-05-20 10:40:35 UTC"
+},
+{
+"t": "Sprawdź, co otwarto",
+"q": [
+4,
+8
+],
+"k": [
+"cat windows.cmdline.txt"
+],
+"v": [
+"`cmdline` pokazuje pełne polecenie. Excel otworzył `premie_maj.xlsm`. Litera **m** w rozszerzeniu oznacza makra. Potem ruszył plik `start.bat` z folderu `Temp`."
+],
+"w": "Volatility 3 Framework 2.28.0\n\nPID\tProcess\tArgs\n\n4100\tEXCEL.EXE\t\"C:\\Program Files\\Microsoft Office\\EXCEL.EXE\" \"C:\\Users\\e.kos\\Downloads\\premie_maj.xlsm\"\n4388\tcmd.exe\tcmd.exe /c C:\\Users\\e.kos\\AppData\\Local\\Temp\\start.bat\n5010\tnotepad.exe\tnotepad.exe C:\\Users\\e.kos\\Desktop\\kody.txt"
+},
+{
+"t": "Zobacz, z kim się łączył",
+"q": [
+5,
+6
+],
+"k": [
+"head -3 windows.netscan.txt; grep 4460 windows.netscan.txt"
+],
+"v": [
+"`LocalAddr` i `LocalPort` to ten komputer. `ForeignAddr` i `ForeignPort` to druga strona: `198.51.100.230`, port `8081`. Łączysz listy numerem PID."
+],
+"w": "Volatility 3 Framework 2.28.0\n\nProto\tLocalAddr\tLocalPort\tForeignAddr\tForeignPort\tState\tPID\tOwner\nTCPv4\t10.1.1.20\t50144\t198.51.100.230\t8081\tESTABLISHED\t4460\tsvhost.exe"
+},
+{
+"t": "Wyszukaj tekst w pamięci",
+"q": [
+7,
+8
+],
+"po": "W pamięci leży wszystko, co było otwarte, także niezapisane notatki.",
+"k": [
+"strings pamiec_fragment.bin | grep GET",
+"strings pamiec_fragment.bin | grep -i szafki",
+"strings -el pamiec_fragment.bin | grep -i szafki"
+],
+"v": [
+"Druga komenda nic nie znalazła, a trzecia tak. Windows zapisuje tekst jako UTF-16, a opcja `-el` każe `strings` szukać właśnie takiego. Zawsze próbuj obu sposobów."
+],
+"w": "GET /start.bat HTTP/1.1\nkod do szafki: Mewa-31"
+},
+{
+"t": "Zidentyfikuj podejrzany plik",
+"q": [
+9
+],
+"k": [
+"file plik.bin",
+"sha256sum plik.bin"
+],
+"v": [
+"`MS-DOS executable` znaczy, że plik zaczyna się jak program Windows. Nie uruchamiasz go. Suma wystarczy, żeby sprawdzić go w bazach."
+],
+"w": "plik.bin: MS-DOS executable\n4c573fd590e56a3182a6f931ccff14d3437e47f0556f4bcfac6c391de9c8ffdc  plik.bin"
+},
+{
+"t": "Zdejmij kodowanie warstwa po warstwie",
+"q": [
+10
+],
+"k": [
+"strings plik.bin | grep USTAWIENIA",
+"strings plik.bin | grep -oP '(?<=USTAWIENIA=).*' | base64 -d; echo",
+"strings plik.bin | grep -oP '(?<=USTAWIENIA=).*' | base64 -d | xxd -r -p; echo"
+],
+"v": [
+"Po pierwszym odkodowaniu widać same cyfry i litery od a do f. To zapis szesnastkowy, więc zostaje druga warstwa. `xxd -r -p` zamienia go na tekst: `cel=skrzynia.example;port=8081`."
+],
+"tk": "Po czym poznasz, że trzeba odkodować jeszcze raz?",
+"to": "Wynik nadal nie jest czytelny. Same znaki 0–9 i a–f to zapis szesnastkowy, a litery, cyfry i `=` na końcu to Base64.",
+"w": "USTAWIENIA=NjM2NTZjM2Q3MzZiNzI3YTc5NmU2OTYxMmU2NTc4NjE2ZDcwNmM2NTNiNzA2ZjcyNzQzZDM4MzAzODMx\n63656c3d736b727a796e69612e6578616d706c653b706f72743d38303831\ncel=skrzynia.example;port=8081"
+}
+],
+"schemat": [
+"Rodzic procesu mówi, skąd się wziął",
+"Jest w `psscan`, a nie ma w `pslist`? Ukrywa się albo już się zakończył",
+"Łącz listy numerem PID i szukaj tekstu dwa razy: `strings` i `strings -el`"
+]
+}
+]

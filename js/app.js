@@ -18,7 +18,7 @@ const main=$('#tresc');
 const DANE={},LEK={};
 
 // ---- postęp: w przeglądarce od razu, w bazie strony z opóźnieniem ----
-const pusty=()=>({v:2,czas:0,done:{},stat:{},wyn:[],lab:{},fis:{},mis:{},pod:{ok:0,ile:0},egz:null,xp:null,dni:{},odz:{},nagr:{}});
+const pusty=()=>({v:2,czas:0,done:{},stat:{},wyn:[],lab:{},nau:{},fis:{},mis:{},pod:{ok:0,ile:0},egz:null,xp:null,dni:{},odz:{},nagr:{}});
 const KL='cyberkurs';
 // Postęp sprzed punktów zamieniamy na punkty, żeby nic nie przepadło.
 function wczytany(z){const s={...pusty(),...z};if(s.xp==null){const d=Object.values(s.stat).reduce((a,x)=>a+x[0],0);s.xp=d*10+Object.keys(s.done).length*50+Object.keys(s.mis).length*25;for(const k in s.done)s.nagr['l-'+k]=1}return s}

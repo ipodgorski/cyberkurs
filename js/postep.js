@@ -9,14 +9,14 @@ function czysty(z){
   return{...pusty(),xp:licz0(s.xp),
     done:mapuj(s.done,(v,k)=>NAZWA[k]&&(+v||1)),stat:mapuj(s.stat,v=>Array.isArray(v)&&[licz0(v[0]),licz0(v[1])]),
     wyn:(Array.isArray(s.wyn)?s.wyn:[]).filter(w=>w&&CZAS[w.typ]).map(w=>({typ:w.typ,t:+w.t||0,pkt:licz0(w.pkt),max:w.typ==='prak'?30:40,min:licz0(w.min)})),
-    lab:mapuj(s.lab,l=>l&&{odp:mapuj(l.odp,String),ok:mapuj(l.ok,()=>1)}),fis:mapuj(s.fis,licz0),mis:mapuj(s.mis,()=>1),
+    lab:mapuj(s.lab,l=>l&&{odp:mapuj(l.odp,String),ok:mapuj(l.ok,()=>1)}),nau:mapuj(s.nau,licz0),fis:mapuj(s.fis,licz0),mis:mapuj(s.mis,()=>1),
     pod:{ok:licz0(s.pod?.ok),ile:licz0(s.pod?.ile)},dni:mapuj(s.dni,licz0),odz:mapuj(s.odz,v=>+v||1),nagr:mapuj(s.nagr,()=>1)};
 }
 const lacz=(a,b,f)=>{const o={...b};for(const k in a)o[k]=k in b?f(a[k],b[k]):a[k];return o};
 function scal(a,b){
   const w=new Map([...b.wyn,...a.wyn].map(x=>[x.typ+x.t,x])),wieksze=(x,y)=>Math.max(x,y),pierwsze=x=>x;
   return{...a,xp:Math.max(a.xp,b.xp),done:lacz(a.done,b.done,pierwsze),stat:lacz(a.stat,b.stat,(x,y)=>x[0]+x[1]>=y[0]+y[1]?x:y),wyn:[...w.values()].sort((x,y)=>x.t-y.t),
-    lab:lacz(a.lab,b.lab,(x,y)=>({odp:{...y.odp,...x.odp},ok:{...y.ok,...x.ok}})),fis:lacz(a.fis,b.fis,wieksze),mis:{...b.mis,...a.mis},pod:a.pod.ile>=b.pod.ile?a.pod:b.pod,
+    lab:lacz(a.lab,b.lab,(x,y)=>({odp:{...y.odp,...x.odp},ok:{...y.ok,...x.ok}})),nau:lacz(a.nau,b.nau,wieksze),fis:lacz(a.fis,b.fis,wieksze),mis:{...b.mis,...a.mis},pod:a.pod.ile>=b.pod.ile?a.pod:b.pod,
     dni:lacz(a.dni,b.dni,wieksze),odz:{...b.odz,...a.odz},nagr:{...b.nagr,...a.nagr}};
 }
 const przez=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());

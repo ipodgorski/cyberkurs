@@ -51,17 +51,19 @@ Za brak odpowiedzi i za złą odpowiedź jest tyle samo, czyli zero. **Nigdy nie
 
 Zakłada około godziny dziennie, pięć dni w tygodniu. Jeśli czasu jest mniej, skracaj teorię, a nie praktykę.
 
+W zakładce [Praktyka](#praktyka) każda sprawa ma dwie części. Najpierw przerabiasz przykład krok po kroku, a dopiero potem rozwiązujesz podobną sprawę samodzielnie. Egzamin na czas zostaw na koniec.
+
 | Tydzień | Teoria | Praktyka | Angielski |
 |---|---|---|---|
-| 1 | Komputer, procesor i pamięć, TCP/IP | Instalacja maszyny z Ubuntu, terminal na stronie | Test na wejściu |
+| 1 | Komputer, procesor i pamięć, TCP/IP | Instalacja maszyny z Ubuntu, przykład „Pierwsze kroki” | Test na wejściu |
 | 2 | Adresacja, maski, routing | Trener podsieci: 10 zadań dziennie | Fiszki: sieci, skróty |
 | 3 | DNS, WHOIS, telekomunikacja, zarządzanie siecią | Linux: pliki i uprawnienia | Fiszki: śledztwo |
-| 4 | Metadane, informatyka śledcza | Zadanie 1 i 2 bez zegara | Teksty 1–3 |
-| 5 | Szyfrowanie, oszustwa, ataki i obrona | Zadanie 4 (e-maile) | Teksty 4–6 |
-| 6 | Bazy danych, programowanie, czytanie kodu | Zadanie 3 (serwis i baza) | Wypowiedzi pisemne |
-| 7 | Windows, ślady, telefony | Zadania 7 i 8 | Uzupełnianie luk |
-| 8 | Malware i RAM, wirtualizacja, AI i chmura | Zadania 5 i 6 | Teksty 7–10 |
-| 9 | Kryptowaluty, anonimizacja, OSINT, prawo, raport | Zadanie 9 | Tłumaczenia |
+| 4 | Metadane, informatyka śledcza | Sprawy 1 i 2: przykład, potem sprawa | Teksty 1–3 |
+| 5 | Szyfrowanie, oszustwa, ataki i obrona | Sprawa 4 (e-maile) | Teksty 4–6 |
+| 6 | Bazy danych, programowanie, czytanie kodu | Sprawa 3 (serwis i baza) | Wypowiedzi pisemne |
+| 7 | Windows, ślady, telefony | Sprawy 7 i 8 | Uzupełnianie luk |
+| 8 | Malware i RAM, wirtualizacja, AI i chmura | Sprawy 5 i 6 | Teksty 7–10 |
+| 9 | Kryptowaluty, anonimizacja, OSINT, prawo, raport | Sprawa 9 | Tłumaczenia |
 | 10 | Powtórka błędów | Egzaminy na czas | Egzamin próbny |
 
 ## Jak uczyć się z jednej lekcji

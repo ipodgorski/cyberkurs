@@ -1,6 +1,6 @@
 # Cyberkurs
 
-Interaktywny kurs po polsku: podstawy komputerów, sieci, Linux, Windows, OSINT, informatyka śledcza, prawo i angielski IT. Ma 32 lekcje z rysunkami i mini-grami, terminal ćwiczeniowy, trener podsieci, fiszki, zadania praktyczne i egzaminy próbne na czas.
+Interaktywny kurs po polsku: podstawy komputerów, sieci, Linux, Windows, OSINT, informatyka śledcza, prawo i angielski IT. Ma 32 lekcje z rysunkami i mini-grami, terminal ćwiczeniowy, trener podsieci, fiszki, zadania praktyczne poprzedzone przykładami krok po kroku i egzaminy próbne na czas.
 
 Pytania i zadania napisano na potrzeby nauki. Osoby, domeny i adresy w ćwiczeniach są zmyślone.
 
@@ -19,6 +19,7 @@ Potem otwórz <http://localhost:8000>.
 - `lekcje/` – teksty lekcji
 - `dane/` – pytania, fiszki, teksty angielskie i zadania praktyczne. Pole `id` musi zostać bez zmian, bo po nim liczony jest postęp.
 - `js/` – mapa, mini-gry, terminal, egzaminy
+- `nauka.zip` – pliki do przykładów krok po kroku w zakładce Praktyka
 - `lab.zip`, `lab2.zip` – pakiety do zadań praktycznych na maszynę wirtualną z Ubuntu 24.04
 - `.nojekyll` – bez tego pliku GitHub Pages przerobi lekcje na HTML i kurs się nie wczyta
 

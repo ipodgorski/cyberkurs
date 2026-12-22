@@ -168,6 +168,14 @@ li:has(.tu)>.ltag{bottom:54px}
 .kroki{counter-reset:k;list-style:none;padding:0;max-width:none}.kroki>li{counter-increment:k;display:grid;grid-template-columns:54px minmax(0,1fr);margin:0;padding:15px 0}.kroki>li::before{content:counter(k);font:800 19px/1 var(--tyt);width:38px;height:38px;border-radius:50%;background:#ffcf3f;color:var(--gran);display:grid;place-content:center}.kroki h3{margin-top:4px}
 
 /* interaktywne rysunki */
+.sprawy button{font-size:16px}.kop pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-right:112px}@media(max-width:700px){.kop pre{padding:54px 16px 16px}}
+.sprawy small{white-space:nowrap;font-size:14px;font-weight:500;opacity:.85}
+.dwie{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 30px}.dwie button{flex-direction:column;align-items:flex-start;gap:2px;padding:14px 20px;text-align:left;border-radius:18px}.dwie b{font:800 20px/1.2 var(--tyt)}.dwie span{font-weight:500;font-size:15px}
+.krokk{scroll-margin-top:90px;outline:0}.krokk h3{font-size:25px;margin:26px 0 12px}.krokk .kod{margin-bottom:14px}.etyk{font-weight:700;font-size:15px;color:var(--dim);margin:0 0 6px}
+.wynikk{margin:0 0 20px}.wynikk pre{background:var(--pole);color:var(--ink);max-height:420px;overflow:auto;margin:0}
+.ekran{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:14px}.ekran img{display:block;width:100%;min-width:680px;height:auto}
+.poco{border-left:5px solid var(--blue);padding-left:14px}.kolej2,.przyg{background:var(--pole);border-radius:18px;padding:14px 20px;margin:0 0 20px}.kolej2 summary,.przyg summary{cursor:pointer;min-height:28px}.kolej2 p{margin:12px 0 0}.przyg{margin:24px 0}.przyg .kod{margin-top:10px}
+.podp{background:var(--pole)}.podp p:last-child{margin-bottom:0}
 .widz{background:var(--pole);border-radius:26px;padding:clamp(18px,3vw,28px);margin:30px 0;border-top:9px solid var(--k)}
 .widz h3{margin:0 0 8px;font-size:23px}.widz p{max-width:none}.widz>div>:last-child{margin-bottom:0}
 .widz button:not(.gl):not([aria-pressed=true]){background:var(--bg)}.opis{min-height:1.6em}.duzy{font:800 1.45em/1.1 var(--tyt)}
