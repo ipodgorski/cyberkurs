@@ -102,3 +102,37 @@ W ścieżkach Linuksa używaj `/`, nigdy `\`.
 | Dekodowanie | CyberChef |
 | Malware | Ghidra, PEStudio, YARA |
 | Hasła | John the Ripper, hashcat |
+
+## Dysk SSD, RAID i szyfrowanie
+
+- **SSD**: kontroler sam czyści skasowane bloki (TRIM), nawet za blokerem zapisu. Skasowanych plików często już nie ma, a hash całego dysku może się zmienić bez niczyjej winy. Zapisz to w raporcie.
+- **RAID**: zabezpiecz **wszystkie** dyski, ich kolejność i ustawienia kontrolera. Jeden dysk z RAID 5 nic nie da.
+- **Zaszyfrowany dysk**: szukaj klucza odzyskiwania na wydrukach, w koncie Microsoft lub w firmowej domenie.
+- **HPA i DCO**: ukryte obszary dysku. Dobre narzędzie je wykrywa.
+
+## Rodzaje analizy
+
+| Rodzaj | Kiedy |
+|---|---|
+| **Post mortem** (dead) | wyłączony komputer, praca na obrazie |
+| **Live** | system działa: RAM, połączenia, odblokowane szyfrowanie |
+| **Triage** | szybki przegląd na miejscu: co zabrać najpierw |
+| **Zdalna** | wiele komputerów w firmie naraz (Velociraptor, GRR) |
+
+**Kopia logiczna** obejmuje wybrane pliki, **fizyczna** cały nośnik. Wielki serwer kopiuje się logicznie, bo nie można go zatrzymać.
+
+## Zasady, na które można się powołać
+
+- **ISO/IEC 27037**: identyfikacja, zbieranie, pozyskiwanie i zachowanie dowodów cyfrowych.
+- **Zasady ACPO**: nie zmieniaj danych, działaj tylko, gdy umiesz, zapisuj każdy krok, za całość odpowiada prowadzący.
+- **Zasada wymiany Locarda**: każdy kontakt zostawia ślad, także cyfrowy.
+
+Dowód ma być **autentyczny, kompletny, wiarygodny, zrozumiały** i zdobyty **zgodnie z prawem**.
+
+## Hash w praktyce
+
+Porównanie hashy z bazą **NSRL** odsiewa znane pliki systemowe, a zestawy hashy materiałów nielegalnych wskazują je bez oglądania. **Hash rozmyty** (ssdeep) i **percepcyjny** (PhotoDNA, pHash) znajdują pliki *podobne*, np. zdjęcie po zmianie rozmiaru. Zwykły SHA-256 zmieni się wtedy cały.
+
+## Gdy na teście nie działa Autopsy
+
+Wszystko zrobisz w terminalu: `mmls` → `fsstat` → `fls -r -p` → `icat`. A gdy nie ma Sleuth Kita, 7-Zip otworzy obraz z FAT lub NTFS jak archiwum, choć bez plików usuniętych. Na koniec zostaje `strings obraz | grep -i haslo`.

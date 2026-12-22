@@ -26,7 +26,7 @@ const ODZNAKI=[
  ['linia','siec','Cała linia','Ukończ wszystkie lekcje jednej linii',()=>GRUPY.some(g=>g[2].every(l=>S.done[l[0]]))],
  ['siec','dyplom','Koniec trasy','Ukończ wszystkie lekcje',()=>LEKCJE.every(l=>S.done[l[0]])],
  ['sto','cel','Setka','100 dobrych odpowiedzi',()=>dobrych()>=100],
- ['term','linux-podstawy','Władca terminala','Wszystkie misje w terminalu',()=>Object.keys(S.mis).length>=14],
+ ['term','linux-podstawy','Władca terminala','Wszystkie misje w terminalu',()=>Object.keys(S.mis).length>=__misje.length],
  ['pods','adresacja-ipv4','Liczydło','10 bezbłędnych zadań z podsieci',()=>S.pod.ok>=10],
  ['fis','angielski','Poliglota','50 opanowanych fiszek',()=>Object.values(S.fis).filter(x=>x>=2).length>=50],
  ['seria','ogien','Tydzień w trasie','Seria 7 dni nauki',()=>seria()>=7],

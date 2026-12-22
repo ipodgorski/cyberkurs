@@ -114,3 +114,40 @@ which exiftool      # czy program jest zainstalowany
 ```
 
 > Na teście nie ma internetu, ale `man` jest. Ćwicz szukanie w nim już teraz.
+
+## Obróbka tekstu, gdy grep to za mało
+
+```bash
+sed 's/stare/nowe/g' plik           # zamień tekst (wynik na ekranie)
+sed -n '10,20p' plik                # wiersze od 10 do 20
+awk -F';' '{print $2}' dane.csv     # druga kolumna, separator ;
+awk -F';' 'NR>1 {s+=$4} END {print s}' dane.csv   # suma czwartej kolumny
+tr 'a-z' 'A-Z' < plik               # małe litery na wielkie
+diff stary.txt nowy.txt             # czym różnią się pliki
+sort -t';' -k4 -n dane.csv          # sortuj po czwartej kolumnie
+grep -A2 -B1 "ERROR" plik           # także 2 wiersze po i 1 przed
+```
+
+## Rób coś z każdym znalezionym plikiem
+
+```bash
+find . -name "*.log" -exec wc -l {} \;     # dla każdego osobno
+find . -type f -print0 | xargs -0 sha256sum  # bezpieczne dla nazw ze spacją
+for f in *.jpg; do exiftool -Model "$f"; done
+```
+
+## Dowiązania
+
+- **Symboliczne** (`ln -s cel nazwa`): skrót do ścieżki. Po usunięciu celu przestaje działać.
+- **Twarde** (`ln cel nazwa`): druga nazwa tego samego pliku, z tym samym **numerem i-węzła** (`ls -i`). Treść zniknie dopiero po usunięciu wszystkich nazw.
+
+## Edytor vim: minimum, żeby wyjść
+
+`i` wchodzi w pisanie, `Esc` z niego wychodzi, `:wq` zapisuje i kończy, `:q!` kończy bez zapisu, `/słowo` szuka.
+
+## Powłoka i zmienne
+
+- **Powłoka (shell)** przyjmuje polecenia i uruchamia programy. Najczęstsza to **bash**, inne to zsh, sh i fish.
+- `echo $PATH` pokazuje katalogi, w których system szuka programów. `env` wypisuje wszystkie zmienne.
+- `komenda &` uruchamia w tle, `jobs` pokazuje takie zadania, `fg` przywraca, `nohup` pozwala działać po wylogowaniu.
+- **Dystrybucje:** Debian, Ubuntu, Kali (narzędzia do testów), Fedora, Red Hat Enterprise Linux, Arch, Alpine (bardzo mała, w kontenerach).

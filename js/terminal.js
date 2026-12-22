@@ -97,7 +97,10 @@ const MISJE=[
  ['Policz, ile nieudanych logowań jest w logi/auth.log.','grep -c "Failed" logi/auth.log',(c,o)=>o.trim()==='35'||o.startsWith('35 ')],
  ['Pokaż udane logowanie w tym samym pliku.','grep Accepted logi/auth.log',(c,o)=>o.includes('Accepted')&&!o.includes('Failed')],
  ['Zrób ranking adresów IP z nieudanych logowań (najwięcej na górze).','grep Failed logi/auth.log | grep -oE "from [0-9.]+" | sort | uniq -c | sort -rn',(c,o)=>/^\s*34 .*203\.0\.113\.9/.test(o)],
- ['Ustaw plikowi notatki.txt uprawnienia tylko dla właściciela: odczyt i zapis.','chmod 600 notatki.txt',()=>{try{return R.c.home.c.jan.c['notatki.txt'].m===600}catch{return false}}]];
+ ['Ustaw plikowi notatki.txt uprawnienia tylko dla właściciela: odczyt i zapis.','chmod 600 notatki.txt',()=>{try{return R.c.home.c.jan.c['notatki.txt'].m===600}catch{return false}}],
+ ['Sprawdź wersję jądra systemu.','uname -r',(c,o)=>/uname/.test(c)&&o.includes('6.8.0-51-generic')],
+ ['Wypisz same nazwy kont z pliku /etc/passwd.','cut -d: -f1 /etc/passwd',(c,o)=>o.startsWith('root\nwww-data\n')],
+ ['Pokaż konta, które mogą się zalogować, czyli wiersze /etc/passwd bez słowa nologin.','grep -v nologin /etc/passwd',(c,o)=>o.includes('jan:x:')&&!o.includes('nologin')]];
 WIDOKI.terminal=()=>{
   if(!R)reset();
   main.innerHTML=`<h1>Terminal ćwiczeniowy</h1><p>Udawany Ubuntu w przeglądarce. Nic tu nie zepsujesz. Wpisz komendę i naciśnij Enter. Strzałka w górę przywołuje poprzednią. Lista komend: <code>help</code>.</p>

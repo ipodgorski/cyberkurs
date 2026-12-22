@@ -1,6 +1,6 @@
 # Języki programowania
 
-Kandydaci wspominają głównie o Pythonie i pojęciach ogólnych. Nie trzeba być programistą, trzeba umieć **przeczytać** krótki kod.
+Najwięcej zadań dotyczy Pythona i pojęć ogólnych. Nie trzeba być programistą, trzeba umieć **przeczytać** krótki kod.
 
 ## Podział
 
@@ -133,3 +133,47 @@ for ip, ile in licznik.most_common(5):
 ## Pojęcia z praktyki
 
 **Git**: historia zmian w kodzie (commit, branch, merge). **API**: sposób, w jaki programy ze sobą rozmawiają. **JSON / XML**: formaty wymiany danych. **IDE**: środowisko do pisania kodu. **Debugger**: wykonuje program krok po kroku. **Buffer overflow**: zapis poza przydzieloną pamięcią, typowy błąd w C. **Reverse engineering**: odtwarzanie działania programu bez kodu źródłowego (Ghidra, IDA).
+
+## Od pomysłu do programu
+
+**Cykl życia oprogramowania:** wymagania → projekt → programowanie → testy → wdrożenie → utrzymanie. *Kaskadowo* etapy idą po kolei, *zwinnie* (Agile, Scrum) powtarzają się w krótkich sprintach.
+
+- **Kompilator** tłumaczy cały program, **interpreter** wykonuje linia po linii. **Biblioteka** to gotowe funkcje, a **framework** to szkielet aplikacji (Django, React, Spring).
+- **Front-end** działa w przeglądarce, **back-end** na serwerze. **REST API** wymienia dane przez HTTP, zwykle w JSON.
+- **Testy:** jednostkowe (jedna funkcja), integracyjne (współpraca części), akceptacyjne (czy klient tego chciał).
+- **CI/CD**: automatyczne testy i wdrażanie po każdej zmianie.
+- **Statyczne typowanie** (Java, C, Go): typ znany przed uruchomieniem. **Dynamiczne** (Python, JavaScript): sprawdzany w trakcie.
+- **Garbage collector** (Java, C#, Python, Go) sam zwalnia pamięć. W C robi to programista.
+
+## Python: częste pułapki w pytaniach
+
+```python
+"5" + "5"             # '55', łączenie tekstów
+int("5") + 5          # 10
+"abc"[1]              # 'b'
+"abcdef"[1:4]         # 'bcd', bez końca zakresu
+[1, 2] + [3]          # [1, 2, 3]
+{1, 2, 2}             # {1, 2}
+not True or True      # True
+10 / 4, 10 // 4       # 2.5, 2
+a = [1]; b = a; b.append(2)   # a też ma [1, 2]
+d = {"ip": "10.0.0.1"}; d.get("port")   # None, bez błędu
+```
+
+- `break` kończy pętlę, `continue` przechodzi do następnego obiegu.
+- `try` / `except` łapie błąd, żeby program się nie zatrzymał.
+- `with open("plik") as f:` sam zamyka plik. Tryby: `"r"` czytaj, `"w"` nadpisz, `"a"` dopisz, `"rb"` bajty.
+- `if __name__ == "__main__":` to miejsce, od którego zwykle rusza skrypt.
+
+## Sortowanie i struktury w jednej tabeli
+
+| Nazwa | Zapamiętaj |
+|---|---|
+| Bąbelkowe | proste i wolne, O(n²) |
+| Szybkie (quicksort) | średnio O(n log n), najgorzej O(n²) |
+| Przez scalanie (merge) | zawsze O(n log n) |
+| Tablica z hashowaniem | szukanie średnio O(1) |
+| Drzewo binarne | mniejsze w lewo, większe w prawo |
+| Graf | wierzchołki i krawędzie, np. sieć znajomych |
+
+Więcej o skryptach w innych językach znajdziesz w lekcji [Czytanie kodu](#lekcja-czytanie-kodu).

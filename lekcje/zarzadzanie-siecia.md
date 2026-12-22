@@ -120,3 +120,61 @@ Wersja w terminalu: `tshark -r ruch.pcap -Y 'http.request'`. Nagrywanie: `sudo t
 - **RDP** (3389) nigdy wprost do internetu, tylko przez VPN.
 - **SNMP**: monitoring urządzeń. Wersje 1 i 2c wysyłają hasło jawnie, używaj **v3**.
 - **NTP**: wspólny czas. Bez niego logi z różnych urządzeń nie układają się w jedną historię.
+
+## NAT i przekierowanie portów
+
+- **SNAT / maskarada**: wiele komputerów wychodzi przez jeden adres publiczny.
+- **DNAT (port forwarding)**: ruch z zewnątrz na wybrany port trafia do konkretnego komputera w środku.
+
+W Linuksie ruch filtruje **nftables**, starsze polecenie to `iptables`:
+
+```bash
+sudo iptables -L -n -v                                   # pokaż reguły
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT       # wpuść SSH
+sudo iptables -A INPUT -s 203.0.113.9 -j DROP            # odrzuć po cichu
+```
+
+`DROP` milczy, a `REJECT` odsyła odmowę. Łańcuchy: `INPUT` (do tego komputera), `OUTPUT` (z niego), `FORWARD` (przez niego).
+
+## Kto może wejść: AAA i 802.1X
+
+**AAA** to uwierzytelnienie (*kim jesteś*), autoryzacja (*co ci wolno*) i rozliczanie (*co zrobiono*).
+
+- **RADIUS** i **TACACS+** to serwery AAA dla sieci. Port RADIUS to 1812/UDP.
+- **802.1X** wpuszcza urządzenie do sieci dopiero po zalogowaniu. W Wi-Fi nazywa się to **WPA2/WPA3-Enterprise**: każdy ma własne konto zamiast wspólnego hasła.
+- **NAC** sprawdza też stan komputera, np. aktualizacje.
+
+## Niezawodność i jakość
+
+| Pojęcie | Po co |
+|---|---|
+| **LACP** (agregacja łączy) | dwa kable działają jak jeden szybszy |
+| **VRRP / HSRP** | zapasowy router przejmuje adres bramy |
+| **Load balancer** | dzieli ruch między serwery |
+| **QoS** | pierwszeństwo dla rozmów przed pobieraniem |
+| **UPS** | zasilanie po zaniku prądu |
+
+**RTO** to ile czasu firma może stać, a **RPO** ile danych może stracić. **SLA** to umowa o jakości usługi: 99,9% dostępności pozwala na ok. 8 godzin 46 minut przerwy w roku.
+
+**Kopie zapasowe:** *pełna* (wszystko), *różnicowa* (zmiany od ostatniej pełnej), *przyrostowa* (zmiany od ostatniej dowolnej). Przyrostowa zajmuje najmniej miejsca, ale do odtworzenia potrzeba całego łańcucha.
+
+## Monitoring i konfiguracja
+
+- **Zabbix, Nagios, PRTG**: stan urządzeń i alarmy. **NetFlow**: kto z kim i ile, bez treści. **syslog** (514/UDP): zbieranie logów na jednym serwerze.
+- **FCAPS** to pięć obszarów zarządzania siecią: awarie, konfiguracja, rozliczanie, wydajność, bezpieczeństwo.
+
+**Przełącznik Cisco, podstawy:**
+
+```text
+enable
+configure terminal
+interface GigabitEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+end
+show vlan brief
+show ip interface brief
+copy running-config startup-config
+```
+
+Bez ostatniego polecenia zmiany znikną po restarcie: `running-config` działa teraz, a `startup-config` wczyta się przy starcie.

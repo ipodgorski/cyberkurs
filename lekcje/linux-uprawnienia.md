@@ -116,3 +116,53 @@ echo 'SGFzbG8=' | base64 -d  # odkoduj Base64
 ```
 
 Hasło bywa ukryte w innym pliku. Kolejność szukania: `ls -la` → `grep -rai "haslo\|pass" .` → `strings` na PDF i obrazach → metadane przez `exiftool`.
+
+## Start systemu
+
+UEFI → **GRUB** (wybór jądra) → **jądro** i `initramfs` → **systemd** (PID 1) → usługi → logowanie.
+
+```bash
+systemctl list-units --type=service --state=running   # co działa
+systemctl list-timers                                 # zadania cykliczne systemd
+sudo systemctl disable --now nazwa                    # zatrzymaj i nie uruchamiaj po restarcie
+journalctl -b -p err                                  # błędy od ostatniego startu
+dmesg | tail                                          # komunikaty jądra, np. po wpięciu pendrive'a
+```
+
+**Tryby (targets):** `multi-user.target` (bez grafiki), `graphical.target`, `rescue.target` (naprawczy).
+
+## Dyski i montowanie
+
+```bash
+lsblk -f                              # dyski, partycje, systemy plików
+sudo mount -o ro /dev/sdb1 /mnt       # podłącz tylko do odczytu
+sudo umount /mnt                      # odłącz
+du -sh katalog                        # ile zajmuje katalog
+```
+
+`/etc/fstab` mówi, co montować przy starcie. Zwykły Linux na pulpicie **sam montuje pendrive'y z zapisem**, dlatego dowodu nie wpina się bez blokera zapisu.
+
+## Domyślne uprawnienia i listy ACL
+
+- **umask** odejmuje prawa od nowych plików. Przy `022` plik dostaje 644, a katalog 755. Przy `077` tylko właściciel.
+- **ACL** daje prawa konkretnej osobie poza trójką u, g, o: `setfacl -m u:ola:r plik`, podgląd `getfacl plik`. Plik z ACL ma w `ls -l` znak `+`.
+- `chattr +i plik` blokuje zmianę i usunięcie nawet dla roota. Podgląd: `lsattr`.
+
+## SSH i kopiowanie przez sieć
+
+```bash
+ssh jan@192.168.56.10                 # zaloguj się
+scp raport.pdf jan@192.168.56.10:~/   # skopiuj plik
+rsync -av katalog/ jan@192.168.56.10:kopia/   # tylko różnice
+```
+
+`~/.ssh/authorized_keys` zawiera klucze, które mogą wejść bez hasła. **Obcy wpis w tym pliku to klasyczne tylne wejście.** Ustawienia serwera są w `/etc/ssh/sshd_config`, np. `PermitRootLogin no`.
+
+## Czy system był przejęty: szybki przegląd
+
+1. `last`, `lastb`: kto się logował i kto próbował
+2. `ss -tunap`: połączenia i programy, które je otworzyły
+3. `ps auxf`: drzewo procesów, szczególnie z `/tmp` i `/dev/shm`
+4. `crontab -l` dla każdego konta, `systemctl list-timers`
+5. konta z UID 0: `awk -F: '$3==0' /etc/passwd`
+6. pliki zmienione w ostatniej dobie: `find / -mtime -1 -type f 2>/dev/null`

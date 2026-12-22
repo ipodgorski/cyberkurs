@@ -81,3 +81,31 @@ Pakiet do `10.5.3.1` pasuje do wszystkich trzech wierszy. Wygrywa `/16`, czyli r
 ip addr                 # adresy interfejsów (Windows: ipconfig /all)
 ip route                # tablica routingu (Windows: route print)
 ```
+
+## IPv4 i IPv6 razem
+
+- **Dual stack**: oba protokoły naraz.
+- **Tunelowanie**: pakiet IPv6 w środku pakietu IPv4 (6in4, 6to4, Teredo).
+- **NAT64 z DNS64**: urządzenie z samym IPv6 łączy się z serwerem IPv4. Częste w sieciach komórkowych.
+- **EUI-64**: część hosta powstaje z adresu MAC, z `ff:fe` w środku i odwróconym siódmym bitem. Taki adres zdradza kartę sieciową, dlatego systemy używają dziś **losowych adresów tymczasowych**.
+
+## Kable, standardy i łącza WAN
+
+| Kabel | Prędkość i zasięg |
+|---|---|
+| Skrętka kat. 5e | 1 Gb/s do 100 m |
+| Skrętka kat. 6 / 6A | 10 Gb/s do 55 m / 100 m |
+| Światłowód wielomodowy | setki metrów, budynki |
+| Światłowód jednomodowy | dziesiątki kilometrów |
+
+- **PoE** zasila kamery i access pointy kablem sieciowym.
+- Skrętka UTP jest nieekranowana, STP i FTP mają ekran. Wtyk to **RJ-45**.
+- **CSMA/CD** wykrywało kolizje w starym Ethernecie. **CSMA/CA** unika ich w Wi-Fi.
+
+**Łącza WAN:** dzierżawiona linia, **MPLS** (operator kieruje ruch po etykietach), **SD-WAN** (programowe sterowanie kilkoma łączami), VPN przez internet, łącze komórkowe lub satelitarne.
+
+## Metryka i odległość administracyjna
+
+Gdy dwa protokoły podają trasę do tej samej sieci, router Cisco wybiera tę o **mniejszej odległości administracyjnej**: trasa podłączona bezpośrednio 0, statyczna 1, EIGRP 90, OSPF 110, RIP 120. Dopiero wewnątrz jednego protokołu porównuje **metrykę**, np. liczbę skoków lub koszt.
+
+**Trasę statyczną** wpisuje administrator, **dynamiczną** ustalają routery między sobą.

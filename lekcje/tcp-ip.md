@@ -83,3 +83,42 @@ ss -tulpn                # jakie porty nasłuchują na tym komputerze
 ip neigh                 # tablica ARP (Windows: arp -a)
 curl -I https://wp.pl    # same nagłówki odpowiedzi HTTP
 ```
+
+## Poczta: trzy protokoły
+
+| Protokół | Zadanie | Port z szyfrowaniem |
+|---|---|---|
+| **SMTP** | **wysyła** pocztę | 465 lub 587 |
+| **IMAP** | odbiera, wiadomości zostają na serwerze | 993 |
+| **POP3** | odbiera, zwykle pobiera i usuwa z serwera | 995 |
+
+Skojarzenie: **S**MTP to *send*. Przy IMAP treść zabezpieczysz na serwerze, przy POP3 często już tylko na komputerze.
+
+## Jak powstaje połączenie TLS
+
+1. **ClientHello**: przeglądarka podaje wersję TLS, listę szyfrów i nazwę domeny (SNI).
+2. **ServerHello**: serwer wybiera szyfr i odsyła swoją część uzgadniania klucza oraz **certyfikat**.
+3. Przeglądarka sprawdza certyfikat: domenę, datę ważności, podpis urzędu CA.
+4. Obie strony wyliczają ten sam **klucz sesji** i dalej szyfrują symetrycznie.
+
+Aktualne wersje to **TLS 1.2 i 1.3**. SSL oraz TLS 1.0 i 1.1 są przestarzałe. **Perfect Forward Secrecy** oznacza, że nawet kradzież klucza serwera nie odszyfruje starych, nagranych rozmów.
+
+## Co się dzieje po wpisaniu adresu
+
+To ulubione pytanie na rozmowach. Wersja w sześciu krokach:
+
+1. Przeglądarka pyta DNS o adres IP domeny.
+2. Komputer sprawdza maskę: serwer jest poza siecią, więc pakiet idzie do bramy (MAC bramy podaje ARP).
+3. Router robi NAT i wysyła pakiet do operatora, a routery po drodze wybierają trasę.
+4. Powstaje połączenie TCP (SYN, SYN-ACK, ACK) na porcie 443, a potem TLS.
+5. Przeglądarka wysyła `GET /`, serwer odpowiada kodem 200 i treścią.
+6. Przeglądarka pobiera obrazy, style i skrypty, często z innych serwerów.
+
+## Fragmenty TCP, które bywają w pytaniach
+
+- **Okno (window)**: ile danych można wysłać bez czekania na potwierdzenie.
+- **Numer sekwencyjny**: pozwala złożyć segmenty we właściwej kolejności.
+- **MTU**: największy pakiet w sieci. W Ethernecie **1500 bajtów**.
+- **Suma kontrolna**: wykrywa przypadkowe uszkodzenie, ale nie celową zmianę.
+- Nagłówek TCP ma co najmniej 20 bajtów, UDP zawsze **8**.
+- Porty **1024–49151** są zarejestrowane, a **49152–65535** dynamiczne, używane po stronie klienta.

@@ -78,3 +78,38 @@ Nie. Jest **pseudonimowy**. Każda transakcja jest publiczna na zawsze, nie wida
 - **Travel rule**: dostawcy przekazują dane nadawcy i odbiorcy razem z transferem.
 - **AML/KYC**: przeciwdziałanie praniu pieniędzy i obowiązek poznania klienta. W Polsce informacje zbiera **GIIF**.
 - Kryptowaluta **nie jest** w Polsce prawnym środkiem płatniczym.
+
+## Algorytmy kryptograficzne w kryptowalutach
+
+| Co | Bitcoin | Ethereum | Monero |
+|---|---|---|---|
+| Podpis | **ECDSA** i Schnorr, krzywa **secp256k1** | ECDSA, secp256k1 | EdDSA, krzywa Ed25519 |
+| Funkcja skrótu | **SHA-256** (podwójnie), RIPEMD-160 w adresie | **Keccak-256** | Keccak |
+| Konsensus | PoW, SHA-256 | PoS | PoW, RandomX |
+
+Litecoin i Dogecoin kopie się algorytmem **Scrypt**.
+
+> **Częsty błąd:** „Bitcoin szyfruje transakcje”. Nie. Transakcje są **jawne**. Kryptografia służy do **podpisu** (dowód, że masz klucz) i **skrótu** (łączenie bloków).
+
+**Drzewo Merkle'a** streszcza wszystkie transakcje bloku w jednym haszu. **Nonce** to liczba, którą górnik zmienia, aż hash bloku będzie mniejszy od wyznaczonego progu. **Trudność** zmienia się co 2016 bloków, czyli mniej więcej co dwa tygodnie.
+
+## Od wysłania do potwierdzenia
+
+1. Portfel tworzy transakcję i podpisuje ją kluczem prywatnym.
+2. Transakcja trafia do **mempoola**, czyli poczekalni.
+3. Górnik lub walidator dodaje ją do bloku. Pierwszeństwo mają wyższe opłaty.
+4. Każdy następny blok to kolejne **potwierdzenie**. Dla większych kwot w Bitcoinie przyjmuje się **6**.
+
+- W Ethereum opłatę liczy się w **gazie**, a płaci w gwei (miliardowa część ETH).
+- **Warstwa druga (L2)**: szybkie i tanie transakcje poza głównym łańcuchem. **Lightning** dla Bitcoina, Arbitrum i Base dla Ethereum.
+- **Fork**: miękki (zgodny ze starymi zasadami) lub twardy (powstaje osobna sieć, np. Bitcoin Cash).
+- **Most (bridge)** przenosi środki między sieciami i jest częstym celem włamań.
+
+## Typowe oszustwa z krypto
+
+- **Rug pull**: twórcy tokena znikają z pieniędzmi.
+- **Approval phishing / drainer**: ofiara podpisuje zgodę, która pozwala zabrać tokeny z portfela.
+- **Address poisoning**: sprawca wysyła grosze z adresu o podobnym początku i końcu, licząc, że ofiara skopiuje go z historii.
+- **Clipper**: malware podmienia adres w schowku.
+
+**Zabezpieczenie w praktyce:** środki przenosi się na portfel kontrolowany przez uprawniony organ, spisuje adresy i identyfikatory transakcji (**TxID**), a hasła i frazy traktuje jak gotówkę.

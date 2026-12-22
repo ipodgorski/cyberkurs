@@ -80,3 +80,19 @@ Typ logowania w 4624: **2** przy klawiaturze, **3** przez sieć, **10** zdalny p
 ## Bezpieczeństwo
 
 Microsoft Defender, zapora, **BitLocker** (klucz odzyskiwania ma 48 cyfr), **TPM** (układ przechowujący klucze, wersja 2.0 wymagana przez Windows 11), Secure Boot (uruchamia tylko podpisany bootloader). Wsparcie Windows 10 zakończyło się 14 października 2025 r.
+
+## Wersje i uprawnienia
+
+- **Home, Pro, Enterprise, Education** na komputery, **Windows Server** na serwery. Dołączenie do domeny i pełny BitLocker wymagają wersji Pro lub wyższej.
+- **Grupa robocza**: każdy komputer ma własne konta. **Domena**: konta trzyma kontroler domeny. **Entra ID** (dawniej Azure AD) robi to w chmurze.
+
+**Uprawnienia NTFS:** Pełna kontrola, Modyfikacja, Odczyt i wykonanie, Odczyt, Zapis. Plik **dziedziczy** je po katalogu. Szyfrowanie pojedynczych plików to **EFS**.
+
+## WSL i narzędzia
+
+- **WSL** uruchamia Linuksa w Windows: `wsl --install`. Masz wtedy `grep`, `file` i `strings` bez maszyny wirtualnej.
+- **Sysinternals** (Microsoft): Process Explorer, Autoruns, Process Monitor, PsExec, Sysmon.
+- **Menedżer zadań**: `Ctrl+Shift+Esc`. Karta Szczegóły pokazuje PID, a po dodaniu kolumny także wiersz polecenia.
+- **Tryb awaryjny** ładuje tylko podstawowe sterowniki. **Środowisko odzyskiwania** (WinRE) uruchomisz przez Shift + „Uruchom ponownie”.
+
+Zadania z plikami, procesy i kolejne ślady opisuje lekcja [Windows: ślady i PowerShell](#lekcja-slady-windows).

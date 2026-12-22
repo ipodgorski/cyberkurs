@@ -68,3 +68,43 @@ dig -x 193.0.6.139         # rekord PTR (Windows: nslookup)
 1. Data utworzenia. Sklep „z 20-letnią tradycją” i domena sprzed 9 dni to sygnał alarmowy.
 2. Rejestrator. Do niego kieruje się wniosek o dane abonenta.
 3. Serwery DNS i adres IP. Ten sam serwer może obsługiwać kolejne fałszywe sklepy.
+
+## Czytaj wynik WHOIS
+
+```text
+Domain Name: SUPER-OKAZJE24.EXAMPLE
+Creation Date: 2026-05-02T09:14:55Z
+Registry Expiry Date: 2027-05-02T09:14:55Z
+Registrar: Tani Rejestrator Sp. z o.o.
+Domain Status: clientTransferProhibited
+Name Server: NS1.UKRYTY-DNS.EXAMPLE
+Registrant: REDACTED FOR PRIVACY
+```
+
+- Domena istnieje od 2 maja 2026 r. i kupiono ją na rok.
+- `clientTransferProhibited` to zwykła blokada przeniesienia. `clientHold` lub `serverHold` oznacza, że domena **nie działa**.
+- `REDACTED FOR PRIVACY`: dane abonenta zna rejestrator.
+- `Z` na końcu czasu to **UTC**. Polska latem ma dwie godziny więcej.
+
+Dla adresu IP patrz na pola `inetnum` (zakres), `netname`, `country`, `org` i **`abuse-mailbox`**, czyli adres do zgłoszeń. `AS` z numerem to sieć operatora, np. AS5617 to Orange Polska.
+
+## Życie domeny
+
+rejestracja → odnowienie co rok → wygaśnięcie → okres na odzyskanie → usunięcie i powrót do sprzedaży.
+
+- **Przechwycenie wygasłej domeny**: nowy właściciel dostaje też pocztę wysyłaną na stare adresy.
+- **Fast flux**: adres IP domeny zmienia się co kilka minut, aby utrudnić blokadę.
+- **DGA**: malware sam wylicza setki losowych nazw domen i próbuje się połączyć.
+- **Lista ostrzeżeń CERT Polska**: operatorzy blokują domeny, które wyłudzają dane.
+
+## Hosting i CDN
+
+| Rodzaj | Co oznacza dla ustaleń |
+|---|---|
+| Współdzielony | na jednym IP setki obcych stron |
+| VPS | własna maszyna wirtualna u firmy hostingowej |
+| Dedykowany | cały serwer dla jednego klienta |
+| **Bulletproof** | firma świadomie ignoruje zgłoszenia |
+| **CDN** (np. Cloudflare) | widać adres pośrednika, a prawdziwy serwer jest ukryty |
+
+**IXP** to punkt wymiany ruchu między operatorami. **Peering** to bezpośrednia wymiana ruchu między dwiema sieciami, a **tranzyt** to płatny dostęp do reszty internetu.

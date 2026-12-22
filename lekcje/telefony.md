@@ -67,3 +67,52 @@ adb logcat                      # logi na żywo
 | Fizyczny | pełny obraz pamięci. Na nowych telefonach dane i tak są zaszyfrowane |
 
 Narzędzia: Cellebrite UFED, Magnet AXIOM/Graykey, Oxygen Forensic, MSAB XRY. Darmowe do nauki: **ALEAPP** (Android) i **iLEAPP** (iOS).
+
+## Budowa i start systemu
+
+**Android** składa się z warstw: jądro Linux → HAL (sterowniki producenta) → biblioteki i ART → framework → aplikacje. Start: Boot ROM → bootloader → sprawdzenie podpisu (**Verified Boot**) → jądro → `init` → `zygote` (z niego powstaje każda aplikacja).
+
+**iOS**: Boot ROM → iBoot → jądro. Każdy krok sprawdza podpis następnego (**Secure Boot chain**).
+
+**Odblokowanie bootloadera** w Androidzie zwykle **kasuje wszystkie dane**, więc nie jest sposobem na odczyt telefonu.
+
+## Szyfrowanie
+
+- Android od wersji 10 wymaga **szyfrowania plików (FBE)**. Klucze chroni osobny obszar procesora (TEE) lub układ, np. Titan M.
+- iOS szyfruje każdy plik osobnym kluczem. Klasy ochrony mówią, kiedy plik jest dostępny: tylko po odblokowaniu, od pierwszego odblokowania albo zawsze.
+
+## Gdzie leżą ślady
+
+| Ślad | Android | iOS |
+|---|---|---|
+| SMS | `mmssms.db` | `sms.db` |
+| Kontakty | `contacts2.db` | `AddressBook.sqlitedb` |
+| Połączenia | `calllog.db` | `CallHistory.storedata` |
+| WhatsApp | `msgstore.db` | `ChatStorage.sqlite` |
+| Sieci Wi-Fi | `WifiConfigStore.xml` | plik plist z listą sieci |
+| Użycie aplikacji | `usagestats` | `knowledgeC.db`, Biome |
+
+Nazwy i miejsca zmieniają się z wersją systemu.
+
+**Czasy w bazach:** Android zwykle w **milisekundach** od 1970 r. (13 cyfr), iOS w sekundach lub nanosekundach od **1 stycznia 2001 r.**
+
+```sql
+SELECT address, datetime(date/1000, 'unixepoch') AS czas_utc, body FROM sms ORDER BY date;
+SELECT datetime(date/1000000000 + 978307200, 'unixepoch') FROM message;   -- iOS
+```
+
+Obok bazy leżą pliki `-wal` i `-shm`. W **WAL** są najnowsze, jeszcze nieprzeniesione zmiany, czasem także skasowane wiadomości. Kopiuj wszystkie trzy pliki razem.
+
+## Uprawnienia aplikacji
+
+| Wpis w AndroidManifest.xml | Co może aplikacja |
+|---|---|
+| `READ_SMS`, `RECEIVE_SMS` | czytać kody z banku |
+| `BIND_ACCESSIBILITY_SERVICE` | widzieć ekran i klikać |
+| `SYSTEM_ALERT_WINDOW` | rysować nad innymi aplikacjami |
+| `REQUEST_INSTALL_PACKAGES` | instalować kolejne aplikacje |
+| `NFC` | odczytać kartę zbliżeniową |
+
+Latarka prosząca o SMS i ułatwienia dostępu jest podejrzana, nawet jeśli pochodzi ze sklepu.
+
+**MDM** to zdalne zarządzanie telefonami w firmie. Potrafi wymusić kod, zainstalować aplikację i **zdalnie skasować** telefon.

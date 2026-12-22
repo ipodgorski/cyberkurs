@@ -88,3 +88,33 @@ W programie graficznym (GHex, HxD) po prostu wpisz właściwe bajty i zapisz.
 ## Czy metadanym można wierzyć?
 
 Nie bezwarunkowo. `exiftool -AllDates="2020:01:01 12:00:00" plik.jpg` zmienia je w sekundę. Zegar aparatu mógł być źle ustawiony. Metadane to **poszlaka**, którą trzeba potwierdzić innym źródłem.
+
+## Filmy, dźwięk i dokumenty: co jeszcze sprawdzić
+
+```bash
+ffprobe -hide_banner film.mp4            # kodek, czas trwania, data utworzenia
+mediainfo nagranie.wav                   # to samo w tabeli
+pdfinfo umowa.pdf                        # autor, program, daty, liczba stron
+exiftool -a -G1 -s plik                  # wszystkie pola z nazwą grupy
+unzip -l umowa.docx                      # co jest w środku dokumentu
+```
+
+- **PDF** może zawierać **starsze wersje** siebie. Zmiany dopisuje się na końcu pliku, więc kilka znaczników `%%EOF` oznacza kilka zapisów.
+- **DOCX**: liczba rewizji, łączny czas edycji (`TotalTime` w minutach), szablon, komentarze i śledzone zmiany.
+- **Miniatura w EXIF** może pokazywać zdjęcie **sprzed** przycięcia.
+- **Wydruk** z niektórych kolorowych drukarek laserowych ma ledwie widoczne żółte kropki z numerem seryjnym i datą.
+
+## Usuwanie metadanych
+
+```bash
+exiftool -all= -o czyste.jpg zdjecie.jpg   # kopia bez metadanych
+mat2 dokument.pdf                          # program do czyszczenia
+```
+
+W Windows: Właściwości → Szczegóły → „Usuń właściwości i informacje osobiste”.
+
+Brak metadanych też jest informacją. Zdjęcie „prosto z telefonu” bez EXIF najpewniej przeszło przez komunikator albo zostało celowo wyczyszczone. WhatsApp i Facebook usuwają GPS, a wysłanie zdjęcia **jako pliku** zwykle go zachowuje.
+
+## Zapis tej samej daty w różnych miejscach
+
+`2026:05:01 12:30:00` w EXIF to czas **lokalny aparatu**, często bez strefy. Pole `OffsetTimeOriginal` podaje strefę, a `GPSTimeStamp` zawsze jest w **UTC**. Różnica między nimi zdradza źle ustawiony zegar.

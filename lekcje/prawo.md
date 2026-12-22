@@ -36,10 +36,11 @@ Logi znikają po tygodniach, dlatego żądanie zabezpieczenia wysyła się od ra
 
 ## Prawo międzynarodowe i unijne
 
-- **Konwencja budapeszteńska (2001)**: pierwszy traktat o cyberprzestępczości. Obejmuje typy przestępstw, szybkie zabezpieczanie danych i sieć kontaktową 24/7. Kandydaci wspominali o pytaniu z tego tematu.
+- **Konwencja budapeszteńska (2001)**: pierwszy traktat o cyberprzestępczości. Obejmuje typy przestępstw, szybkie zabezpieczanie danych i sieć kontaktową 24/7.
 - **Europol**, a w nim **EC3** (Europejskie Centrum ds. Walki z Cyberprzestępczością) w Hadze. **Eurojust**: współpraca prokuratur. **Interpol**: cały świat.
 - **END** (europejski nakaz dochodzeniowy) i **MLA** (pomoc prawna) służą do zdobywania dowodów z zagranicy.
 - **NIS2** i ustawa o krajowym systemie cyberbezpieczeństwa: [nowelizacja obowiązuje od 3 kwietnia 2026 r.](https://www.gov.pl/web/cyfryzacja/nowelizacja-ustawy-o-krajowym-systemie-cyberbezpieczenstwa-zaczyna-obowiazywac) i dzieli podmioty na kluczowe i ważne.
+- **e-Evidence**, rozporządzenie UE 2023/1543, [stosowane od 18 sierpnia 2026 r.](https://www.reedsmith.com/articles/eu-e-evidence-new-service-provider-obligations-from-18-august-2026/): organ z jednego kraju UE kieruje **europejski nakaz wydania** dowodów wprost do dostawcy w innym. Termin to 10 dni, a w nagłych przypadkach 8 godzin. **Nakaz zabezpieczenia** chroni dane przed skasowaniem na 60 dni.
 - **RODO**: naruszenie ochrony danych zgłasza się do Prezesa UODO w ciągu **72 godzin**. **DSA**: obowiązki platform internetowych. **AI Act**: zasady dla sztucznej inteligencji.
 
 ## Jak łączy się to w sprawie: przykład
@@ -54,3 +55,22 @@ Ktoś kupił telefon na portalu i zapłacił na fałszywej stronie.
 6. **Pieniądze**: konto słupa, dalsze przelewy, giełda kryptowalut.
 7. **Łączenie spraw**: ten sam portfel, telefon lub szablon strony w innych zgłoszeniach.
 8. **Realizacja**: przeszukanie, zabezpieczenie sprzętu, analiza kopii.
+
+## Pojęcia, które warto umieć powiedzieć jednym zdaniem
+
+| Pojęcie | Znaczenie |
+|---|---|
+| **Dane osobowe** | informacje o osobie, którą można zidentyfikować. Adres IP też może nią być |
+| **Administrator** | decyduje, po co i jak przetwarza się dane |
+| **Podmiot przetwarzający** | robi to w imieniu administratora, np. hosting |
+| **Dane szczególne** | zdrowie, poglądy, wyznanie, biometria. Surowsza ochrona |
+| **Tajemnica telekomunikacyjna** | obejmuje treść i dane o połączeniach |
+| **Usiłowanie** | sprawca próbował, ale nie osiągnął celu. Też jest karalne |
+| **Pomocnictwo** | ułatwienie przestępstwa, np. użyczenie konta oszustowi |
+| **Zbieg przepisów** | jeden czyn pasuje do kilku artykułów |
+
+**Klauzule tajności w Polsce**, od najniższej: zastrzeżone, poufne, tajne, ściśle tajne.
+
+**Prawo komunikacji elektronicznej** obowiązuje od 10 listopada 2024 r. i zastąpiło prawo telekomunikacyjne. Nakazuje operatorom przechowywać dane o połączeniach przez 12 miesięcy.
+
+**Prawo autorskie** chroni programy, a licencja mówi, co wolno: *open source* (MIT, GPL), *freeware* (za darmo, bez kodu), *komercyjna*.

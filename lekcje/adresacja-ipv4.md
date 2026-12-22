@@ -71,3 +71,25 @@ Dziś używa się **CIDR**, czyli dowolnej długości maski.
 ## Adres MAC
 
 48 bitów w zapisie szesnastkowym, np. `08:00:27:5a:1c:e4`. Pierwsze trzy bajty (**OUI**) wskazują producenta karty. MAC działa tylko w sieci lokalnej, więc serwer w internecie go nie widzi. Telefony często podają losowy MAC w każdej sieci Wi-Fi.
+
+## Podsieci różnej wielkości (VLSM)
+
+Masz `192.168.1.0/24` i trzy działy: 100, 50 i 20 komputerów. Zacznij **od największego**:
+
+| Dział | Potrzeba | Prefiks | Podsieć | Hosty |
+|---|---|---|---|---|
+| A | 100 | /25 | 192.168.1.0 | .1–.126 |
+| B | 50 | /26 | 192.168.1.128 | .129–.190 |
+| C | 20 | /27 | 192.168.1.192 | .193–.222 |
+
+Zostaje wolne od `.224`. Na tym polega oszczędne dzielenie adresów.
+
+**Łączenie sieci (supernetting)** działa odwrotnie: `192.168.0.0/24` i `192.168.1.0/24` razem to `192.168.0.0/23`.
+
+## Szybkie sprawdzenie: czy to ta sama sieć?
+
+`192.168.2.112/29` ma skok 8, więc podsieć to `.112`, a broadcast `.119`. Dla urządzeń zostaje 6 adresów: od .113 do .118.
+
+Czy `192.168.2.117` i `192.168.2.121` są w jednej podsieci /29? Nie. Pierwszy leży w `.112`, drugi w `.120`, więc rozmawiają przez router.
+
+**Maska odwrotna (wildcard)** w listach dostępu Cisco to 255.255.255.255 minus maska. Dla /24 jest to `0.0.0.255`.

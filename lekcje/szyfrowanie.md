@@ -80,3 +80,40 @@ Ransomware uderza w dostępność, wyciek w poufność, podmiana numeru konta w 
 > **Na miejscu zdarzenia:** włączony, odblokowany komputer z zaszyfrowanym dyskiem to jedyna szansa na dane. Po wyłączeniu klucz znika z pamięci RAM.
 
 **Steganografia** ukrywa sam fakt istnienia wiadomości, np. tekst w obrazku (`steghide`). **Kryptografia** ukrywa treść, a nie jej istnienie.
+
+## Tryby szyfrowania blokowego
+
+AES szyfruje bloki po **128 bitów**. Tryb mówi, jak łączyć kolejne bloki:
+
+| Tryb | Cecha |
+|---|---|
+| **ECB** | ten sam blok daje ten sam wynik, więc widać wzory. **Nie używać** |
+| **CBC** | każdy blok zależy od poprzedniego, potrzebny losowy **IV** |
+| **CTR** | zamienia szyfr blokowy w strumieniowy |
+| **GCM** | szyfruje i jednocześnie wykrywa zmianę danych. Dzisiejszy standard |
+
+**IV (wektor inicjujący)** i **nonce** nie są tajne, ale nie wolno ich powtarzać z tym samym kluczem.
+
+**HMAC** łączy hash z tajnym kluczem. Zwykły hash pokazuje, że dane się nie zmieniły, a HMAC także to, że utworzył go ktoś, kto zna klucz.
+
+## PKI i certyfikaty
+
+**Łańcuch zaufania:** główny urząd CA → pośredni CA → certyfikat strony. Przeglądarka ma listę zaufanych urzędów głównych.
+
+- Certyfikat zawiera: domenę, klucz **publiczny**, wystawcę, ważność, podpis. Klucza prywatnego tam **nie ma**.
+- **CRL** i **OCSP** informują o unieważnieniu certyfikatu.
+- **DV** potwierdza tylko kontrolę nad domeną, **OV** i **EV** także firmę.
+- **Podpis kwalifikowany** (eIDAS) ma w UE moc podpisu własnoręcznego. **Profil zaufany** to polski podpis do spraw urzędowych.
+- Pliki: `.pem`, `.crt`, `.cer` (certyfikat), `.key` (klucz prywatny), `.pfx`, `.p12` (certyfikat razem z kluczem).
+
+**PGP/GPG** szyfruje pocztę i pliki bez urzędu. Zaufanie budują sami użytkownicy (*web of trust*).
+
+## Szyfry historyczne
+
+- **Cezar**: przesunięcie liter o stałą liczbę. Z kluczem 3 `ABC` to `DEF`. **ROT13** to przesunięcie o 13.
+- **Vigenère**: przesunięcie zależy od liter hasła.
+- **Enigma**: wirniki. Pierwsi złamali ją Rejewski, Różycki i Zygalski w 1932 r.
+- **Szyfr z kluczem jednorazowym (OTP)**: klucz losowy, tak długi jak tekst, użyty raz. Jedyny, którego nie da się złamać.
+- **Zasada Kerckhoffsa**: bezpieczeństwo ma zależeć od tajności **klucza**, a nie algorytmu.
+
+**Komputery kwantowe** zagrażają RSA i krzywym eliptycznym (algorytm Shora). AES-256 pozostaje bezpieczny. Nowe standardy odporne na takie ataki to m.in. **ML-KEM** i **ML-DSA**, ogłoszone przez NIST w 2024 r.

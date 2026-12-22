@@ -60,3 +60,32 @@ Używanie VPN i Tora jest w Polsce legalne. Samo w sobie nie jest dowodem przest
 | k-anonimowość | Każdy rekord wygląda tak samo jak co najmniej k − 1 innych |
 
 Sam hash numeru PESEL to **nie** anonimizacja. Można policzyć hashe wszystkich numerów i porównać.
+
+## Metody maskowania danych
+
+Pytania o rodzaje maskowania wracają regularnie, więc warto znać nazwy polskie i angielskie:
+
+| Metoda | Przykład |
+|---|---|
+| **Zastąpienie** (substitution) | prawdziwe nazwisko → losowe z listy |
+| **Przetasowanie** (shuffling) | pensje zamienione między wierszami |
+| **Zaszumienie** (noise) | wiek 37 → 38, data przesunięta o kilka dni |
+| **Usunięcie** (nulling) | pole puste |
+| **Zakrycie** (redaction) | `jan.k*****@poczta.pl` |
+| **Szyfrowanie z zachowaniem formatu** | numer karty → inny numer o tej samej długości |
+
+- **Maskowanie statyczne**: powstaje osobna, zamaskowana kopia bazy, np. dla testerów.
+- **Maskowanie dynamiczne**: w bazie są prawdziwe dane, a mniej uprawniony użytkownik widzi gwiazdki.
+- **l-różnorodność** i **t-bliskość** uzupełniają k-anonimowość: w grupie nie mogą wszyscy mieć tej samej choroby.
+- **Prywatność różnicowa**: do wyniku dodaje się szum, więc nie da się ustalić, czy konkretna osoba była w zbiorze.
+
+> **Czarny prostokąt w PDF** często tylko zasłania tekst. Można go zaznaczyć i skopiować. Trzeba usunąć tekst, a potem sprawdzić plik.
+
+## Ukrywanie sprzętu i śladów na komputerze
+
+- **Losowy adres MAC**: `ip link set wlan0 address 02:11:22:33:44:55`. Zmienia ślad w sieci lokalnej, ale nie adres IP. Drugi znak 2, 6, A lub E oznacza adres nadany lokalnie.
+- **Bridge i pluggable transports** (np. obfs4) ukrywają sam fakt używania Tora.
+- **Double VPN / łańcuch proxy**: kilka pośredników z rzędu, najlepiej w różnych krajach.
+- **Kill switch**: odcina internet, gdy VPN się rozłączy.
+- **Tryb prywatny przeglądarki** nie ukrywa adresu IP. Nie zapisuje tylko historii na komputerze.
+- **Anti-forensics**: nadpisywanie plików (`shred`), czyszczenie logów, zmiana dat, szyfrowanie. Samo ich użycie też zostawia ślad.

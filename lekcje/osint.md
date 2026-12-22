@@ -57,3 +57,34 @@ Pokrewne skróty: HUMINT (od ludzi), SIGINT (z sygnałów), GEOINT (z obrazów i
 - **Dokumentuj od razu**: pełny adres, data i godzina ze strefą, zrzut całej strony, hash zapisanego pliku. Jutro strony może nie być.
 
 > W pracy śledczej obowiązują przepisy o pracy operacyjnej i ochronie danych. Prywatne sprawdzanie ludzi „z ciekawości” kończy się odpowiedzialnością.
+
+## Więcej źródeł, które warto znać
+
+| Czego szukasz | Gdzie |
+|---|---|
+| Samolot | Flightradar24, ADS-B Exchange |
+| Statek | MarineTraffic, VesselFinder |
+| Pojazd w Polsce | historiapojazdu.gov.pl (numer rejestracyjny, VIN, data pierwszej rejestracji) |
+| Nieruchomość | Geoportal (działka), Elektroniczne Księgi Wieczyste (po numerze księgi) |
+| Beneficjent firmy | CRBR, czyli rejestr beneficjentów rzeczywistych (zasady dostępu się zmieniają) |
+| Przetargi i wyroki | Biuletyn Zamówień Publicznych, portale orzeczeń |
+| Zdjęcia satelitarne | Google Earth (historyczne), Copernicus |
+| Podobne strony | wyszukiwanie po favikonie, identyfikatorze reklam lub analityki |
+| Kod i klucze | GitHub, wyszukiwarki repozytoriów |
+
+**Od adresu e-mail do osoby:** nazwa przed `@` jako pseudonim → wycieki → konta w serwisach (Epieos, Holehe) → zdjęcie profilowe → wyszukiwanie obrazem.
+
+**Od numeru telefonu:** format i kraj, komunikatory (zdjęcie i nazwa), ogłoszenia, portale z opiniami o numerach.
+
+## Czy źródło jest wiarygodne
+
+Skala używana przez analityków ma dwie części: źródło od **A** (całkowicie pewne) do **F** (nie da się ocenić) i informacja od **1** (potwierdzona) do **6** (nie da się ocenić). `B2` oznacza zwykle wiarygodne źródło i prawdopodobnie prawdziwą informację.
+
+Sprawdź po kolei:
+
+1. Kto to opublikował **pierwszy**? Setka kopii to nadal jedno źródło.
+2. Czy zdjęcie nie jest starsze niż opisywane zdarzenie? Pomoże wyszukiwanie obrazem.
+3. Czy konto nie powstało tydzień temu?
+4. Co mówi źródło niezależne?
+
+**Sockpuppet** to fikcyjne konto do obserwacji. W prywatnych śledztwach łamie regulaminy serwisów, a w pracy wymaga zgody i podstawy prawnej.

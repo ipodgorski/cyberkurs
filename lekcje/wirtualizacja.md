@@ -76,3 +76,40 @@ docker logs NAZWA
 5. Po instalacji: `sudo apt update && sudo apt upgrade -y`.
 6. Zrób snapshot o nazwie „czysty system”.
 7. Przejdź do zakładki **Praktyka** i wgraj pakiet ćwiczeń.
+
+## Rodzaje wirtualizacji
+
+| Rodzaj | Na czym polega |
+|---|---|
+| **Pełna** | gość nie wie, że działa na maszynie wirtualnej |
+| **Parawirtualizacja** | gość ma specjalne sterowniki i współpracuje z hypervisorem (Xen, virtio) |
+| **Wspomagana sprzętowo** | trudne operacje wykonuje procesor (VT-x, AMD-V) |
+| **Emulacja** | udawanie **innego** procesora. Wolna, np. QEMU: ARM na x86 |
+| **Na poziomie systemu** | kontenery ze wspólnym jądrem |
+
+Wirtualizować można też **pulpity (VDI)**, **sieć** (vSwitch, SDN), **pamięć masową** (SAN, vSAN) i **aplikacje**.
+
+- **Live migration**: przeniesienie działającej maszyny na inny serwer bez przerwy.
+- **HA (wysoka dostępność)**: po awarii serwera maszyny ruszają na innym.
+- **Overcommitment**: przydzielenie maszynom razem więcej zasobów, niż ma serwer.
+- **Zagnieżdżona wirtualizacja**: maszyna w maszynie. **Passthrough**: gość dostaje fizyczne urządzenie, np. kartę graficzną.
+- **Dodatki gościa** (Guest Additions, VMware Tools): wspólny schowek, foldery, rozdzielczość.
+
+## Co izoluje kontener
+
+**Namespaces** decydują, co proces **widzi** (własne PID-y, sieć, pliki). **cgroups** decydują, ile może **zużyć** (procesor, pamięć). Opcja `--privileged` wyłącza większość ochrony i ułatwia **ucieczkę z kontenera**.
+
+```bash
+docker images                         # obrazy na dysku
+docker inspect NAZWA                  # konfiguracja, adres IP, wolumeny
+docker cp NAZWA:/var/www ./kopia      # skopiuj pliki z kontenera
+docker diff NAZWA                     # co zmieniono względem obrazu
+docker commit NAZWA dowod:1           # zapisz stan kontenera jako obraz
+```
+
+## Ślady maszyn wirtualnych
+
+- Pliki `.vbox`, `.vdi`, `.vmdk`, `.vmem`, `.nvram` na dysku hosta. Cały komputer sprawcy może być **jednym plikiem**.
+- Snapshot pokazuje stan z konkretnego dnia. Porównaj go ze stanem obecnym.
+- Działającą maszynę można **wstrzymać** (*suspend*). Zawartość RAM zapisze się wtedy do pliku.
+- Malware rozpoznaje maszynę wirtualną po adresie MAC (`08:00:27` to VirtualBox, `00:50:56` i `00:0c:29` to VMware), nazwach urządzeń i małej liczbie procesorów. Wtedy udaje, że nic nie robi.

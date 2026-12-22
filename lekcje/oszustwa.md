@@ -93,3 +93,37 @@ Pliki szyfruje się szybkim kluczem symetrycznym (AES, ChaCha20), a ten klucz kl
 - **SMS na numer 8080**: przekaż podejrzany SMS
 - Trzy zespoły krajowe: **CSIRT NASK** (obywatele, firmy, samorządy), **CSIRT GOV** (ABW: administracja rządowa), **CSIRT MON** (wojsko)
 - Pieniądze zniknęły? Najpierw telefon do banku, potem Policja.
+
+## Metody z ostatnich lat
+
+| Metoda | Jak wygląda |
+|---|---|
+| **ClickFix** | fałszywa CAPTCHA każe nacisnąć Win+R, wkleić „kod” i Enter. Ofiara sama uruchamia malware |
+| **Przekaźnik NFC (NGate)** | „pracownik banku” każe zainstalować aplikację i przyłożyć kartę do telefonu. Wspólnik wypłaca wtedy pieniądze z bankomatu |
+| **Przejęte konto w komunikatorze** | znajomy prosi o głos w konkursie albo o kod z SMS |
+| **„Mamo, to mój nowy numer”** | dziecko z nowego numeru prosi o pilny przelew |
+| **Browser in the browser** | narysowane na stronie okno logowania z fałszywym paskiem adresu |
+| **Fałszywa inwestycja** | reklama z deepfake'iem, konsultant, panel z rosnącym zyskiem. Wypłata wymaga „podatku” |
+| **Odzyskiwanie strat** | drugie oszustwo: „pomożemy odzyskać pieniądze za opłatą” |
+
+Metodę NFC [opisał CERT Polska w listopadzie 2025 r.](https://cert.pl/en/posts/2025/11/analiza-ngate/) na przykładzie klientów polskich banków.
+
+## Jak zarabiają grupy
+
+- **RaaS (ransomware jako usługa)**: twórcy programu wynajmują go „afiliantom” za procent okupu.
+- **Initial access broker**: sprzedaje gotowe wejścia do firm.
+- **Dropper / loader**: mały program, który dopiero pobiera właściwy malware.
+- **Logi ze stealera**: paczki z hasłami i ciasteczkami jednej ofiary, sprzedawane w sieci.
+- **Money mule (słup)**: osoba, przez której konto idą pieniądze. Ona też odpowiada karnie.
+- **Triple extortion**: szyfrowanie, groźba publikacji i nacisk na klientów ofiary lub DDoS.
+
+## Rozpoznaj po objawach
+
+| Objaw | Podejrzenie |
+|---|---|
+| Pliki mają nową końcówkę, w katalogach leży `README.txt` | ransomware |
+| Procesor cały czas na 100% | koparka kryptowalut |
+| Logowania z innego kraju mimo zmiany hasła | skradzione ciasteczko sesji |
+| Telefon stracił zasięg, przychodzą maile o zmianie hasła | SIM swap |
+| Kursor sam się porusza | RAT lub zdalny pulpit |
+| Reguła w poczcie przenosi faktury do archiwum | przejęta skrzynka, przygotowanie BEC |
