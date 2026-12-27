@@ -29,7 +29,8 @@ Terminal Linuksa najczęściej decyduje o wyniku praktyki. Wpisuj każdy przykł
 ```bash
 pwd                 # gdzie jestem
 ls                  # co tu jest
-ls -la              # wszystko, także ukryte, ze szczegółami
+ls -a               # także pliki ukryte
+ls -la              # to samo ze szczegółami
 cd Pulpit           # wejdź
 cd ..               # poziom wyżej
 cd ~                # do domu
@@ -150,4 +151,4 @@ for f in *.jpg; do exiftool -Model "$f"; done
 - **Powłoka (shell)** przyjmuje polecenia i uruchamia programy. Najczęstsza to **bash**, inne to zsh, sh i fish.
 - `echo $PATH` pokazuje katalogi, w których system szuka programów. `env` wypisuje wszystkie zmienne.
 - `komenda &` uruchamia w tle, `jobs` pokazuje takie zadania, `fg` przywraca, `nohup` pozwala działać po wylogowaniu.
-- **Dystrybucje:** Debian, Ubuntu, Kali (narzędzia do testów), Fedora, Red Hat Enterprise Linux, Arch, Alpine (bardzo mała, w kontenerach).
+- **Dystrybucje:** Debian, Ubuntu, Kali (narzędzia do testów bezpieczeństwa), Fedora, Red Hat Enterprise Linux, Arch, Alpine (bardzo mała, w kontenerach).

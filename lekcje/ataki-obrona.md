@@ -45,15 +45,15 @@ Model **Cyber Kill Chain** pokazuje, gdzie można atak przerwać:
 
 **OWASP Top 10** to lista najważniejszych zagrożeń aplikacji. W [wydaniu z 2025 r.](https://owasp.org/Top10/2025/0x00_2025-Introduction/) na pierwszym miejscu jest błędna kontrola dostępu.
 
-| Atak | Co widać w logach lub adresie |
-|---|---|
-| **SQL injection** | `%27`, `UNION SELECT`, `OR 1=1` |
-| **XSS** | `<script>`, `onerror=` w parametrze |
-| **Path traversal** | `../../etc/passwd` |
-| **IDOR** (cudzy numer w adresie) | `/faktura?id=1001`, `1002`, `1003`… |
-| **Wstrzyknięcie poleceń** | `;id`, `&&whoami` |
-| **SSRF** | parametr z adresem wewnętrznym, np. `169.254.169.254` |
-| **Wgranie webshella** | `POST /upload`, potem `GET` z parametrem polecenia |
+| Atak | Na czym polega | Co widać w logach lub adresie |
+|---|---|---|
+| **SQL injection** | polecenie do bazy wpisane w formularz | `%27`, `UNION SELECT`, `OR 1=1` |
+| **XSS** | skrypt wstawiony na stronę, działa u innych | `<script>`, `onerror=` w parametrze |
+| **Path traversal** | wyjście z katalogu strony do innych plików serwera | `../../etc/shadow` |
+| **IDOR** | zmiana numeru w adresie, a serwer nie sprawdza, czy dokument jest twój. To błąd kontroli dostępu | `/zamowienie?nr=51`, `52`, `53`… |
+| **Wstrzyknięcie poleceń** | polecenie systemu dopisane do parametru | `;id`, `&&whoami` |
+| **SSRF** | serwer sam łączy się z adresem podanym przez sprawcę | adres wewnętrzny, np. `169.254.169.254` |
+| **Wgranie webshella** | skrypt na serwerze, który przyjmuje polecenia | `POST /upload`, potem `GET` z parametrem polecenia |
 
 **XSS** ma trzy odmiany: *zapisany* w bazie, *odbity* z adresu i działający w *DOM*. Ofiarą XSS jest **przeglądarka innego użytkownika**, a ofiarą SQL injection **baza danych**.
 
@@ -73,8 +73,8 @@ Model **Cyber Kill Chain** pokazuje, gdzie można atak przerwać:
 3. **Segmentacja** sieci: przejęcie jednego komputera nie otwiera wszystkich.
 4. **Kopie zapasowe** 3-2-1, jedna odłączona od sieci, regularnie sprawdzana.
 5. **Utwardzanie** (hardening): wyłączenie zbędnych usług, zmiana haseł domyślnych.
-6. **Nadzór**: **EDR** na komputerach, **SIEM** na logach, zespół **SOC**, który to czyta.
-7. **DLP** pilnuje wycieku danych, **honeypot** wabi sprawcę, **sandbox** uruchamia pliki w izolacji.
+6. **Nadzór**: **EDR** nadzoruje zachowanie programów na komputerach pracowników, **SIEM** zbiera logi, a zespół **SOC** to czyta.
+7. **DLP** pilnuje wycieku danych. **Honeypot** to przynęta, która wabi sprawcę i pozwala go obserwować. **Sandbox** uruchamia pliki w izolacji.
 
 ## Test penetracyjny a skan podatności
 

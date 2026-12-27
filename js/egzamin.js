@@ -54,7 +54,7 @@ function koniecE(e){
     S.wyn.push(wpis);zapisz();main.innerHTML=naglowek(wpis.pkt)+cz+powrot;nagr(wpis.pkt);return scrollTo(0,0);
   }
   let ok=0;const l=listaE(e);
-  l.forEach(([k,q],i)=>{const d=e.odp[k]===0;ok+=d;if(q.id)zlicz(q,d);if(!d)bledy+=`<div class="pyt"><p>${i+1}. ${linia(q.q)}</p><p>Twoja odpowiedź: ${e.odp[k]==null?'brak':linia(q.a[e.odp[k]])}</p><div class="wyj"><b>${linia(q.a[0])}.</b> ${linia(q.w)}${q.m?` <a href="#lekcja-${q.m}">Wróć do lekcji</a>`:''}</div></div>`});
+  l.forEach(([k,q],i)=>{const d=e.odp[k]===0;ok+=d;if(q.id)zlicz(q,d);if(!d)bledy+=`<div class="pyt"><p>${i+1}. ${linia(q.q)}</p><p>Twoja odpowiedź: ${e.odp[k]==null?'brak':linia(q.a[e.odp[k]])}</p><div class="wyj"><b>${linia(q.a[0])}.</b> ${linia(q.w)}</div>${skad(q,true)}</div>`});
   if(e.typ==='teoria'){wpis.pkt=ok;S.wyn.push(wpis);zapisz();main.innerHTML=naglowek(ok)+(bledy?'<h2>Błędy do przejrzenia</h2>'+bledy:'<p>Bez błędów.</p>')+powrot;nagr(ok);return scrollTo(0,0)}
   // angielski: 30 punktów liczy strona, 10 za wypowiedź ocenia Claude albo osoba ucząca się
   const kl=lukaKlucz(DANE.luki[e.l]),lo=e.odp.l||{};let lk=0;kl.forEach((s,k)=>lk+=lo[k]===s);const z=DANE.pisanie[e.w],baza=ok+lk;
@@ -74,9 +74,9 @@ function koniecE(e){
 const powrot='<div class="nawig"><a class="btn" href="#start">Mapa</a><button onclick="pokaz();scrollTo(0,0)">Inne egzaminy</button></div>';
 WIDOKI.egzamin=()=>{
   if(S.egz)return trwa(S.egz);
-  const N={teoria:'Teoria',ang:'Angielski',prak:'Praktyka'};
+  const N={teoria:'Teoria',ang:'Angielski',prak:'Praktyka'},nieb=LEKCJE.filter(([id])=>!S.done[id]&&DANE.teoria.some(q=>q.m===id)).length;
   main.innerHTML=`<h1>Egzamin próbny</h1><p>Zegar rusza po kliknięciu i nie zatrzymuje się po odświeżeniu strony. Odpowiedzi zobaczysz dopiero na końcu.</p>${plansza()}
-  <ol class="kroki"><li><div><h3>Teoria: 40 pytań, 40 minut</h3><p>Pytania ze wszystkich tematów, za każdym razem inne.</p><button class="gl" data-e="teoria">Zacznij teorię</button></div></li>
+  <ol class="kroki"><li><div><h3>Teoria: 40 pytań, 40 minut</h3><p>Pytania ze wszystkich lekcji, za każdym razem inne.${nieb?` Masz jeszcze ${nieb} ${odm(nieb,'nieukończoną lekcję','nieukończone lekcje','nieukończonych lekcji')}, więc trafisz też na tematy, których nie było w nauce.`:''}</p><button class="gl" data-e="teoria">Zacznij teorię</button></div></li>
   <li><div><h3>Angielski: 40 punktów, 50 minut</h3><p>Dwa teksty (12), zdania (10), luki w tekście (8) i wypowiedź lub tłumaczenie (10).</p><button class="gl" data-e="ang">Zacznij angielski</button></div></li>
   <li><div><h3>Praktyka: 3 zadania, 120 minut</h3><p>Wymaga maszyny z pakietami ćwiczeń z zakładki <a href="#praktyka">Praktyka</a>.</p><div class="rzad"><button class="gl" data-e="prak" data-w="A">Zestaw A: pulpit, dysk, serwis</button><button class="gl" data-e="prak" data-w="B">Zestaw B: e-mail, sieć, włamanie</button><button class="gl" data-e="prak" data-w="C">Zestaw C: Windows, telefon, RAM</button></div></div></li></ol>
   ${S.wyn.length?`<h2>Historia wyników</h2><div class="scroll"><table><thead><tr><th>Data</th><th>Część</th><th>Wynik</th><th>Próg</th></tr></thead><tbody>${[...S.wyn].reverse().slice(0,30).map(w=>{const g=CZESCI.find(c=>c[0]===w.typ)[3];return `<tr><td>${new Date(w.t).toLocaleDateString('pl-PL')}</td><td>${N[w.typ]}</td><td><b>${w.pkt}</b> / ${w.max}</td><td>${w.pkt>=g?'zaliczony':'niezaliczony'}</td></tr>`}).join('')}</tbody></table></div>`:''}`;

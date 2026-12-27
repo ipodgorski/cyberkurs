@@ -58,7 +58,9 @@ HAVING COUNT(*) > 5            -- filtr PO grupowaniu
 ORDER BY ile DESC;
 ```
 
-`WHERE` filtruje wiersze **przed** grupowaniem, `HAVING` filtruje grupy **po** nim. Funkcje: `COUNT, SUM, AVG, MIN, MAX`. `DISTINCT` usuwa powtórzenia.
+`WHERE` filtruje wiersze **przed** grupowaniem, `HAVING` filtruje grupy **po** nim.
+
+**Funkcje:** `COUNT(*)` liczy wiersze, `SUM` dodaje wartości, `AVG` liczy średnią, a `MIN` i `MAX` dają najmniejszą i największą. `DISTINCT` usuwa powtórzenia, więc `COUNT(DISTINCT miasto)` liczy różne miasta.
 
 **Łączenie tabel:**
 
@@ -165,7 +167,7 @@ SELECT login FROM konta ORDER BY data_rejestracji ASC LIMIT 1;   -- najstarsze k
 | **Replikacja** | kopia bazy na innym serwerze |
 | **Sharding** | podział dużej tabeli między serwery |
 
-**Typy danych:** `INT`, `DECIMAL(10,2)` (kwoty), `VARCHAR(100)`, `TEXT`, `DATE`, `DATETIME`, `BOOLEAN`, `BLOB` (dane binarne, np. zdjęcie). Ograniczenia: `NOT NULL`, `UNIQUE`, `DEFAULT`, `CHECK`.
+**Typy danych:** `INT`, `DECIMAL(10,2)` (kwoty, bo `FLOAT` zaokrągla i gubi grosze), `VARCHAR(100)`, `TEXT`, `DATE`, `DATETIME`, `BOOLEAN`, `BLOB` (dane binarne, np. zdjęcie). Ograniczenia: `NOT NULL`, `UNIQUE`, `DEFAULT`, `CHECK`.
 
 **OLTP** to wiele krótkich operacji (sklep), **OLAP** to analiza dużych zbiorów (hurtownia danych).
 

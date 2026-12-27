@@ -34,10 +34,10 @@ Sprawca nie łamie zabezpieczeń, tylko człowieka. Naciska te same dźwignie:
 
 1. **From** to tylko napis, można wpisać cokolwiek.
 2. **Return-Path** i **Reply-To**: czy domena jest ta sama?
-3. **Received**: czytaj **od dołu do góry**. Najniższy wpis jest najbliżej nadawcy i często zawiera jego IP. Wiarygodne są wpisy dodane przez serwery, którym ufasz. Niższe nadawca mógł dopisać sam.
+3. **Received**: czytaj **od dołu do góry**. Każdy serwer dopisuje się na górze. Najniższy wpis powstał najwcześniej, jest najbliżej nadawcy i często zawiera jego IP. Wiarygodne są wpisy dodane przez serwery, którym ufasz. Niższe nadawca mógł dopisać sam.
 4. **Authentication-Results:**
    - **SPF**: czy ten serwer ma prawo wysyłać pocztę domeny,
-   - **DKIM**: czy podpis wiadomości się zgadza,
+   - **DKIM**: czy zgadza się podpis domeny nadawcy, czyli czy nikt nie zmienił treści po drodze,
    - **DMARC**: co zrobić, gdy powyższe nie pasują do domeny z From.
 5. **Link**: porównaj tekst z prawdziwym celem (`href`).
 6. **Załącznik**: policz hash i sprawdź typ. **Nie otwieraj.**

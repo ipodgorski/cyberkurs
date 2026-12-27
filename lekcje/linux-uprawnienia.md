@@ -19,7 +19,7 @@ Pierwszy znak to typ: `-` plik, `d` katalog, `l` dowiązanie. Potem trzy trójki
 | Zapis | Znaczenie |
 |---|---|
 | 644 | zwykły plik: właściciel pisze, reszta czyta |
-| 600 | prywatny, np. klucz SSH |
+| 600 | prywatny, np. klucz SSH: właściciel czyta i zapisuje, inni nic |
 | 755 | program lub katalog |
 | 700 | tylko właściciel |
 | 777 | wszyscy wszystko, zły pomysł |
@@ -104,7 +104,7 @@ Setki „Failed” z jednego adresu, a potem „Accepted” z tego samego, to ud
 */15 * * * * /usr/bin/python3 /var/tmp/.x.py
 ```
 
-Kolejno: **minuta, godzina, dzień miesiąca, miesiąc, dzień tygodnia**. Ten wpis działa co 15 minut. Ukryty plik w `/var/tmp` powinien wzbudzić czujność.
+Kolejno: **minuta, godzina, dzień miesiąca, miesiąc, dzień tygodnia**. Ten wpis działa co 15 minut. Dni tygodnia liczy się od niedzieli, która ma 0, więc 1 to poniedziałek, a 5 to piątek. `30 22 * * 5` działa w każdy piątek o 22:30. Ukryty plik w `/var/tmp` powinien wzbudzić czujność.
 
 ## Archiwa i hasła do nich
 
@@ -164,5 +164,5 @@ rsync -av katalog/ jan@192.168.56.10:kopia/   # tylko różnice
 2. `ss -tunap`: połączenia i programy, które je otworzyły
 3. `ps auxf`: drzewo procesów, szczególnie z `/tmp` i `/dev/shm`
 4. `crontab -l` dla każdego konta, `systemctl list-timers`
-5. konta z UID 0: `awk -F: '$3==0' /etc/passwd`
+5. konta z UID 0: `awk -F: '$3==0' /etc/passwd`. Każde takie konto ma pełne prawa roota, bez względu na nazwę
 6. pliki zmienione w ostatniej dobie: `find / -mtime -1 -type f 2>/dev/null`

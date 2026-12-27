@@ -1,6 +1,6 @@
 # Cyberkurs
 
-Interaktywny kurs po polsku: podstawy komputerów, sieci, Linux, Windows, OSINT, informatyka śledcza, prawo i angielski IT. Ma 32 lekcje z rysunkami i mini-grami, terminal ćwiczeniowy, trener podsieci, fiszki, zadania praktyczne poprzedzone przykładami krok po kroku i egzaminy próbne na czas.
+Interaktywny kurs po polsku: podstawy komputerów, sieci, Linux, Windows, OSINT, informatyka śledcza, prawo i angielski IT. Ma 33 lekcje z rysunkami i mini-grami, terminal ćwiczeniowy, trener podsieci, fiszki, zadania praktyczne poprzedzone przykładami krok po kroku i egzaminy próbne na czas.
 
 Pytania i zadania napisano na potrzeby nauki. Osoby, domeny i adresy w ćwiczeniach są zmyślone.
 

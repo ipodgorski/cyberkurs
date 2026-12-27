@@ -109,6 +109,7 @@ int main(void) {
 }
 ```
 
+- `strcpy` kopiuje tekst, nie sprawdzając, czy się zmieści.
 - `char bufor[8]` rezerwuje 8 bajtów, a tekst ma 15 razem z kończącym zerem. To **buffer overflow**.
 - **Wskaźnik** (`int *p`) przechowuje adres w pamięci. `&x` to adres zmiennej, `*p` to wartość pod adresem.
 - `malloc` rezerwuje pamięć, `free` ją zwalnia. Brak `free` to **wyciek pamięci**.
@@ -131,15 +132,21 @@ x przyjmuje wartości 10, 7, 4, 1, −2. Pętla kończy się, gdy x nie jest ju�
 
 ## Formaty danych
 
+To samo zapisane w trzech formatach. **JSON**: klamry, cudzysłowy i dwukropki.
+
 ```json
 {"ip": "10.0.0.5", "porty": [22, 80], "aktywny": true}
 ```
+
+**YAML**: wcięcia zamiast klamer.
 
 ```yaml
 ip: 10.0.0.5
 porty: [22, 80]
 aktywny: true
 ```
+
+**XML**: znaczniki w nawiasach ostrych, jak w HTML.
 
 ```xml
 <host ip="10.0.0.5"><port>22</port><port>80</port></host>

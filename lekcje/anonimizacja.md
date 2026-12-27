@@ -14,7 +14,7 @@ Adres IP, ciasteczka, konto, na które jest zalogowany, odcisk przeglądarki (fi
 | VPN | Szyfrowany tunel dla całego systemu | dostawca VPN |
 | Tor | Trzy węzły, warstwowe szyfrowanie | żaden pojedynczy węzeł |
 | Cudze Wi-Fi | Widać adres właściciela sieci | ślad w routerze, kamery |
-| Botnet / residential proxy | Ruch idzie przez zainfekowany komputer ofiary | nikt z logów nie wskaże sprawcy wprost |
+| Botnet / residential proxy | Ruch idzie przez łącze zwykłego użytkownika, często z jego zainfekowanego komputera | nikt z logów nie wskaże sprawcy wprost |
 
 **Rodzaje proxy:** *transparent* (ujawnia IP klienta), *anonymous* (ujawnia, że jest proxy), *elite* (nie ujawnia niczego). **SOCKS5** przekazuje dowolny ruch, HTTP proxy tylko WWW.
 
@@ -83,7 +83,7 @@ Pytania o rodzaje maskowania wracają regularnie, więc warto znać nazwy polski
 
 ## Ukrywanie sprzętu i śladów na komputerze
 
-- **Losowy adres MAC**: `ip link set wlan0 address 02:11:22:33:44:55`. Zmienia ślad w sieci lokalnej, ale nie adres IP. Drugi znak 2, 6, A lub E oznacza adres nadany lokalnie.
+- **Losowy adres MAC**: `ip link set wlan0 address 02:11:22:33:44:55`. Zmienia ślad w sieci lokalnej, czyli to, co widzi jej administrator. Nie zmienia adresu IP, a serwer strony i tak nie widzi adresu MAC. Drugi znak 2, 6, A lub E oznacza adres nadany lokalnie.
 - **Bridge i pluggable transports** (np. obfs4) ukrywają sam fakt używania Tora.
 - **Double VPN / łańcuch proxy**: kilka pośredników z rzędu, najlepiej w różnych krajach.
 - **Kill switch**: odcina internet, gdy VPN się rozłączy.

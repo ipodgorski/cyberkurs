@@ -4,6 +4,8 @@
 
 Wysłanie danych podzielono na warstwy. Każda robi jedną rzecz i nie wtrąca się do pozostałych. Przypomina to list: treść, koperta, adres, ciężarówka.
 
+**Model OSI** dzieli tę pracę na **7 warstw**:
+
 | Warstwa OSI | Nazwa | Co robi | Przykłady | Jednostka |
 |---|---|---|---|---|
 | 7 | Aplikacji | Usługa dla programu | HTTP, DNS, SMTP, FTP, SSH | dane |
@@ -15,6 +17,8 @@ Wysłanie danych podzielono na warstwy. Każda robi jedną rzecz i nie wtrąca s
 | 1 | Fizyczna | Kabel, światło, radio | RJ-45, światłowód | bit |
 
 \* TLS i ARP leżą na styku warstw. W testach najczęściej przypisuje się je tak jak w tabeli.
+
+**Urządzenia a warstwy:** koncentrator (hub) powtarza sygnał w warstwie 1, przełącznik (switch) w warstwie 2 czyta adresy MAC, a router w warstwie 3 czyta adresy IP.
 
 Model **TCP/IP** ma cztery warstwy: aplikacji (OSI 5–7), transportową (4), internetową (3) i dostępu do sieci (1–2).
 
@@ -69,7 +73,7 @@ Port wskazuje usługę na danym komputerze. Zakres to 0–65535, a porty 0–102
 Klient wysyła metodę i ścieżkę, a serwer zwraca kod.
 
 - Metody: `GET` (pobierz), `POST` (wyślij dane), `PUT`, `DELETE`, `HEAD`.
-- Kody: `200` OK, `301/302` przekierowanie, `400` złe żądanie, `401` brak uwierzytelnienia, `403` zabronione, `404` nie znaleziono, `500` błąd serwera, `503` usługa niedostępna.
+- Kody: `200` OK, `301/302` przekierowanie, `400` złe żądanie, `401` brak uwierzytelnienia (nie zalogowano), `403` zabronione (serwer wie, kim jesteś, ale nie masz uprawnień), `404` nie znaleziono, `500` błąd serwera, `503` usługa niedostępna.
 - **HTTPS** to HTTP w tunelu TLS. Podsłuchujący nadal widzi adres IP serwera i zwykle nazwę domeny (pole SNI).
 
 > **Kłódka przy adresie** oznacza szyfrowane połączenie z tą domeną. Nie oznacza, że strona jest uczciwa. Większość stron phishingowych też ma kłódkę.

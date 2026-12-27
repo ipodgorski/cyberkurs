@@ -38,6 +38,8 @@ sha256sum dowod.dd > dowod.dd.sha256
 sha256sum -c dowod.dd.sha256                            # kontrola później
 ```
 
+**Po co hash?** Ten sam hash przed analizą i po niej dowodzi, że kopia się nie zmieniła. Każda, nawet najmniejsza zmiana dałaby inny wynik.
+
 Pomylenie `if` z `of` niszczy dowód. Dlatego w praktyce używa się Guymagera lub FTK Imagera.
 
 ## Obraz dysku w terminalu: The Sleuth Kit

@@ -21,7 +21,7 @@ Dwa razy `::` w jednym adresie to błąd, bo nie wiadomo, ile zer gdzie wstawić
 | ff00::/8 | multicast |
 | 2001:db8::/32 | do dokumentacji i przykładów |
 
-- W IPv6 **nie ma broadcastu**, jest multicast.
+- Rodzaje transmisji: **unicast** (do jednego), **multicast** (do grupy), **anycast** (do najbliższego z wielu), **broadcast** (do wszystkich). W IPv6 **nie ma broadcastu**, zastępuje go multicast.
 - Zamiast ARP działa **NDP** (część ICMPv6).
 - Adres można dostać przez **SLAAC** (urządzenie samo go tworzy z prefiksu routera) albo DHCPv6.
 - Typowa sieć lokalna ma prefiks **/64**.
@@ -98,7 +98,8 @@ ip route                # tablica routingu (Windows: route print)
 | Światłowód wielomodowy | setki metrów, budynki |
 | Światłowód jednomodowy | dziesiątki kilometrów |
 
-- **PoE** zasila kamery i access pointy kablem sieciowym.
+- Jeden odcinek skrętki ma najwyżej **100 m**. Dalej potrzebny jest przełącznik albo światłowód.
+- **PoE** (Power over Ethernet) zasila kamery i access pointy kablem sieciowym.
 - Skrętka UTP jest nieekranowana, STP i FTP mają ekran. Wtyk to **RJ-45**.
 - **CSMA/CD** wykrywało kolizje w starym Ethernecie. **CSMA/CA** unika ich w Wi-Fi.
 

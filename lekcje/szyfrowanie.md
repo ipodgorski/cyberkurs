@@ -36,7 +36,7 @@ Hash to „odcisk palca” danych: zawsze tej samej długości, a zmiana jednego
 |---|---|---|---|
 | MD5 | 128 bitów | 32 | złamana (kolizje) |
 | SHA-1 | 160 bitów | 40 | złamana (kolizje) |
-| SHA-256 | 256 bitów | 64 | bezpieczna |
+| SHA-256 | 256 bitów (32 bajty) | 64 | bezpieczna |
 | SHA-512 | 512 bitów | 128 | bezpieczna |
 
 **Kolizja** to dwa różne pliki o tym samym hashu.

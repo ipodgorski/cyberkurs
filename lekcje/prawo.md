@@ -36,7 +36,7 @@ Logi znikają po tygodniach, dlatego żądanie zabezpieczenia wysyła się od ra
 
 ## Prawo międzynarodowe i unijne
 
-- **Konwencja budapeszteńska (2001)**: pierwszy traktat o cyberprzestępczości. Obejmuje typy przestępstw, szybkie zabezpieczanie danych i sieć kontaktową 24/7.
+- **Konwencja budapeszteńska (2001)**: konwencja Rady Europy o cyberprzestępczości, podpisana w Budapeszcie. Pierwszy taki traktat na świecie. Obejmuje typy przestępstw, szybkie zabezpieczanie danych i sieć kontaktową 24/7.
 - **Europol**, a w nim **EC3** (Europejskie Centrum ds. Walki z Cyberprzestępczością) w Hadze. **Eurojust**: współpraca prokuratur. **Interpol**: cały świat.
 - **END** (europejski nakaz dochodzeniowy) i **MLA** (pomoc prawna) służą do zdobywania dowodów z zagranicy.
 - **NIS2** i ustawa o krajowym systemie cyberbezpieczeństwa: [nowelizacja obowiązuje od 3 kwietnia 2026 r.](https://www.gov.pl/web/cyfryzacja/nowelizacja-ustawy-o-krajowym-systemie-cyberbezpieczenstwa-zaczyna-obowiazywac) i dzieli podmioty na kluczowe i ważne.

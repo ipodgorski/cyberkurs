@@ -31,7 +31,7 @@ Pokrewne skróty: HUMINT (od ludzi), SIGINT (z sygnałów), GEOINT (z obrazów i
 
 **Osoba lub pseudonim:** media społecznościowe, wyszukiwanie tego samego nicku w wielu serwisach (Sherlock, WhatsMyName), stare fora.
 
-**Firma w Polsce:** KRS, CEIDG, REGON, Biała Lista podatników VAT, Elektroniczne Księgi Wieczyste (po numerze), Monitor Sądowy i Gospodarczy.
+**Firma w Polsce:** **KRS** (spółki, fundacje, stowarzyszenia i ich władze), **CEIDG** (jednoosobowe działalności gospodarcze), **REGON** (numer w rejestrze statystycznym), Biała Lista podatników VAT, Elektroniczne Księgi Wieczyste (po numerze), Monitor Sądowy i Gospodarczy.
 
 **Domena lub IP:** WHOIS/RDAP, `dig`, **crt.sh** (certyfikaty zdradzają subdomeny), **Shodan** i **Censys** (urządzenia widoczne z internetu), VirusTotal, urlscan.io, Wayback Machine (dawny wygląd strony).
 
@@ -47,7 +47,7 @@ Pokrewne skróty: HUMINT (od ludzi), SIGINT (z sygnałów), GEOINT (z obrazów i
 2. Wypisz szczegóły: język szyldów, tablice rejestracyjne, strona jazdy, słupy, rośliny, linia gór.
 3. Wyszukaj obrazem całość, a potem same wycinki.
 4. Zawęź na mapie i porównaj ze Street View.
-5. Ustal porę po cieniu (SunCalc).
+5. Ustal porę dnia po kierunku i długości cienia (SunCalc).
 
 ## Bezpieczeństwo osoby, która szuka
 

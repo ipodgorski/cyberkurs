@@ -79,7 +79,11 @@ Typ logowania w 4624: **2** przy klawiaturze, **3** przez sieć, **10** zdalny p
 
 ## Bezpieczeństwo
 
-Microsoft Defender, zapora, **BitLocker** (klucz odzyskiwania ma 48 cyfr), **TPM** (układ przechowujący klucze, wersja 2.0 wymagana przez Windows 11), Secure Boot (uruchamia tylko podpisany bootloader). Wsparcie Windows 10 zakończyło się 14 października 2025 r.
+- **Microsoft Defender** to wbudowany antywirus, a **zapora** filtruje ruch sieciowy.
+- **BitLocker** szyfruje cały dysk. Klucz odzyskiwania ma 48 cyfr. W Linuksie robi to LUKS, a w macOS FileVault.
+- **TPM** to układ przechowujący klucze. Windows 11 wymaga wersji 2.0.
+- **Secure Boot** uruchamia tylko podpisany bootloader.
+- Wsparcie Windows 10 zakończyło się 14 października 2025 r.
 
 ## Wersje i uprawnienia
 
@@ -91,7 +95,12 @@ Microsoft Defender, zapora, **BitLocker** (klucz odzyskiwania ma 48 cyfr), **TPM
 ## WSL i narzędzia
 
 - **WSL** uruchamia Linuksa w Windows: `wsl --install`. Masz wtedy `grep`, `file` i `strings` bez maszyny wirtualnej.
-- **Sysinternals** (Microsoft): Process Explorer, Autoruns, Process Monitor, PsExec, Sysmon.
+- **Sysinternals** to darmowe narzędzia Microsoftu:
+  - **Autoruns**: wszystko, co startuje z systemem
+  - **Process Explorer**: drzewo procesów i ich podpisy
+  - **Process Monitor**: pliki, rejestr i procesy na żywo
+  - **PsExec**: polecenia na innym komputerze w sieci
+  - **Sysmon**: dokładniejszy dziennik zdarzeń
 - **Menedżer zadań**: `Ctrl+Shift+Esc`. Karta Szczegóły pokazuje PID, a po dodaniu kolumny także wiersz polecenia.
 - **Tryb awaryjny** ładuje tylko podstawowe sterowniki. **Środowisko odzyskiwania** (WinRE) uruchomisz przez Shift + „Uruchom ponownie”.
 

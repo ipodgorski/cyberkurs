@@ -37,7 +37,7 @@ Sieci 3G są w Polsce wyłączane, a 2G działa nadal jako zapas dla rozmów i p
 | **ICCID** | kartę SIM | nadruk na karcie | 19–20 cyfr, zaczyna się od 89 |
 | **MSISDN** | numer telefonu | u operatora | np. 48 5xx xxx xxx |
 
-> **Skojarzenie:** IM**E**I to **E**quipment (sprzęt), IM**S**I to **S**ubscriber (abonent). Po zmianie karty SIM w tym samym telefonie IMEI zostaje, a IMSI się zmienia.
+> **Skojarzenie:** IM**E**I to **E**quipment (sprzęt), IM**S**I to **S**ubscriber (abonent). Po zmianie karty SIM w tym samym telefonie IMEI zostaje, a IMSI się zmienia. Po przełożeniu tej samej karty do innego telefonu jest odwrotnie: sieć widzi nowy IMEI, a IMSI, ICCID i numer zostają.
 
 Telefon z dwiema kartami ma dwa numery IMEI. **eSIM** to karta wbudowana, z profilem pobieranym zdalnie.
 

@@ -7,7 +7,7 @@ const GRUPY=[
  ['Śledztwo w sieci','#ff8a6b',[['anonimizacja','Techniki anonimizacji','Tor i VPN'],['osint','OSINT','OSINT'],['metadane','Metadane plików','Metadane'],['szyfrowanie','Szyfrowanie i hashe','Szyfry i hashe'],['oszustwa','Wyłudzenia i malware','Oszustwa i malware'],['ataki-obrona','Ataki i obrona','Ataki i obrona'],['kryptowaluty','Kryptowaluty','Kryptowaluty']]],
  ['Systemy','#5fd9a9',[['linux-podstawy','Linux: pliki i komendy','Linux: komendy'],['linux-uprawnienia','Linux: uprawnienia i analiza','Linux: uprawnienia'],['windows','Windows','Windows'],['slady-windows','Windows: ślady i PowerShell','Ślady w Windows'],['telefony','iOS i Android','iOS i Android'],['wirtualizacja','Wirtualizacja i kontenery','Maszyny wirtualne']]],
  ['Dane i kod','#ff9fd2',[['bazy-danych','Bazy danych i SQL','Bazy i SQL'],['programowanie','Języki programowania','Python i kod'],['czytanie-kodu','Czytanie kodu','Czytanie kodu'],['ai-chmura-iot','AI, chmura, internet rzeczy','AI i chmura']]],
- ['Praca śledcza','#c6ceff',[['informatyka-sledcza','Informatyka śledcza','Informatyka śledcza'],['malware-ram','Podejrzany plik i pamięć RAM','RAM i malware'],['sprawa-raport','Od zgłoszenia do raportu','Raport'],['prawo','Prawo w cyberbezpieczeństwie','Prawo'],['angielski','Angielski: strategia','Angielski'],['dalsze-etapy','Rozmowa o pracę','Rozmowa o pracę']]]];
+ ['Praca śledcza','#c6ceff',[['informatyka-sledcza','Informatyka śledcza','Informatyka śledcza'],['malware-ram','Podejrzany plik i pamięć RAM','RAM i malware'],['sprawa-raport','Od zgłoszenia do raportu','Raport'],['prawo','Prawo w cyberbezpieczeństwie','Prawo'],['angielski','Angielski: strategia','Angielski'],['angielski-gramatyka','Angielski: gramatyka i słówka','Gramatyka'],['dalsze-etapy','Rozmowa o pracę','Rozmowa o pracę']]]];
 const LEKCJE=GRUPY.flatMap(g=>g[2]),NAZWA=Object.fromEntries(LEKCJE),KOLOR=Object.fromEntries(GRUPY.flatMap(g=>g[2].map(l=>[l[0],g[1]])));
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -89,7 +89,7 @@ function lekcja(id){
   wstawWidzety(id);
   const b=$('#zrobione'),et=()=>{b.textContent=S.done[id]?'Cofnij ukończenie':'Lekcja ukończona';b.classList.toggle('gl',!S.done[id]);$('#kte').innerHTML=S.done[id]?'<b>Stacja zaliczona.</b> Możesz jechać dalej.':'<b>Koniec lekcji.</b> Zalicz stację i zobacz ją na mapie.'};et();
   b.onclick=()=>{if(S.done[id])delete S.done[id];else{S.done[id]=Date.now();nagroda('l-'+id,50);konfetti()}zapisz();et();bok();$('#kso').innerHTML=sowa(S.done[id]?'radosc':'');odznaki()};
-  const pyt=DANE.teoria.filter(q=>q.m===id);
+  const pyt=[...DANE.teoria,...DANE.zdania].filter(q=>q.m===id);
   if(pyt.length){
     const s=$('#quizl'),losuj=()=>{s.innerHTML=`<h2>Sprawdź się</h2><div></div>`;gracz(s.lastChild,wybierz(pyt,6),{jeszcze:losuj,opis:`w puli jest ich ${pyt.length}`})};losuj();
   }

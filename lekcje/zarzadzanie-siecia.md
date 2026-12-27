@@ -95,6 +95,8 @@ Stan portu: **open** (usługa odpowiada), **closed** (odpowiada RST), **filtered
 
 ## Wireshark: filtry, które wystarczą
 
+**Wireshark** nagrywa ruch sieciowy i pokazuje, co jest w każdym pakiecie. Otwiera też gotowe nagrania, czyli pliki `.pcap`. Filtr wpisujesz w pasku nad listą pakietów. „Równa się” to w nim dwa znaki: `==`.
+
 | Filtr | Pokazuje |
 |---|---|
 | `ip.addr == 192.168.56.23` | ruch danego adresu |
@@ -118,7 +120,7 @@ Wersja w terminalu: `tshark -r ruch.pcap -Y 'http.request'`. Nagrywanie: `sudo t
 
 - **SSH** (22): logowanie kluczem jest bezpieczniejsze niż hasłem: `ssh-keygen -t ed25519`, potem `ssh-copy-id uzytkownik@serwer`.
 - **RDP** (3389) nigdy wprost do internetu, tylko przez VPN.
-- **SNMP**: monitoring urządzeń. Wersje 1 i 2c wysyłają hasło jawnie, używaj **v3**.
+- **SNMP**: monitoring urządzeń. Wersje 1 i 2c wysyłają hasło jawnie. Używaj **v3**, która szyfruje dane.
 - **NTP**: wspólny czas. Bez niego logi z różnych urządzeń nie układają się w jedną historię.
 
 ## NAT i przekierowanie portów

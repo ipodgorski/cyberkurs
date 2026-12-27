@@ -47,7 +47,7 @@ Pamięć DRAM to tablica wierszy i kolumn. W każdej komórce jest jeden kondens
 | 1 | 0 | 0 | 1 | 1 | 1 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
 
-**NOT** odwraca bit. **XOR** daje 1, gdy bity są różne.
+**AND** daje 1 tylko wtedy, gdy oba wejścia mają 1. **OR** daje 1, gdy choć jedno wejście ma 1. **XOR** daje 1, gdy bity są różne, więc 1 XOR 1 = 0. **NOT** odwraca bit, a **NAND** i **NOR** to odwrócone AND i OR.
 
 XOR ma ważną cechę: użyty dwa razy z tym samym kluczem oddaje oryginał. `1010 XOR 0110 = 1100`, a `1100 XOR 0110 = 1010`. Dlatego prosty malware ukrywa nim teksty, a szyfry używają go w środku.
 

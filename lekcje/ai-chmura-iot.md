@@ -32,7 +32,7 @@ Sama **dokładność (accuracy)** myli przy rzadkich zdarzeniach. Gdy oszustwem 
 |---|---|
 | **CNN** (splotowa) | obrazy |
 | **RNN / LSTM** | dane w kolejności, np. dźwięk |
-| **Transformer** | tekst. Mechanizm uwagi (*attention*) |
+| **Transformer** | tekst. Mechanizm uwagi (*attention*). Na nim opierają się duże modele językowe |
 | **GAN** | generator tworzy, dyskryminator ocenia |
 | **Model dyfuzyjny** | tworzenie obrazów z szumu |
 

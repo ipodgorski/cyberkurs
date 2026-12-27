@@ -49,7 +49,7 @@ Kontener nie ma własnego jądra. Korzysta z **jądra hosta**, a izoluje tylko p
 **Docker w pigułce:**
 - **Obraz (image)**: przepis z plikami, tylko do odczytu. **Kontener**: działający egzemplarz obrazu.
 - **Dockerfile**: instrukcja budowy obrazu. **Docker Hub**: publiczny magazyn obrazów.
-- **Wolumen (volume)**: miejsce na dane, które przetrwają usunięcie kontenera.
+- **Wolumen (volume)**: miejsce na dane, które przetrwają usunięcie kontenera. Bez wolumenu dane przepadają razem z nim.
 - **docker compose**: kilka kontenerów opisanych w jednym pliku. **Kubernetes**: zarządzanie tysiącami.
 
 ```bash

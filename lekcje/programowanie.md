@@ -139,7 +139,7 @@ for ip, ile in licznik.most_common(5):
 **Cykl życia oprogramowania:** wymagania → projekt → programowanie → testy → wdrożenie → utrzymanie. *Kaskadowo* etapy idą po kolei, *zwinnie* (Agile, Scrum) powtarzają się w krótkich sprintach.
 
 - **Kompilator** tłumaczy cały program, **interpreter** wykonuje linia po linii. **Biblioteka** to gotowe funkcje, a **framework** to szkielet aplikacji (Django, React, Spring).
-- **Front-end** działa w przeglądarce, **back-end** na serwerze. **REST API** wymienia dane przez HTTP, zwykle w JSON.
+- **Front-end** działa w przeglądarce (HTML, CSS i JavaScript), **back-end** na serwerze (np. PHP, Python, Java). **REST API** wymienia dane przez HTTP, zwykle w JSON.
 - **Testy:** jednostkowe (jedna funkcja), integracyjne (współpraca części), akceptacyjne (czy klient tego chciał).
 - **CI/CD**: automatyczne testy i wdrażanie po każdej zmianie.
 - **Statyczne typowanie** (Java, C, Go): typ znany przed uruchomieniem. **Dynamiczne** (Python, JavaScript): sprawdzany w trakcie.

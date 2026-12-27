@@ -40,7 +40,7 @@ Za brak odpowiedzi i za złą odpowiedź jest tyle samo, czyli zero. **Nigdy nie
 | iOS i Android | [iOS i Android](#lekcja-telefony) |
 | Bazy danych | [Bazy danych i SQL](#lekcja-bazy-danych) |
 | Języki programowania | [Języki programowania](#lekcja-programowanie), [Czytanie kodu](#lekcja-czytanie-kodu) |
-| Techniczny język obcy | [Angielski: strategia](#lekcja-angielski) |
+| Techniczny język obcy | [Angielski: strategia](#lekcja-angielski), [Angielski: gramatyka i słówka](#lekcja-angielski-gramatyka) |
 | Budowa komputera, RAID, sygnały pamięci DRAM | [Podstawy: jak działa komputer](#lekcja-podstawy-komputera), [Procesor, pamięć, procesy](#lekcja-architektura) |
 | AI, chmura, Docker, internet rzeczy | [AI, chmura, IoT](#lekcja-ai-chmura-iot), [Wirtualizacja i kontenery](#lekcja-wirtualizacja) |
 | Rodzaje ataków, OWASP, reakcja na incydent | [Ataki i obrona](#lekcja-ataki-obrona) |
@@ -56,8 +56,8 @@ W zakładce [Praktyka](#praktyka) każda sprawa ma dwie części. Najpierw przer
 | Tydzień | Teoria | Praktyka | Angielski |
 |---|---|---|---|
 | 1 | Komputer, procesor i pamięć, TCP/IP | Instalacja maszyny z Ubuntu, przykład „Pierwsze kroki” | Test na wejściu |
-| 2 | Adresacja, maski, routing | Trener podsieci: 10 zadań dziennie | Fiszki: sieci, skróty |
-| 3 | DNS, WHOIS, telekomunikacja, zarządzanie siecią | Linux: pliki i uprawnienia | Fiszki: śledztwo |
+| 2 | Adresacja, maski, routing | Trener podsieci: 10 zadań dziennie | Lekcja: gramatyka i słówka |
+| 3 | DNS, WHOIS, telekomunikacja, zarządzanie siecią | Linux: pliki i uprawnienia | Zdania, fiszki: sieci, śledztwo, skróty |
 | 4 | Metadane, informatyka śledcza | Sprawy 1 i 2: przykład, potem sprawa | Teksty 1–3 |
 | 5 | Szyfrowanie, oszustwa, ataki i obrona | Sprawa 4 (e-maile) | Teksty 4–6 |
 | 6 | Bazy danych, programowanie, czytanie kodu | Sprawa 3 (serwis i baza) | Wypowiedzi pisemne |

@@ -91,6 +91,8 @@ Przydatne zwroty: *The log shows that…*, *According to the table…*, *The att
 
 **Przedrostki:** *un-* (unauthorised), *in-* (invalid), *de-* (decrypt), *mis-* (misuse), *re-* (reinstall), *anti-* (antivirus).
 
+Czasy, przyimki, czasowniki złożone i słówka ze zdań są w następnej lekcji: [Angielski: gramatyka i słówka](#lekcja-angielski-gramatyka).
+
 ## Trzy tryby warunkowe
 
 | Tryb | Budowa | Przykład |

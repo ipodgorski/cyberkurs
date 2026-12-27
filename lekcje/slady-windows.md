@@ -39,7 +39,7 @@ UEFI → `bootmgfw.efi` (menedżer rozruchu) → `winload.efi` → jądro `ntosk
 | `lsass.exe` | logowanie, hasła w pamięci | **dokładnie jeden**, z `System32` |
 | `explorer.exe` | pulpit użytkownika | rodzica zwykle już nie widać |
 
-**Sygnały alarmowe:** `svch0st.exe` albo `lsas.exe` (literówka), `svchost.exe` uruchomiony z `C:\Users`, Word uruchamiający PowerShell, dwa procesy `lsass.exe`.
+**Sygnały alarmowe:** `svch0st.exe` albo `lsas.exe` (literówka), `svchost.exe` uruchomiony z `C:\Users`, Word uruchamiający PowerShell (zwykle złośliwe makro w dokumencie), dwa procesy `lsass.exe`.
 
 ## Więcej artefaktów
 

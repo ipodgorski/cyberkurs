@@ -31,7 +31,7 @@ function gadka(zr,bl){
 }
 const odm=(n,a,b,c)=>n===1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
 WIDOKI.start=()=>{
-  const nast=LEKCJE.find(l=>!S.done[l[0]]),zr=LEKCJE.filter(l=>S.done[l[0]]).length,bl=DANE.teoria.filter(q=>waga(q)===3).length;
+  const nast=LEKCJE.find(l=>!S.done[l[0]]),zr=LEKCJE.filter(l=>S.done[l[0]]).length,bl=doPowtorki().filter(q=>waga(q)===3).length;
   const mod={};for(const q of DANE.teoria){const s=S.stat[q.id];if(s){const m=mod[q.m]||(mod[q.m]=[0,0]);m[0]+=s[0];m[1]+=s[0]+s[1]}}
   const sl=Object.entries(mod).map(([m,[a,b]])=>[m,a/b]).filter(x=>x[1]<1).sort((a,b)=>a[1]-b[1]).slice(0,5);
   const p=poziom(),od=POZIOMY[p][0],dop=POZIOMY[p+1]?.[0],dz=S.dni[dzien()]||0;
