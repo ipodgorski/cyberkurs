@@ -55,7 +55,7 @@ addEventListener('keydown',e=>{
   const g=$('.gracz .odp');if(!g)return;const r=g.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   const b=$$('button',g)[e.key-1];if(b&&!b.disabled)b.click();
 });
-function quiz(el,pytania,{licz=true}={}){
+function quiz(el,pytania,{licz=true,po}={}){
   let dobre=0,ile=0;
   el.innerHTML=pytania.map((q,i)=>{const p=tasuj([0,1,2,3]);return `<div class="pyt" data-i="${i}"><p>${i+1}. ${linia(q.q)}</p><div class="odp">${p.map((n,k)=>`<button data-n="${n}"><b>${LIT[k]}</b><span>${linia(q.a[n])}</span></button>`).join('')}</div></div>`}).join('')+'<p class="podsum" aria-live="polite"></p>';
   el.onclick=e=>{
@@ -65,7 +65,7 @@ function quiz(el,pytania,{licz=true}={}){
     if(!ok)b.classList.add('zla');
     d.insertAdjacentHTML('beforeend',`<div class="wyj${ok?'':' nie'}"><b>${ok?'Dobrze.':'Źle.'}</b> ${linia(q.w)}</div>${skad(q,!ok)}`);
     ile++;dobre+=ok;if(ok)punkty(10);if(licz&&q.id)zlicz(q,ok);zapisz();
-    if(ile===pytania.length)$('.podsum',el).innerHTML=`<b>Wynik: ${dobre} z ${ile}.</b>`;
+    if(ile===pytania.length){$('.podsum',el).innerHTML=`<b>Wynik: ${dobre} z ${ile}.</b>`;po?.()}
   };
 }
 // Powtórka pyta tylko o to, co było w ukończonych lekcjach.

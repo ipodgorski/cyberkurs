@@ -96,6 +96,14 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .ltag{position:absolute;bottom:42px;left:0;transform:translateX(-50%);background:var(--k);color:var(--gran);font-weight:700;font-size:14px;line-height:1;padding:5px 9px;border-radius:7px;white-space:nowrap}
 li:has(.tu)>.ltag{bottom:54px}
 
+/* plan tygodnia */
+.plant{background:#fff;color:var(--gran);color-scheme:light;border-radius:24px;padding:22px 26px 24px;margin:0 0 40px}.plang{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+.plang h2{margin:0;font-size:clamp(22px,2.6vw,28px)}.plang .rzad{margin:0}.trasa .plant .rzad button{background:#fff;color:var(--gran);border-color:#cfd5f5;box-shadow:0 4px 0 #cfd5f5}.plant>p{margin:10px 0 14px}
+.zadt{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:4px 26px}.zadt li{margin:0}
+.zadt a{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 8px;border-radius:14px;color:inherit;text-decoration:none;line-height:1.3;font-weight:500}.zadt a:hover{background:var(--pole)}.zadt a>span{flex:1}
+.zadt i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-content:center;background:var(--pole)}.zadt .ok i{background:#5fd9a9;color:var(--gran)}.zadt .ok{color:var(--dim)}.zadt small{white-space:nowrap;color:var(--dim)}
+.tygd{border-top:2px solid var(--line);padding:12px 0}.tygd summary{cursor:pointer;min-height:28px}.tygd .zadt{margin-top:8px}
+
 /* start: pod mapą */
 .cwicz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 30px}
 .cwicz a{display:flex;gap:15px;text-decoration:none;color:var(--ink);line-height:1.4}.cwicz span{display:block}

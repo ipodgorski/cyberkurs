@@ -1,6 +1,8 @@
 'use strict';
 const ZESTAWY={A:['z1','z2','z3'],B:['z4','z5','z6'],C:['z7','z8','z9']};
 const BAZA=new URL('.',location.href.split('#')[0]).href;
+// Sprawy 4–9 plan zostawia na egzamin: pierwsze podejście bez podpowiedzi pokazuje prawdziwy poziom.
+const naCzas=id=>{const e=['B','C'].find(w=>ZESTAWY[w].includes(id));return e&&!S.wyn.some(w=>w.wer===e)&&!Object.keys(S.lab[id]?.ok||{}).length?`<p class="wyj">Według planu tę sprawę robisz pierwszy raz na czas, w <a href="#egzamin">egzaminie ${e}</a>. Wolisz spokojnie i z podpowiedziami? Rozwiąż ją tutaj.</p>`:''};
 const trafne=(p,v)=>{const n=norm(v||'');return n!==''&&p.o.some(o=>norm(o)===n)};
 const zadaniePole=(z,odp={},rozw=true)=>`<section class="zad" data-z="${z.id}"><h2>${z.tytul}</h2><p>${z.opis}</p><div class="kod"><pre>${esc(z.start)}</pre></div>${z.pytania.map((p,i)=>`<div class="pyt"><label for="${z.id}-${i}">${i+1}. ${linia(p.q)}</label><input class="mono" id="${z.id}-${i}" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(odp[i]||'')}"><div class="r"></div>${rozw?`<div class="rzad"><button data-s="${i}">Sprawdź</button>${krokDo(z.id,i)?`<button data-j="${i}">Jak to zrobić?</button>`:''}<button data-r="${i}">Pokaż rozwiązanie</button></div>`:''}</div>`).join('')}</section>`;
 // ---- nauka: przykład przerabiany krok po kroku, zanim zacznie się sprawa ----
@@ -30,35 +32,21 @@ function naukaPokaz(el,p,dalej){
   rys();
 }
 const rozwHtml=p=>`<div class="wyj"><b>Odpowiedź: <span class="mono">${esc(p.o[0])}</span></b><br>${linia(p.r)}</div>`;
-WIDOKI.praktyka=()=>{
-  const nowy=!Object.keys(S.nau).length&&!Object.keys(S.lab).length;
+WIDOKI.praktyka=(ktora,czesc)=>{
   main.innerHTML=`<h1>Praktyka: najpierw przykład, potem dziewięć spraw</h1>
   <p>Dostajesz pliki i odpowiadasz na pytania o to, co w nich znajdziesz. Pracujesz na własnej maszynie wirtualnej, a na egzaminie próbnym bez internetu.</p>
   <ol class="kroki"><li><div><b>Najpierw nauka.</b> Przerabiasz podobną sprawę krok po kroku. Przy każdym kroku widzisz, co robisz, po co, jaką komendą i co pojawi się na ekranie.</div></li>
   <li><div><b>Potem samodzielnie.</b> Dostajesz nowe pliki i 10 pytań. Gdy utkniesz, przycisk „Jak to zrobić?” przypomni właściwy krok z przykładu.</div></li>
   <li><div><b>Na końcu na czas.</b> Egzamin A to sprawy 1–3, egzamin B to sprawy 4–6, a egzamin C to sprawy 7–9, każdy po 120 minut w zakładce <a href="#egzamin">Egzamin</a>.</div></li></ol>
-  <details class="przyg"${nowy?' open':''}><summary><b>Przygotuj maszynę</b> (raz, około godziny)</summary><ol class="kroki">
-  <li><div>Zainstaluj maszynę wirtualną z Ubuntu 24.04 według lekcji <a href="#lekcja-wirtualizacja">Wirtualizacja i kontenery</a>.</div></li>
-  <li><div>W maszynie otwórz terminal i wpisz po kolei:<div class="kod kop"><pre>sudo apt update && sudo apt install -y unzip wget
-cd ~
-wget ${new URL('lab.zip',location.href.split('#')[0])}
-unzip lab.zip
-cd lab
-bash setup.sh</pre></div>Pakiet możesz też <a href="lab.zip" download>pobrać tutaj</a>. Skrypt zainstaluje Autopsy, Wireshark, ExifTool, bazę danych i phpMyAdmin, a potem ustawi uprawnienia plików.</div></li>
-  <li><div>Pobierz pliki do nauki i drugi pakiet, do spraw 7–9. Tu nie ma skryptu, wystarczy rozpakować:<div class="kod kop"><pre>sudo apt install -y unzip wget sqlite3 sqlitebrowser xxd binutils
-cd ~
-wget ${BAZA}nauka.zip
-wget ${BAZA}lab2.zip
-unzip nauka.zip
-unzip lab2.zip</pre></div></div></li>
-  <li><div>Zrób migawkę maszyny. Do egzaminu na czas odłącz jej sieć w ustawieniach VirtualBoxa.</div></li></ol></details>
+  <details class="przyg"${S.done.maszyna?'':' open'}><summary><b>Przygotuj maszynę</b> (raz, około półtorej godziny)</summary><p>Lekcja <a href="#lekcja-maszyna">Maszyna do ćwiczeń</a> prowadzi od pobrania VMware do gotowego Ubuntu. Programy i pliki do wszystkich spraw instalujesz w maszynie jedną komendą:</p><div class="kod kop"><pre>wget ${BAZA}maszyna.sh
+bash maszyna.sh</pre></div><p>Na egzamin na czas odłącz maszynie sieć: <b>VM → Settings → Network Adapter</b>, odznacz <b>Connected</b>.</p></details>
   <p>Nie masz jeszcze maszyny? Przykłady możesz czytać już teraz, bo przy każdej komendzie jest jej wynik. Same komendy poćwiczysz w <a href="#terminal">terminalu w przeglądarce</a>.</p>
   <h2>Sprawy</h2><p>Idź po kolei. Haczyk oznacza przerobiony przykład, a liczba to dobre odpowiedzi w sprawie.</p>
   <div class="rzad sprawy" id="zz"></div><div id="zp"></div>`;
   kopiowanie(main);
   const zp=$('#zp'),P=DANE.nauka,gotowy=id=>S.nau[id]>=przyklad(id).kroki.length;let n=0;
   const lista=()=>$('#zz').innerHTML=P.map((p,i)=>{const z=DANE.praktyka.find(z=>z.id===p.id),ile=z?Object.keys(S.lab[z.id]?.ok||{}).length:0;return `<button data-n="${i}" aria-pressed="${i===n}">${gotowy(p.id)?ik('ok',18):''}${z?`${i}. ${z.tytul}`:'Zacznij tutaj: pierwsze kroki'}${ile?` <small>${ile}/10</small>`:''}</button>`}).join('');
-  const sprawa=z=>{const s=S.lab[z.id]||(S.lab[z.id]={odp:{},ok:{}}),el=$('#czc');el.innerHTML=(gotowy(z.id)?'':'<p class="wyj">Nie masz jeszcze skończonego przykładu. Zacznij od zakładki „Najpierw nauka”, wtedy te pytania będą dużo łatwiejsze.</p>')+zadaniePole(z,s.odp)+`<p id="zw"></p>`;$$('.zad>.kod',el).forEach(k=>k.classList.add('kop'));kopiowanie(el);
+  const sprawa=z=>{const s=S.lab[z.id]||(S.lab[z.id]={odp:{},ok:{}}),el=$('#czc');el.innerHTML=(gotowy(z.id)?'':'<p class="wyj">Nie masz jeszcze skończonego przykładu. Zacznij od zakładki „Najpierw nauka”, wtedy te pytania będą dużo łatwiejsze.</p>')+naCzas(z.id)+zadaniePole(z,s.odp)+`<p id="zw"></p>`;$$('.zad>.kod',el).forEach(k=>k.classList.add('kop'));kopiowanie(el);
     const pod=()=>{$('#zw').innerHTML=`<b>Zaliczone: ${Object.keys(s.ok).length} z 10.</b> Próg na teście to 20 punktów z trzech zadań.`;lista()};pod();
     el.oninput=e=>{if(e.target.dataset.i){s.odp[e.target.dataset.i]=e.target.value;zapisz()}};
     el.onclick=e=>{const b=e.target,i=b.dataset.s??b.dataset.r??b.dataset.j;if(i==null)return;const d=b.closest('.pyt'),p=z.pytania[i],r=$('.r',d);
@@ -71,5 +59,6 @@ unzip lab2.zip</pre></div></div></li>
     if(cz)sprawa(z);else naukaPokaz($('#czc'),p,()=>{z?rys(n,1):rys(1,0);zp.scrollIntoView({block:'start'})})};
   $('#zz').onclick=e=>{const b=e.target.closest('[data-n]');if(b)rys(+b.dataset.n)};
   zp.onclick=e=>{const b=e.target.closest('[data-cz]');if(b)rys(n,+b.dataset.cz)};
-  const nast=P.findIndex(p=>!gotowy(p.id)||(p.id!=='z0'&&Object.keys(S.lab[p.id]?.ok||{}).length<10));rys(nast<0?1:nast);
+  const nast=P.findIndex(p=>!gotowy(p.id)||(p.id!=='z0'&&Object.keys(S.lab[p.id]?.ok||{}).length<10));const wsk=P.findIndex(p=>p.id===ktora);
+  if(wsk<0)rys(nast<0?1:nast);else{rys(wsk,czesc==null?undefined:+czesc);setTimeout(()=>$('#zz')?.scrollIntoView({block:'start'}))}
 };

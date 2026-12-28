@@ -8,7 +8,7 @@ function plansza(){
 }
 // Mapa: stacje ułożone wężem, co drugi rząd jedzie w lewo. Liczba kolumn zależy od szerokości.
 function mapa(el){
-  const st=[...GRUPY.flatMap(([g,k,l])=>l.map(([id,,n],i)=>({id,n,k,h:'#lekcja-'+id,g:i?'':g}))),{id:'egzamin',n:'Egzamin próbny',k:'#ffffff',h:'#egzamin',g:'Cel'}];
+  const st=[...GRUPY.flatMap(([,k,l])=>l.map(([id,,n])=>({id,n,k,h:'#lekcja-'+id,g:nrTyg(id)}))),{id:'egzamin',n:'Egzamin próbny',k:'#ffffff',h:'#egzamin',g:'Cel'}];
   const tu=(LEKCJE.find(l=>!S.done[l[0]])||['egzamin'])[0];let stare=0;
   const rys=()=>{
     const W=el.clientWidth;if(!W||W===stare)return;stare=W;
@@ -46,6 +46,7 @@ WIDOKI.start=()=>{
   <div class="stanik"><div><b>${POZIOMY[p][1]}</b><div class="pas" role="img" aria-label="Postęp do następnego poziomu"><i style="width:${dop?(S.xp-od)/(dop-od)*100:100}%"></i></div><small>${dop?`${S.xp} punktów, ${POZIOMY[p+1][1]} od ${dop}`:`${S.xp} punktów, najwyższy poziom`}</small></div>
   <div><b>Cel na dziś: ${Math.min(dz,CEL)} z ${CEL}</b><div class="pas" role="img" aria-label="Postęp dzisiejszego celu"><i style="width:${Math.min(100,dz/CEL*100)}%"></i></div><small>${dz>=CEL?'Zrobione':'Dobra odpowiedź to 10 punktów, lekcja 50'}</small></div>
   <ol class="tydz" aria-label="Ostatnie siedem dni">${tyd}</ol></div>
+  <div class="plant" id="plan"></div>
   <div class="mapa" id="mapa"></div></div></section>
   <div class="srodek">
   <section><h2>Ćwiczenia poza trasą</h2><div class="cwicz">${cw.map(([h,i,k,n,o,s])=>`<a href="#${h}" style="--k:${k}"><i>${ik(i,28)}</i><span><b>${n}</b>${o}<small>${s}</small></span></a>`).join('')}</div></section>
@@ -54,12 +55,12 @@ WIDOKI.start=()=>{
   ${sl.length?`<section><h2>Tu tracisz najwięcej punktów</h2>${sl.map(([m,v])=>`<a class="slabe" href="#lekcja-${m}">${NAZWA[m]}<span><i style="width:${v*100}%"></i></span><em>${Math.round(v*100)}%</em></a>`).join('')}</section>`:''}
   ${przenosHtml()}
   <p class="dim stopka"><small>Pytania i zadania napisano na potrzeby nauki. Osoby, domeny i adresy w ćwiczeniach są zmyślone. Stan wiedzy: grudzień 2026.</small></p></div>`;
-  mapa($('#mapa'));przenosPodlacz();
+  planPokaz($('#plan'));mapa($('#mapa'));przenosPodlacz();
 };
 (async()=>{
   try{
     const j=async n=>DANE[n]=await (await fetch(`dane/${n}.json`)).json();
-    await Promise.all([...['teoria','zdania','slowka','teksty','pisanie','luki','praktyka','nauka'].map(j),...LEKCJE.map(async([id])=>{const r=await fetch(`lekcje/${id}.md`);if(!r.ok)throw Error(id);LEK[id]=await r.text()})]);
+    await Promise.all([...['teoria','zdania','slowka','teksty','pisanie','luki','praktyka','nauka'].map(j),...LEKCJE.map(async([id])=>{const r=await fetch(`lekcje/${id}.md`);if(!r.ok)throw Error(id);LEK[id]=(await r.text()).replaceAll('{ADRES}',BAZA.slice(0,-1))})]);
     licznik();pokaz();polacz();
   }catch(e){console.error(e);main.innerHTML='<div class="srodek"><h1>Nie udało się wczytać kursu</h1><p>Sprawdź internet i odśwież stronę.</p></div>'}
 })();

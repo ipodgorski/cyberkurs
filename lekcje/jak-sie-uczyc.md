@@ -33,7 +33,7 @@ Za brak odpowiedzi i za złą odpowiedź jest tyle samo, czyli zero. **Nigdy nie
 | Rodzaje telekomunikacji | [Rodzaje telekomunikacji](#lekcja-telekomunikacja) |
 | Wyłudzanie i szyfrowanie danych, socjotechnika | [Wyłudzenia i malware](#lekcja-oszustwa), [Szyfrowanie i hashe](#lekcja-szyfrowanie), [Ataki i obrona](#lekcja-ataki-obrona) |
 | Kryptowaluty | [Kryptowaluty](#lekcja-kryptowaluty) |
-| Wirtualizacja | [Wirtualizacja i kontenery](#lekcja-wirtualizacja) |
+| Wirtualizacja | [Wirtualizacja i kontenery](#lekcja-wirtualizacja), [Maszyna do ćwiczeń](#lekcja-maszyna) |
 | Zarządzanie sieciami | [Zarządzanie sieciami](#lekcja-zarzadzanie-siecia) |
 | Windows | [Windows](#lekcja-windows), [Windows: ślady i PowerShell](#lekcja-slady-windows) |
 | Linux | [Linux: pliki i komendy](#lekcja-linux-podstawy), [Linux: uprawnienia i analiza](#lekcja-linux-uprawnienia) |
@@ -49,22 +49,36 @@ Za brak odpowiedzi i za złą odpowiedź jest tyle samo, czyli zero. **Nigdy nie
 
 ## Plan na 10 tygodni
 
-Zakłada około godziny dziennie, pięć dni w tygodniu. Jeśli czasu jest mniej, skracaj teorię, a nie praktykę.
+Mapa idzie dokładnie tak jak plan, więc wystarczy jechać stacja po stacji. Strona startowa pokazuje zadania na bieżący tydzień.
 
-W zakładce [Praktyka](#praktyka) każda sprawa ma dwie części. Najpierw przerabiasz przykład krok po kroku, a dopiero potem rozwiązujesz podobną sprawę samodzielnie. Egzamin na czas zostaw na koniec.
+Licz około **6 godzin tygodniowo**: pięć dni po godzinie i kwadransie, a egzaminy praktyczne w weekend.
 
-| Tydzień | Teoria | Praktyka | Angielski |
-|---|---|---|---|
-| 1 | Komputer, procesor i pamięć, TCP/IP | Instalacja maszyny z Ubuntu, przykład „Pierwsze kroki” | Test na wejściu |
-| 2 | Adresacja, maski, routing | Trener podsieci: 10 zadań dziennie | Lekcja: gramatyka i słówka |
-| 3 | DNS, WHOIS, telekomunikacja, zarządzanie siecią | Linux: pliki i uprawnienia | Zdania, fiszki: sieci, śledztwo, skróty |
-| 4 | Metadane, informatyka śledcza | Sprawy 1 i 2: przykład, potem sprawa | Teksty 1–3 |
-| 5 | Szyfrowanie, oszustwa, ataki i obrona | Sprawa 4 (e-maile) | Teksty 4–6 |
-| 6 | Bazy danych, programowanie, czytanie kodu | Sprawa 3 (serwis i baza) | Wypowiedzi pisemne |
-| 7 | Windows, ślady, telefony | Sprawy 7 i 8 | Uzupełnianie luk |
-| 8 | Malware i RAM, wirtualizacja, AI i chmura | Sprawy 5 i 6 | Teksty 7–10 |
-| 9 | Kryptowaluty, anonimizacja, OSINT, prawo, raport | Sprawa 9 | Tłumaczenia |
-| 10 | Powtórka błędów | Egzaminy na czas | Egzamin próbny |
+Skąd taka kolejność:
+
+- **Linux od pierwszego dnia**, bo praktyka ma najostrzejszy próg: 20 z 30 punktów.
+- **Najpierw lekcje, potem sprawa.** Każda sprawa korzysta tylko z tego, co już było.
+- **Angielski co tydzień po trochu**, bo słówek nie da się nauczyć w ostatnim tygodniu.
+- **Sprawdziany w 4. i 7. tygodniu**, żeby słabe miejsca wyszły, gdy jest jeszcze czas je poprawić.
+- **Sprawy 4–9 pierwszy raz na czas.** W planie robisz do nich tylko przykłady, dlatego egzaminy B i C pokazują prawdziwy poziom. Zestaw A to powtórka znanych spraw na szybkość.
+
+## Jak wygląda jeden dzień
+
+| Minuty | Co robisz |
+|---|---|
+| 10 | [Szybka powtórka](#powtorka): pytania z poprzednich lekcji |
+| 45 | jedna lekcja z pytaniami albo jeden przykład lub sprawa |
+| 15 | komendy: [terminal](#terminal), maszyna albo [podsieci](#podsieci) |
+| 5 | [fiszki](#angielski-fiszki) |
+
+**Mało czasu?** Zostaw powtórkę i fiszki, a lekcję rozłóż na dwa dni. Gdy masz duże zaległości, skracaj w tej kolejności: „Procesor, pamięć, procesy”, „AI, chmura, internet rzeczy”, „Od zgłoszenia do raportu”. W tych lekcjach przeczytaj tylko tabele i zrób pytania. **Nie skracaj Linuksa, sieci ani spraw.**
+
+## Po 10 tygodniach
+
+Nie dokładaj nowych tematów. Żeby niczego nie zapomnieć, wystarczą trzy rzeczy:
+
+1. **Codziennie** 15 minut szybkiej powtórki i jeden przykład w terminalu, z pamięci.
+2. **Raz w tygodniu** próba generalna: teoria, angielski i praktyka jednego dnia.
+3. **Po każdej próbie** wróć do lekcji, które na stronie startowej są na liście „Tu tracisz najwięcej punktów”.
 
 ## Jak uczyć się z jednej lekcji
 

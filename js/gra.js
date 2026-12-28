@@ -38,6 +38,6 @@ function odznaki(){for(const [id,,n,,f] of ODZNAKI)if(!S.odz[id]&&f()){S.odz[id]
 function konfetti(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const d=document.createElement('div');d.className='konf';d.setAttribute('aria-hidden','true');
-  d.innerHTML=[...Array(46)].map((_,i)=>`<i style="left:${Math.random()*100}%;background:${GRUPY[i%6][1]};animation-delay:${Math.random()*.5}s;--x:${Math.random()*160-80|0}px;--r:${Math.random()*900|0}deg"></i>`).join('');
+  d.innerHTML=[...Array(46)].map((_,i)=>`<i style="left:${Math.random()*100}%;background:${GRUPY[i%GRUPY.length][1]};animation-delay:${Math.random()*.5}s;--x:${Math.random()*160-80|0}px;--r:${Math.random()*900|0}deg"></i>`).join('');
   document.body.append(d);setTimeout(()=>d.remove(),3400);
 }

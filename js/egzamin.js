@@ -1,14 +1,14 @@
 'use strict';
 // Egzaminy próbne na czas. Trwający egzamin siedzi w S.egz, więc przetrwa odświeżenie strony.
 const CZAS={teoria:40,ang:50,prak:120};
-function losujTeorie(){
-  const g={};for(const q of tasuj(DANE.teoria))(g[q.m]||(g[q.m]=[])).push(q);
+function losujTeorie(pula){
+  const g={};for(const q of tasuj(pula))(g[q.m]||(g[q.m]=[])).push(q);
   const m=tasuj(Object.keys(g)),o=[];for(let r=0;o.length<40;r++)for(const k of m)if(o.length<40&&g[k][r])o.push(g[k][r]);
   return tasuj(o).map(q=>({id:q.id,p:tasuj([0,1,2,3])}));
 }
 function startEgz(typ,wer){
   const e={typ,wer:wer||'',koniec:Date.now()+CZAS[typ]*6e4,od:Date.now(),odp:{}};
-  if(typ==='teoria')e.q=losujTeorie();
+  if(typ==='teoria')e.q=losujTeorie(wer==='u'?doPowtorki():DANE.teoria); // u = tylko ukończone lekcje
   if(typ==='ang'){const i=n=>tasuj([...Array(n).keys()]);e.t=i(DANE.teksty.length).slice(0,2);e.tp=e.t.map(()=>[...Array(6)].map(()=>tasuj([0,1,2,3])));e.z=tasuj(DANE.zdania).slice(0,10).map(q=>({id:q.id,p:tasuj([0,1,2,3])}));e.l=i(DANE.luki.length)[0];e.b=tasuj(lukaKlucz(DANE.luki[e.l]).concat(DANE.luki[e.l].bank));e.w=i(DANE.pisanie.length)[0]}
   S.egz=e;zapisz();pokaz();scrollTo(0,0);
 }
@@ -19,7 +19,7 @@ function listaE(e){ // [klucz, pytanie, permutacja]
   return[...e.t.flatMap((t,a)=>DANE.teksty[t].pytania.map((q,i)=>[`t${a}-${i}`,q,e.tp[a][i]])),...e.z.map((x,i)=>['z'+i,poId('zdania',x.id),x.p]).filter(x=>x[1])];
 }
 function trwa(e){
-  const nazwa={teoria:'Test teoretyczny',ang:'Test z angielskiego',prak:'Test praktyczny '+e.wer}[e.typ];
+  const nazwa={teoria:e.wer==='u'?'Sprawdzian z ukończonych lekcji':'Test teoretyczny',ang:'Test z angielskiego',prak:'Test praktyczny '+e.wer}[e.typ];
   let h=`<h1>${nazwa}</h1><div class="pasek"><span class="czas" role="timer"></span><span id="ile"></span><button class="gl" id="kon">Zakończ i sprawdź</button></div><div id="pew"></div>`;
   if(e.typ==='teoria')h+=`<div class="siatka">${e.q.map((x,i)=>`<button data-g="q${i}">${i+1}</button>`).join('')}</div>`+listaE(e).map(([k,q,p],i)=>pytE(k,i+1,q,p,e.odp[k])).join('');
   if(e.typ==='ang'){const l=listaE(e);let n=0;
@@ -46,7 +46,7 @@ function trwa(e){
 function koniecE(e){
   sprzataj?.();sprzataj=null;S.egz=null;
   const prog=CZESCI.find(c=>c[0]===e.typ)[3],max=e.typ==='prak'?30:40,minut=Math.max(1,Math.round((Math.min(Date.now(),e.koniec)-e.od)/6e4));
-  const wpis={typ:e.typ,t:Date.now(),pkt:0,max,min:minut};let bledy='';
+  const wpis={typ:e.typ==='teoria'&&e.wer==='u'?'spr':e.typ,t:Date.now(),pkt:0,max,min:minut,...(e.typ==='prak'&&{wer:e.wer})};let bledy='';
   const naglowek=(p,op='')=>`<div class="gkon">${sowa(p>=prog?'radosc':'smutek')}<div><h1>${p>=prog?'Próg zaliczony':'Poniżej progu'}</h1><p class="wynik${p>=prog?'':' nie'}">${p} / ${max}</p><p>Potrzeba ${prog}. Czas: ${minut} min z ${CZAS[e.typ]}.${op}</p></div></div>`;
   const nagr=(p,n=p)=>{punkty(n*3);odznaki();if(p>=prog)konfetti()};
   if(e.typ==='prak'){
@@ -74,12 +74,12 @@ function koniecE(e){
 const powrot='<div class="nawig"><a class="btn" href="#start">Mapa</a><button onclick="pokaz();scrollTo(0,0)">Inne egzaminy</button></div>';
 WIDOKI.egzamin=()=>{
   if(S.egz)return trwa(S.egz);
-  const N={teoria:'Teoria',ang:'Angielski',prak:'Praktyka'},nieb=LEKCJE.filter(([id])=>!S.done[id]&&DANE.teoria.some(q=>q.m===id)).length;
+  const N={teoria:'Teoria',ang:'Angielski',prak:'Praktyka',spr:'Sprawdzian'},nieb=LEKCJE.filter(([id])=>!S.done[id]&&DANE.teoria.some(q=>q.m===id)).length;
   main.innerHTML=`<h1>Egzamin próbny</h1><p>Zegar rusza po kliknięciu i nie zatrzymuje się po odświeżeniu strony. Odpowiedzi zobaczysz dopiero na końcu.</p>${plansza()}
-  <ol class="kroki"><li><div><h3>Teoria: 40 pytań, 40 minut</h3><p>Pytania ze wszystkich lekcji, za każdym razem inne.${nieb?` Masz jeszcze ${nieb} ${odm(nieb,'nieukończoną lekcję','nieukończone lekcje','nieukończonych lekcji')}, więc trafisz też na tematy, których nie było w nauce.`:''}</p><button class="gl" data-e="teoria">Zacznij teorię</button></div></li>
+  <ol class="kroki"><li><div><h3>Teoria: 40 pytań, 40 minut</h3><p>Pytania ze wszystkich lekcji, za każdym razem inne.${nieb?` Masz jeszcze ${nieb} ${odm(nieb,'nieukończoną lekcję','nieukończone lekcje','nieukończonych lekcji')}, więc trafisz też na tematy, których nie było w nauce. Sprawdzian pyta tylko o to, co już masz za sobą.`:''}</p><div class="rzad">${nieb&&doPowtorki().length>=40?'<button class="gl" data-e="teoria" data-w="u">Sprawdzian z ukończonych lekcji</button><button data-e="teoria">Ze wszystkich lekcji</button>':'<button class="gl" data-e="teoria">Zacznij teorię</button>'}</div></div></li>
   <li><div><h3>Angielski: 40 punktów, 50 minut</h3><p>Dwa teksty (12), zdania (10), luki w tekście (8) i wypowiedź lub tłumaczenie (10).</p><button class="gl" data-e="ang">Zacznij angielski</button></div></li>
   <li><div><h3>Praktyka: 3 zadania, 120 minut</h3><p>Wymaga maszyny z pakietami ćwiczeń z zakładki <a href="#praktyka">Praktyka</a>.</p><div class="rzad"><button class="gl" data-e="prak" data-w="A">Zestaw A: pulpit, dysk, serwis</button><button class="gl" data-e="prak" data-w="B">Zestaw B: e-mail, sieć, włamanie</button><button class="gl" data-e="prak" data-w="C">Zestaw C: Windows, telefon, RAM</button></div></div></li></ol>
-  ${S.wyn.length?`<h2>Historia wyników</h2><div class="scroll"><table><thead><tr><th>Data</th><th>Część</th><th>Wynik</th><th>Próg</th></tr></thead><tbody>${[...S.wyn].reverse().slice(0,30).map(w=>{const g=CZESCI.find(c=>c[0]===w.typ)[3];return `<tr><td>${new Date(w.t).toLocaleDateString('pl-PL')}</td><td>${N[w.typ]}</td><td><b>${w.pkt}</b> / ${w.max}</td><td>${w.pkt>=g?'zaliczony':'niezaliczony'}</td></tr>`}).join('')}</tbody></table></div>`:''}`;
+  ${S.wyn.length?`<h2>Historia wyników</h2><div class="scroll"><table><thead><tr><th>Data</th><th>Część</th><th>Wynik</th><th>Próg</th></tr></thead><tbody>${[...S.wyn].reverse().slice(0,30).map(w=>{const g=CZESCI.find(c=>c[0]===(w.typ==='spr'?'teoria':w.typ))[3];return `<tr><td>${new Date(w.t).toLocaleDateString('pl-PL')}</td><td>${N[w.typ]}${w.wer?' '+w.wer:''}</td><td><b>${w.pkt}</b> / ${w.max}</td><td>${w.pkt>=g?'zaliczony':'niezaliczony'}</td></tr>`}).join('')}</tbody></table></div>`:''}`;
   main.onclick=e=>{const b=e.target.closest('[data-e]');if(b){main.onclick=null;startEgz(b.dataset.e,b.dataset.w)}};
   sprzataj=()=>{main.onclick=null};
 };

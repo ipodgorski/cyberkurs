@@ -67,15 +67,9 @@ docker logs NAZWA
 | **PaaS** | platformę dla aplikacji | Google App Engine |
 | **SaaS** | gotowy program | Gmail, Microsoft 365 |
 
-## Zainstaluj laboratorium (45–60 minut)
+## Twoja maszyna do ćwiczeń
 
-1. Pobierz **VirtualBox** z virtualbox.org. Na Macu z procesorem Apple Silicon użyj **UTM** i obrazu Ubuntu dla ARM64.
-2. Pobierz obraz **Ubuntu 24.04 LTS Desktop** (.iso) z ubuntu.com.
-3. Nowa maszyna: 4 GB RAM (lepiej 8), 2 procesory, dysk 30 GB, sieć **NAT**.
-4. Podłącz ISO, uruchom i zainstaluj system z domyślnymi ustawieniami.
-5. Po instalacji: `sudo apt update && sudo apt upgrade -y`.
-6. Zrób snapshot o nazwie „czysty system”.
-7. Przejdź do zakładki **Praktyka** i wgraj pakiet ćwiczeń.
+Instalację VMware i Ubuntu krok po kroku opisuje lekcja [Maszyna do ćwiczeń](#lekcja-maszyna). Masz już tę maszynę? Zajrzyj w jej ustawienia i znajdź to, o czym mówi ta lekcja: pamięć, procesory, tryb sieci i migawki.
 
 ## Rodzaje wirtualizacji
 

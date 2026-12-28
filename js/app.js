@@ -1,13 +1,12 @@
 'use strict';
 // Wspólne: spis lekcji, zapis postępu, router, pomocnicze funkcje.
-// [nazwa linii, kolor, [[id, pełna nazwa, nazwa na mapie]]]
+// [nazwa linii, kolor, [[id, pełna nazwa, nazwa na mapie]]]. Kolejność jest taka sama jak w PLAN (plan.js).
 const GRUPY=[
- ['Start','#ffcf3f',[['jak-sie-uczyc','Jak się uczyć','Plan nauki'],['podstawy-komputera','Podstawy: jak działa komputer','Komputer'],['architektura','Procesor, pamięć, procesy','Procesor i pamięć']]],
- ['Internet i sieci','#62c8ff',[['tcp-ip','TCP/IP, porty, protokoły','TCP/IP i porty'],['adresacja-ipv4','Adres IPv4 i maska podsieci','Maska podsieci'],['ipv6-routing','IPv6, LAN, WAN, routing','IPv6 i routing'],['domeny-whois','ISP, ICP, domeny, WHOIS','Domeny i WHOIS'],['telekomunikacja','Rodzaje telekomunikacji','Telefonia'],['zarzadzanie-siecia','Zarządzanie sieciami','Zarządzanie siecią']]],
- ['Śledztwo w sieci','#ff8a6b',[['anonimizacja','Techniki anonimizacji','Tor i VPN'],['osint','OSINT','OSINT'],['metadane','Metadane plików','Metadane'],['szyfrowanie','Szyfrowanie i hashe','Szyfry i hashe'],['oszustwa','Wyłudzenia i malware','Oszustwa i malware'],['ataki-obrona','Ataki i obrona','Ataki i obrona'],['kryptowaluty','Kryptowaluty','Kryptowaluty']]],
- ['Systemy','#5fd9a9',[['linux-podstawy','Linux: pliki i komendy','Linux: komendy'],['linux-uprawnienia','Linux: uprawnienia i analiza','Linux: uprawnienia'],['windows','Windows','Windows'],['slady-windows','Windows: ślady i PowerShell','Ślady w Windows'],['telefony','iOS i Android','iOS i Android'],['wirtualizacja','Wirtualizacja i kontenery','Maszyny wirtualne']]],
- ['Dane i kod','#ff9fd2',[['bazy-danych','Bazy danych i SQL','Bazy i SQL'],['programowanie','Języki programowania','Python i kod'],['czytanie-kodu','Czytanie kodu','Czytanie kodu'],['ai-chmura-iot','AI, chmura, internet rzeczy','AI i chmura']]],
- ['Praca śledcza','#c6ceff',[['informatyka-sledcza','Informatyka śledcza','Informatyka śledcza'],['malware-ram','Podejrzany plik i pamięć RAM','RAM i malware'],['sprawa-raport','Od zgłoszenia do raportu','Raport'],['prawo','Prawo w cyberbezpieczeństwie','Prawo'],['angielski','Angielski: strategia','Angielski'],['angielski-gramatyka','Angielski: gramatyka i słówka','Gramatyka'],['dalsze-etapy','Rozmowa o pracę','Rozmowa o pracę']]]];
+ ['Tygodnie 1–2: Linux i pliki','#ffcf3f',[['jak-sie-uczyc','Jak się uczyć','Plan nauki'],['podstawy-komputera','Podstawy: jak działa komputer','Komputer'],['maszyna','Maszyna do ćwiczeń: VMware i Ubuntu','Maszyna VMware'],['linux-podstawy','Linux: pliki i komendy','Linux: komendy'],['angielski','Angielski: strategia','Angielski'],['linux-uprawnienia','Linux: uprawnienia i analiza','Linux: uprawnienia'],['metadane','Metadane plików','Metadane'],['szyfrowanie','Szyfrowanie i hashe','Szyfry i hashe'],['angielski-gramatyka','Angielski: gramatyka i słówka','Gramatyka']]],
+ ['Tygodnie 3–4: sieci i dyski','#62c8ff',[['tcp-ip','TCP/IP, porty, protokoły','TCP/IP i porty'],['adresacja-ipv4','Adres IPv4 i maska podsieci','Maska podsieci'],['ipv6-routing','IPv6, LAN, WAN, routing','IPv6 i routing'],['telekomunikacja','Rodzaje telekomunikacji','Telefonia'],['domeny-whois','ISP, ICP, domeny, WHOIS','Domeny i WHOIS'],['zarzadzanie-siecia','Zarządzanie sieciami','Zarządzanie siecią'],['informatyka-sledcza','Informatyka śledcza','Informatyka śledcza']]],
+ ['Tygodnie 5–6: kod i ataki','#ff8a6b',[['bazy-danych','Bazy danych i SQL','Bazy i SQL'],['programowanie','Języki programowania','Python i kod'],['czytanie-kodu','Czytanie kodu','Czytanie kodu'],['oszustwa','Wyłudzenia i malware','Oszustwa i malware'],['ataki-obrona','Ataki i obrona','Ataki i obrona'],['prawo','Prawo w cyberbezpieczeństwie','Prawo'],['anonimizacja','Techniki anonimizacji','Tor i VPN']]],
+ ['Tygodnie 7–8: Windows i telefony','#5fd9a9',[['windows','Windows','Windows'],['osint','OSINT','OSINT'],['slady-windows','Windows: ślady i PowerShell','Ślady w Windows'],['telefony','iOS i Android','iOS i Android'],['malware-ram','Podejrzany plik i pamięć RAM','RAM i malware'],['kryptowaluty','Kryptowaluty','Kryptowaluty']]],
+ ['Tygodnie 9–10: ostatnia prosta','#ff9fd2',[['wirtualizacja','Wirtualizacja i kontenery','Maszyny wirtualne'],['architektura','Procesor, pamięć, procesy','Procesor i pamięć'],['ai-chmura-iot','AI, chmura, internet rzeczy','AI i chmura'],['sprawa-raport','Od zgłoszenia do raportu','Raport'],['dalsze-etapy','Rozmowa o pracę','Rozmowa o pracę']]]];
 const LEKCJE=GRUPY.flatMap(g=>g[2]),NAZWA=Object.fromEntries(LEKCJE),KOLOR=Object.fromEntries(GRUPY.flatMap(g=>g[2].map(l=>[l[0],g[1]])));
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,7 +17,7 @@ const main=$('#tresc');
 const DANE={},LEK={};
 
 // ---- postęp: w przeglądarce od razu, w bazie strony z opóźnieniem ----
-const pusty=()=>({v:2,czas:0,done:{},stat:{},wyn:[],lab:{},nau:{},fis:{},mis:{},pod:{ok:0,ile:0},egz:null,xp:null,dni:{},odz:{},nagr:{}});
+const pusty=()=>({v:2,czas:0,done:{},stat:{},wyn:[],lab:{},nau:{},fis:{},mis:{},pod:{ok:0,ile:0},ang:{},tyd:0,egz:null,xp:null,dni:{},odz:{},nagr:{}});
 const KL='cyberkurs';
 // Postęp sprzed punktów zamieniamy na punkty, żeby nic nie przepadło.
 function wczytany(z){const s={...pusty(),...z};if(s.xp==null){const d=Object.values(s.stat).reduce((a,x)=>a+x[0],0);s.xp=d*10+Object.keys(s.done).length*50+Object.keys(s.mis).length*25;for(const k in s.done)s.nagr['l-'+k]=1}return s}
@@ -65,11 +64,12 @@ function bok(){
 }
 function pokaz(){
   sprzataj?.();sprzataj=null;main.onclick=main.oninput=null;
-  const h=location.hash.slice(1)||'start',lek=h.startsWith('lekcja-')&&NAZWA[h.slice(7)]?h.slice(7):null;
+  // #praktyka-z3-1 to widok „praktyka” z parametrami z3 i 1
+  const cel=location.hash.slice(1)||'start',lek=cel.startsWith('lekcja-')&&NAZWA[cel.slice(7)]?cel.slice(7):null,[h,...arg]=cel.split('-');
   bok();
   document.body.className=lek?'zbokiem':h==='start'||!WIDOKI[h]?'mapowy':'';
   $$('#gora a').forEach(a=>a.hash.slice(1)===(lek?'start':WIDOKI[h]?h:'start')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(lek)lekcja(lek);else (WIDOKI[h]||WIDOKI.start)();
+  if(lek)lekcja(lek);else (WIDOKI[h]||WIDOKI.start)(...arg);
   document.title=(lek?NAZWA[lek]+' · ':'')+'Cyberkurs';
 }
 addEventListener('hashchange',()=>{pokaz();scrollTo(0,0);main.focus({preventScroll:true})});
@@ -77,7 +77,7 @@ addEventListener('hashchange',()=>{pokaz();scrollTo(0,0);main.focus({preventScro
 // ---- lekcja ----
 function lekcja(id){
   const i=LEKCJE.findIndex(l=>l[0]===id),pop=LEKCJE[i-1],nast=LEKCJE[i+1];
-  main.innerHTML=`<div class="baner" style="--k:${KOLOR[id]}"><span class="duza">${ik(id,190)}</span><p>Lekcja ${i+1} z ${LEKCJE.length}</p></div><article id="art">${marked.parse(LEK[id])}</article><section id="quizl"></section><section id="pytlek"></section>
+  main.innerHTML=`<div class="baner" style="--k:${KOLOR[id]}"><span class="duza">${ik(id,190)}</span><p>Lekcja ${i+1} z ${LEKCJE.length}, tydzień ${tydzienLekcji(id)+1}</p></div><article id="art">${marked.parse(LEK[id])}</article><section id="quizl"></section><section id="pytlek"></section>
   <div class="koniec"><span id="kso">${sowa(S.done[id]?'radosc':'')}</span><div><p id="kte"></p><button class="gl" id="zrobione"></button></div></div>
   <div class="nawig">${pop?`<a class="btn" href="#lekcja-${pop[0]}">Poprzednia: ${pop[2]}</a>`:'<span></span>'}${nast?`<a class="btn" href="#lekcja-${nast[0]}">Następna: ${nast[2]}</a>`:'<a class="btn" href="#egzamin">Egzamin próbny</a>'}</div>`;
   $('.baner').append($('#art h1'));
