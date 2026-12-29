@@ -84,6 +84,7 @@ function lekcja(id){
   <div class="koniec"><span id="kso">${sowa(S.done[id]?'radosc':'')}</span><div><p id="kte"></p><button class="gl" id="zrobione"></button></div></div>
   <div class="nawig">${pop?`<a class="btn" href="#lekcja-${pop[0]}">Poprzednia: ${pop[2]}</a>`:'<span></span>'}${nast?`<a class="btn" href="#lekcja-${nast[0]}">Następna: ${nast[2]}</a>`:'<a class="btn" href="#egzamin">Egzamin próbny</a>'}</div>`;
   $('.baner').append($('#art h1'));
+  ramkaPojec($('#art'),id);podkreslPojecia($('#art'),id);
   // spis części lekcji
   const h2=$$('#art h2');h2.forEach((h,k)=>h.id='czesc-'+k);
   if(h2.length>2){const n=document.createElement('nav');n.className='spis2';n.setAttribute('aria-label','Części lekcji');n.innerHTML=h2.map((h,k)=>`<button data-c="czesc-${k}">${esc(h.textContent)}</button>`).join('');n.onclick=e=>{const c=e.target.dataset.c;if(c)document.getElementById(c).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};$('.baner').after(n)}
