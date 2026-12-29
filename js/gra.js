@@ -28,7 +28,7 @@ const ODZNAKI=[
  ['sto','cel','Setka','100 dobrych odpowiedzi',()=>dobrych()>=100],
  ['term','linux-podstawy','Władca terminala','Wszystkie misje w terminalu',()=>Object.keys(S.mis).length>=__misje.length],
  ['pods','adresacja-ipv4','Liczydło','10 bezbłędnych zadań z podsieci',()=>S.pod.ok>=10],
- ['fis','angielski','Poliglota','50 opanowanych fiszek',()=>Object.values(S.fis).filter(x=>x>=2).length>=50],
+ ['fis','angielski','Poliglota','50 fiszek na stosie „Umiem”',()=>umiane()>=50],
  ['seria','ogien','Tydzień w trasie','Seria 7 dni nauki',()=>seria()>=7],
  ['gry','zarowka','Ręka na pulsie','Ukończ 8 mini-gier w lekcjach',()=>Object.keys(S.nagr).filter(k=>k.startsWith('g-')).length>=8],
  ['lab','informatyka-sledcza','Pierwsza sprawa','Rozwiąż całe jedno zadanie praktyczne',()=>Object.values(S.lab).some(l=>Object.keys(l.ok||{}).length>=10)],

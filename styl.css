@@ -163,6 +163,9 @@ li:has(.tu)>.ltag{bottom:54px}
 /* ćwiczenia */
 .kol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 30px}.kol.trzy{grid-template-columns:repeat(3,1fr);gap:12px}.kol label{font-weight:500}
 .fiszka{background:var(--pol);color:#fff;min-height:250px;display:grid;place-content:center;text-align:center;justify-items:center;padding:26px;width:100%;border:0;box-shadow:0 7px 0 var(--polc);border-radius:28px;font:800 clamp(28px,5vw,42px)/1.2 var(--tyt)}
+.stosy{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}.stosy button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;padding-inline:16px;white-space:nowrap}.stosy button[aria-pressed=true]{border-color:var(--pol);box-shadow:0 0 0 2px var(--pol)}.stosy b{font-size:22px}
+.pusto{background:var(--pole);border-radius:28px;padding:34px 26px;max-width:none}.fcof{min-height:48px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0}
+.umiane{list-style:none;padding:0;margin:0;max-width:none}.umiane li{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:0;padding:8px 0;border-bottom:2px solid var(--line)}.umiane b{display:block}.umiane button{flex:none}
 .fiszka:hover:enabled{background:var(--pol)}.fiszka small{color:#dfe4ff!important;font:500 17px/1.4 "Red Hat Text",sans-serif;margin-top:12px}
 .luka{display:inline-block;width:auto;min-height:38px;padding:3px 6px;margin:2px}
 .lukatekst{line-height:2.5;max-width:none}

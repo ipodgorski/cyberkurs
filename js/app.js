@@ -23,7 +23,8 @@ const KL='cyberkurs';
 function wczytany(z){const s={...pusty(),...z};if(s.xp==null){const d=Object.values(s.stat).reduce((a,x)=>a+x[0],0);s.xp=d*10+Object.keys(s.done).length*50+Object.keys(s.mis).length*25;for(const k in s.done)s.nagr['l-'+k]=1}return s}
 let S=wczytany({});
 try{S=wczytany(JSON.parse(localStorage.getItem(KL)||'{}'))}catch{}
-let doc=null,moznaPisac=false,tim=0,zajete=false,brudne=false;
+const umiane=()=>Object.values(S.fis).filter(Boolean).length; // fiszki na stosie „Umiem”
+const startCzas=S.czas;let doc=null,moznaPisac=false,tim=0,zajete=false,brudne=false;
 function zapisz(){
   S.czas=Date.now();
   try{localStorage.setItem(KL,JSON.stringify(S))}catch{}
@@ -43,7 +44,9 @@ async function polacz(){
     if(snap.metadata?.fromCache)return;
     doc=d;moznaPisac=true;
     const z=snap.exists?snap.data():null;
-    if(z&&(z.czas||0)>S.czas){S=wczytany(JSON.parse(JSON.stringify(z)));try{localStorage.setItem(KL,JSON.stringify(S))}catch{}licznik();if(!S.egz)pokaz()}
+    // Ktoś zaczął klikać, zanim przyszły dane z konta: łączymy oba postępy zamiast nadpisać ten z konta.
+    if(z&&S.czas!==startCzas&&(z.czas||0)>startCzas){S=scal(S,wczytany(JSON.parse(JSON.stringify(z))));zapisz();licznik()}
+    else if(z&&(z.czas||0)>S.czas){S=wczytany(JSON.parse(JSON.stringify(z)));try{localStorage.setItem(KL,JSON.stringify(S))}catch{}licznik();if(!S.egz)pokaz()}
     else if(S.czas){brudne=true;wyslij()}
   }catch(e){console.warn('baza',e)}
 }

@@ -12,7 +12,7 @@ const zZdania=(n,m=20)=>zrob(`Zdania z luką: ${n} z ${DANE.zdania.length}`,'ang
 const zTeksty=n=>zrob(`Teksty po angielsku: ${n} z ${DANE.teksty.length}`,'angielski-teksty','angielski',30,()=>angZrob('t')>=n);
 const zLuki=n=>zrob(`Luki w tekście: ${n} z ${DANE.luki.length}`,'angielski-luki','angielski',20,()=>angZrob('l')>=n);
 const zPisanie=n=>zrob(`Wypowiedzi po angielsku: ${n}`,'angielski-pisanie','angielski',20,()=>angZrob('p')>=n);
-const zFiszki=n=>zrob(`Fiszki: ${n} opanowanych`,'angielski-fiszki','angielski',0,()=>Object.values(S.fis).filter(x=>x>=2).length>=n);
+const zFiszki=n=>zrob(`Fiszki: umiesz ${n} słówek`,'angielski-fiszki','angielski',0,()=>umiane()>=n);
 const wynikow=(t,wer)=>S.wyn.filter(w=>w.typ===t&&(!wer||w.wer===wer)).length;
 const zSprawdzian=n=>zrob(`Teoria na czas: sprawdzian ${n} z ukończonych lekcji`,'egzamin','egzamin',50,()=>wynikow('spr')>=n);
 const zPrak=(w,m=150)=>zrob(`Egzamin praktyczny ${w} na czas, potem poprawa błędów`,'egzamin','egzamin',m,()=>wynikow('prak',w)>=1);

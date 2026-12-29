@@ -17,13 +17,29 @@ WIDOKI.angielski=(zakl='fiszki')=>{
   main.innerHTML=`<h1>Angielski IT</h1><p>Cztery typy zadań z testu i fiszki ze słownictwem. Jak je rozwiązywać: <a href="#lekcja-angielski">Angielski: strategia</a>, <a href="#lekcja-angielski-gramatyka">Angielski: gramatyka i słówka</a>.</p><div class="rzad" id="zak">${T.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('')}</div><div id="ap"></div>`;
   const ap=$('#ap');
   const F={
-   fiszki(){let kier=0,g='';const grupy=[...new Set(DANE.slowka.map(s=>s.g))];
-     const nast=()=>{const p=DANE.slowka.filter(s=>!g||s.g===g).sort((a,b)=>(S.fis[a.en]||0)-(S.fis[b.en]||0));const m=S.fis[p[0].en]||0,k=p.filter(s=>(S.fis[s.en]||0)===m),s=k[Math.random()*k.length|0];
-      const umiem=DANE.slowka.filter(s=>(S.fis[s.en]||0)>=2).length;
-      ap.innerHTML=`<div class="rzad"><select id="fg" aria-label="Dział" style="width:auto"><option value="">Wszystkie działy</option>${grupy.map(x=>`<option${x===g?' selected':''}>${x}</option>`).join('')}</select><button id="fk">${kier?'Polski → angielski':'Angielski → polski'}</button><span class="dim">Opanowane: ${umiem} z ${DANE.slowka.length}</span></div><button class="fiszka" id="fi"><span>${esc(kier?s.pl:s.en)}</span><small>Kliknij, aby odsłonić</small></button><div class="rzad" id="fo" hidden><button class="gl" id="ft">Umiem</button><button id="fn">Do powtórki</button></div>`;
-      $('#fi').onclick=()=>{$('#fi small').textContent=kier?s.en:s.pl;$('#fi small').style.cssText='font-size:22px;color:var(--ink)';$('#fo').hidden=false;$('#ft').focus()};
-      $('#ft').onclick=()=>{const f=S.fis[s.en]||0;S.fis[s.en]=f+1;if(f<3)punkty(3);zapisz();odznaki();nast()};$('#fn').onclick=()=>{S.fis[s.en]=0;zapisz();nast()};
-      $('#fk').onclick=()=>{kier^=1;nast()};$('#fg').onchange=e=>{g=e.target.value;nast()}};nast()},
+   // Dwa stosy: „Umiem” od razu odkłada słówko, więc licznik rośnie po każdym kliknięciu.
+   fiszki(){let kier=0,g='',stos=0,ost='',cof=null;const grupy=[...new Set(DANE.slowka.map(s=>s.g))],ile=s=>S.fis[s.en]||0;
+     const ustaw=(en,n)=>{S.fis[en]=n;zapisz()};
+     const nast=()=>{
+      const dz=DANE.slowka.filter(s=>!g||s.g===g),um=dz.filter(ile),na=dz.filter(s=>!ile(s)),p=stos?um:na;
+      const inne=p.filter(s=>s.en!==ost),pula=inne.length?inne:p,naj=Math.min(...pula.map(ile)),k=pula.filter(s=>ile(s)===naj),s=k[Math.random()*k.length|0];
+      ap.innerHTML=`<div class="rzad"><select id="fg" aria-label="Dział" style="width:auto"><option value="">Wszystkie działy</option>${grupy.map(x=>`<option${x===g?' selected':''}>${x}</option>`).join('')}</select><button id="fk">${kier?'Polski → angielski':'Angielski → polski'}</button></div>
+      <div class="stosy" role="group" aria-label="Stosy fiszek"><button data-s="0" aria-pressed="${!stos}">Do nauki <b>${na.length}</b></button><button data-s="1" aria-pressed="${!!stos}">Umiem <b>${um.length}</b></button></div>
+      ${s?`<button class="fiszka" id="fi"><span>${esc(kier?s.pl:s.en)}</span><small>Kliknij, aby odsłonić</small></button><div class="rzad" id="fo" hidden><button class="gl" id="ft">Umiem</button><button id="fn">${stos?'Już nie pamiętam':'Do powtórki'}</button></div>`
+       :stos?'<p class="pusto">Ten stos jest jeszcze pusty. Odsłoń fiszkę i kliknij „Umiem”, a słówko trafi tutaj.</p>':`<p class="pusto">Umiesz już wszystkie słówka${g?' z tego działu':''}. Żeby ich nie zapomnieć, przejrzyj co kilka dni stos „Umiem”.</p>`}
+      <p class="fcof" role="status">${cof?`<span>„${esc(cof.en)}” jest teraz na stosie „${S.fis[cof.en]?'Umiem':'Do nauki'}”.</span> <button id="fc">Cofnij</button>`:''}</p>
+      ${stos&&um.length?`<h2>Słówka, które umiesz</h2><ul class="umiane">${um.map(x=>`<li><span><b lang="en">${esc(x.en)}</b> ${esc(x.pl)}</span><button data-en="${esc(x.en)}" aria-label="Przenieś do nauki: ${esc(x.en)}">Do nauki</button></li>`).join('')}</ul>`:''}`;
+      const przenies=(en,n)=>{const f=S.fis[en]||0;cof=!f===!n?null:{en,f};ustaw(en,n)},dalej=()=>{ost=s.en;nast();$('#fi')?.focus({preventScroll:true})};
+      if(s){
+       $('#fi').onclick=()=>{$('#fi small').textContent=kier?s.en:s.pl;$('#fi small').style.cssText='font-size:22px;color:var(--ink)';$('#fo').hidden=false;$('#ft').focus()};
+       $('#ft').onclick=()=>{const f=ile(s);przenies(s.en,f+1);if(f<3)punkty(3);odznaki();dalej()};
+       $('#fn').onclick=()=>{przenies(s.en,0);dalej()};
+      }
+      if(cof)$('#fc').onclick=()=>{ustaw(cof.en,cof.f);cof=null;nast()};
+      $$('.umiane button',ap).forEach(b=>b.onclick=()=>{przenies(b.dataset.en,0);nast()});
+      $$('.stosy button',ap).forEach(b=>b.onclick=()=>{stos=+b.dataset.s;cof=null;nast();$$('.stosy button',ap)[stos].focus({preventScroll:true})});
+      $('#fk').onclick=()=>{kier^=1;nast()};$('#fg').onchange=e=>{g=e.target.value;cof=null;nast()};
+     };nast()},
    zdania(){const l=()=>{ap.innerHTML='<h2>Uzupełnij zdanie</h2><p>Zasady i słówka do tych zdań tłumaczy lekcja <a href="#lekcja-angielski-gramatyka">Angielski: gramatyka i słówka</a>.</p><div></div><div class="rzad"><button>Kolejne 10 zdań</button></div>';quiz(ap.children[2],tasuj(DANE.zdania).sort((a,b)=>waga(b)-waga(a)).slice(0,10));ap.lastChild.firstChild.onclick=()=>{l();ap.scrollIntoView()}};l()},
    teksty(n=0){const t=DANE.teksty[n];ap.innerHTML=`<div class="rzad"><label for="tw">Tekst</label><select id="tw" style="width:auto">${DANE.teksty.map((x,i)=>`<option value="${i}"${i===n?' selected':''}>${esc(x.tytul)}</option>`).join('')}</select></div><h2 lang="en">${esc(t.tytul)}</h2><div lang="en">${t.akapity.map(a=>`<p>${esc(a)}</p>`).join('')}</div><div></div>`;quiz(ap.lastChild,t.pytania,{licz:false,po:()=>slad('t'+n)});$('#tw').onchange=e=>F.teksty(+e.target.value)},
    luki(n=0){const c=DANE.luki[n];ap.innerHTML=`<div class="rzad"><label for="tw">Tekst</label><select id="tw" style="width:auto">${DANE.luki.map((x,i)=>`<option value="${i}"${i===n?' selected':''}>${esc(x.tytul)}</option>`).join('')}</select></div><h2 lang="en">${esc(c.tytul)}</h2><p class="dim">Osiem luk, dziesięć słów. Dwa słowa są zbędne.</p><div id="lt">${lukaHtml(c,n)}</div><div class="rzad"><button class="gl" id="ls">Sprawdź</button><button id="lj">Od nowa</button><b id="lw"></b></div>`;$('#tw').onchange=e=>F.luki(+e.target.value);$('#lj').onclick=()=>{delete c.kol;F.luki(n)};$('#ls').onclick=e=>{e.target.disabled=true;$('#lw').textContent=`Dobrze: ${ocenLuke($('#lt'),c)} z 8`;slad('l'+n)}},
